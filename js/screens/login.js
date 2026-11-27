@@ -2,6 +2,7 @@
 // Demo rules: any username + a password of 6+ characters signs in; the password "wrong" shows the error banner.
 import { initTextFields, setFieldError } from '../components/text-field.js';
 import { showToast } from '../components/toast.js';
+import { navigate } from '../app.js';
 
 export default function initLogin(root) {
   initTextFields(root);
@@ -38,7 +39,8 @@ export default function initLogin(root) {
         alertEl.hidden = false;
         return;
       }
-      showToast(`Signed in as ${user.value.trim()}. The dashboard is the next screen to build.`);
+      navigate('dashboard');
+      showToast(`Signed in as ${user.value.trim()}`);
     }, 900);
   });
 

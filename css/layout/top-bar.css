@@ -1,0 +1,29 @@
+/* Top app bar — logo · dialer + LMS ID chips · notifications · profile menu. Figma: Top app bar (107:4972) */
+.top-bar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center;
+  height: var(--top-bar-height);
+  background: var(--component-top-app-bar-background);
+  border-bottom: 1px solid var(--component-top-app-bar-border);
+}
+.top-bar__logo { display: flex; align-items: center; width: var(--side-nav-width); padding: 14px 24px; flex: none; }
+.top-bar__logo img { display: block; width: 144px; height: 46px; object-fit: contain; }
+.top-bar__actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex: 1 1 0; min-width: 0; padding: 12px 24px; }
+.top-bar__divider { width: 1px; height: 24px; background: var(--component-top-app-bar-divider); }
+
+.profile-menu {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid var(--component-top-app-bar-profile-menu-border); border-radius: var(--radius-12);
+  background: none; cursor: pointer; text-align: left;
+}
+.profile-menu:hover, .profile-menu[aria-expanded="true"] { background: var(--side-nav-item-background-hover); }
+.profile-menu__text { display: flex; flex-direction: column; }
+.profile-menu__role { color: var(--color-text-secondary); }
+
+@media (max-width: 960px) {
+  .top-bar__logo { width: auto; padding: 14px 16px; }
+  .top-bar__logo img { width: 112px; height: 36px; }
+  .top-bar__actions { padding: 12px 16px; }
+  .top-bar__chips, .top-bar__divider, .profile-menu__text { display: none; }
+}

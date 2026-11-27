@@ -1,0 +1,36 @@
+/* Side nav — 236px rail; sections, items with optional count, highlighted What's New, Logout. Figma: Side Nav (111:14058) */
+.side-nav {
+  position: sticky; top: var(--top-bar-height);
+  display: flex; flex-direction: column; gap: 24px; flex: none;
+  width: var(--side-nav-width); height: calc(100vh - var(--top-bar-height));
+  padding: 16px 12px; overflow-y: auto;
+  background: var(--side-nav-background);
+  border-right: 1px solid var(--side-nav-border);
+}
+.side-nav__body { display: flex; flex-direction: column; gap: 24px; flex: 1 1 auto; }
+.side-nav__group { display: flex; flex-direction: column; }
+.side-nav__section { height: 24px; padding: 0 12px 8px; color: var(--side-nav-section-text); }
+.side-nav__footer { display: flex; flex-direction: column; gap: 12px; }
+
+.side-nav__item {
+  display: flex; align-items: center; gap: 12px;
+  height: 44px; padding: 0 12px; border-radius: var(--radius-8);
+  color: var(--side-nav-item-text-default); text-decoration: none;
+  font-size: 14px; line-height: 20px;
+  border: 0; background: none; width: 100%; cursor: pointer; text-align: left;
+  transition: background .12s;
+}
+.side-nav__item .icon { color: var(--side-nav-item-icon-default); }
+.side-nav__label { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-nav__item:hover { background: var(--side-nav-item-background-hover); }
+.side-nav__item.is-active { background: var(--side-nav-item-background-active); color: var(--side-nav-item-text-active); font-weight: 600; }
+.side-nav__item.is-active .icon { color: var(--side-nav-item-text-active); }
+
+.side-nav__item--highlight { border: 1px solid var(--color-border-focus); color: var(--color-text-brand); font-weight: 500; }
+.side-nav__item--highlight .icon { color: var(--color-icon-brand); }
+
+@media (max-width: 960px) {
+  .side-nav { width: 72px; padding: 16px 12px; }
+  .side-nav__label, .side-nav__section, .side-nav__item .count-badge { display: none; }
+  .side-nav__item { justify-content: center; padding: 0; }
+}

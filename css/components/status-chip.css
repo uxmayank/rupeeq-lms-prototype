@@ -1,0 +1,18 @@
+/* Status chip — Subtle emphasis. Colours: positive, negative, notice, information, neutral, primary.
+   <span class="chip chip--positive"><span class="icon icon--14" data-icon="circle-small"></span>Converted</span> */
+.chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  height: 28px; padding: 0 12px;
+  border: 1px solid; border-radius: var(--radius-6);
+  font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap;
+}
+.chip .icon { color: inherit; }
+.chip--positive { background: var(--status-chip-positive-subtle-background); border-color: var(--status-chip-positive-subtle-border); color: var(--status-chip-positive-subtle-text); }
+.chip--negative { background: var(--status-chip-negative-subtle-background); border-color: var(--status-chip-negative-subtle-border); color: var(--status-chip-negative-subtle-text); }
+.chip--notice { background: var(--status-chip-notice-subtle-background); border-color: var(--status-chip-notice-subtle-border); color: var(--status-chip-notice-subtle-text); }
+.chip--information { background: var(--status-chip-information-subtle-background); border-color: var(--status-chip-information-subtle-border); color: var(--status-chip-information-subtle-text); }
+.chip--neutral { background: var(--status-chip-neutral-subtle-background); border-color: var(--status-chip-neutral-subtle-border); color: var(--status-chip-neutral-subtle-text); }
+.chip--primary { background: var(--status-chip-primary-subtle-background); border-color: var(--status-chip-primary-subtle-border); color: var(--status-chip-primary-subtle-text); }
+/* Dot icons in the top bar chips use the stronger tone */
+.chip--positive .icon { color: #278b24; }
+.chip--information .icon { color: #1f6fd1; }

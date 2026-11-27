@@ -1,0 +1,108 @@
+<!-- Screen: Performance Dashboard · Figma: Final Screens › Prototype › Performance Dashboard (111:8779) -->
+<div class="dashboard page-stack">
+  <header class="page-header">
+    <div class="page-header__text">
+      <h1 class="page-header__title h24">Performance Dashboard</h1>
+      <p class="page-header__subtitle b12">Real-time team leaderboard: approvals and disbursement metrics</p>
+    </div>
+    <div class="page-header__actions">
+      <button class="btn btn--secondary" type="button" id="dashboard-export"><span class="icon" data-icon="download"></span>Export</button>
+      <button class="btn btn--secondary" type="button" data-popover="period-menu" aria-expanded="false" aria-haspopup="menu">
+        <span id="period-label">Weekly</span><span class="icon" data-icon="chevron-down"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="popover menu" id="period-menu" role="menu" data-align="end" hidden>
+    <button class="menu__item" role="menuitemradio" aria-checked="false" data-period="Daily">Daily</button>
+    <button class="menu__item" role="menuitemradio" aria-checked="true" data-period="Weekly">Weekly</button>
+    <button class="menu__item" role="menuitemradio" aria-checked="false" data-period="Monthly">Monthly</button>
+  </div>
+
+  <!-- Overview row: hero KPI + 2×2 KPI grid -->
+  <section class="dashboard__overview">
+    <article class="kpi kpi--lg">
+      <div class="kpi__header">
+        <div class="kpi__heading">
+          <h2 class="kpi__label h16">Disbursed amount</h2>
+          <p class="kpi__caption b12" data-kpi="disbursed-caption">4 loans</p>
+        </div>
+        <span class="icon-badge icon-badge--lg"><span class="icon icon--24" data-icon="trending-up"></span></span>
+      </div>
+      <div class="kpi__value-row">
+        <p class="kpi__value h28" data-kpi="disbursed">₹24,09,644</p>
+        <span class="chip chip--positive"><span class="icon icon--14" data-icon="trending-up"></span>100% of approved amount disbursed</span>
+      </div>
+      <div class="kpi__divider"></div>
+      <div class="kpi__breakdown">
+        <div class="kpi__row kpi__row--intense">
+          <div class="kpi__row-head">
+            <span class="kpi__legend b14"><span class="kpi__dot"></span><span data-kpi="approved-label">Approved · 5 loans</span></span>
+            <span class="kpi__row-value l14" data-kpi="approved">₹24,09,644</span>
+          </div>
+          <div class="kpi__track"><div class="kpi__bar" style="width:100%"></div></div>
+        </div>
+        <div class="kpi__row kpi__row--subtle">
+          <div class="kpi__row-head">
+            <span class="kpi__legend b14"><span class="kpi__dot"></span><span data-kpi="disbursed-label">Disbursed · 4 loans</span></span>
+            <span class="kpi__row-value l14" data-kpi="disbursed-row">₹24,09,644</span>
+          </div>
+          <div class="kpi__track"><div class="kpi__bar" style="width:100%"></div></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="dashboard__kpi-grid">
+      <a class="kpi dashboard__kpi-link" href="#follow-ups">
+        <div class="kpi__header">
+          <div class="kpi__heading"><p class="kpi__label b14">Follow-ups</p></div>
+          <span class="icon-badge"><span class="icon" data-icon="phone"></span></span>
+        </div>
+        <p class="kpi__value h20" data-kpi="follow-ups">401</p>
+      </a>
+      <a class="kpi dashboard__kpi-link" href="#appointments">
+        <div class="kpi__header">
+          <div class="kpi__heading"><p class="kpi__label b14">Appointments</p></div>
+          <span class="icon-badge"><span class="icon" data-icon="calendar"></span></span>
+        </div>
+        <p class="kpi__value h20" data-kpi="appointments">105</p>
+      </a>
+      <div class="kpi">
+        <div class="kpi__header">
+          <div class="kpi__heading"><p class="kpi__label b14">Bank added</p></div>
+          <span class="icon-badge"><span class="icon" data-icon="bank"></span></span>
+        </div>
+        <p class="kpi__value h20" data-kpi="bank-added">5</p>
+      </div>
+      <div class="kpi">
+        <div class="kpi__header">
+          <div class="kpi__heading"><p class="kpi__label b14">Missed follow-ups</p></div>
+          <span class="icon-badge"><span class="icon" data-icon="phone"></span></span>
+        </div>
+        <p class="kpi__value h20" data-kpi="missed">0</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approvals vs disbursement chart (filled in by js/screens/dashboard.js) -->
+  <section class="card dashboard__chart" id="approvals-chart" aria-label="Approvals vs disbursement"></section>
+
+  <!-- Recent leads -->
+  <section class="card">
+    <header class="card__header">
+      <div class="card__heading">
+        <h2 class="card__title h16">Recent leads</h2>
+        <span class="count-badge">5</span>
+      </div>
+      <a class="btn btn--tertiary a12" href="#team-leads">View More<span class="icon icon--16" data-icon="arrow-right"></span></a>
+    </header>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>LEAD ID</th><th>CUSTOMER</th><th>DATE &amp; TIME</th><th>CITY</th><th>OCCUPATION</th><th>MOBILE NO.</th><th>MONTHLY INC.</th><th>FEEDBACK</th><th>ACTIONS</th></tr>
+        </thead>
+        <tbody id="recent-leads"></tbody>
+      </table>
+    </div>
+  </section>
+</div>

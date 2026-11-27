@@ -1,20 +1,54 @@
-/* Button — Primary, Medium (40). */
+/* Button — Primary / Secondary / Tertiary, Negative; Medium (40) and Small (32). Icon button. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 40px; padding: 0 16px;
-  border: 0; border-radius: var(--radius-8);
-  cursor: pointer; transition: background .12s;
+  border: 1px solid transparent; border-radius: var(--radius-8);
+  font-size: 14px; line-height: 20px; font-weight: 600;
+  white-space: nowrap; cursor: pointer; text-decoration: none;
+  transition: background .12s, border-color .12s;
 }
+.btn .icon { color: inherit; }
+.btn--sm { height: 32px; padding: 0 12px; font-size: 12px; line-height: 16px; }
 .btn--block { width: 100%; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
 
 .btn--primary { background: var(--button-primary-background-default); color: var(--button-primary-text); }
-.btn--primary:hover { background: var(--button-primary-background-hover); }
-.btn--primary:active { background: var(--button-primary-background-pressed); }
+.btn--primary:hover:not(:disabled) { background: var(--button-primary-background-hover); }
+.btn--primary:active:not(:disabled) { background: var(--button-primary-background-pressed); }
+
+.btn--secondary {
+  background: var(--button-secondary-background-default);
+  border-color: var(--button-secondary-border-default);
+  color: var(--button-secondary-text-default);
+}
+.btn--secondary .icon { color: var(--color-icon-secondary); }
+.btn--secondary:hover:not(:disabled), .btn--secondary[aria-expanded="true"] { background: var(--button-secondary-background-hover); }
+
+.btn--tertiary {
+  height: auto; padding: 0; gap: 6px; border: 0; background: none;
+  color: var(--button-tertiary-text); border-radius: var(--radius-4);
+  font-size: 12px; line-height: 16px;
+}
+.btn--tertiary:hover { text-decoration: underline; }
+
+.btn--negative { background: var(--button-negative-background-default); color: #fff; }
+.btn--negative:hover:not(:disabled) { background: var(--button-negative-background-hover); }
 
 .btn[aria-busy="true"] { cursor: progress; }
 .btn__spinner {
   width: 16px; height: 16px; border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, .35); border-top-color: var(--button-primary-text);
+  border: 2px solid rgba(255, 255, 255, .35); border-top-color: currentColor;
   animation: btn-spin .7s linear infinite;
 }
 @keyframes btn-spin { to { transform: rotate(360deg); } }
+
+/* Icon button — 40×40. Ghost (default, used in table actions) or Secondary (bordered). */
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 40px; height: 40px; padding: 0;
+  border: 1px solid transparent; border-radius: var(--radius-8);
+  background: transparent; cursor: pointer; transition: background .12s;
+}
+.icon-btn:hover { background: var(--icon-button-ghost-background-hover); }
+.icon-btn--secondary { background: var(--icon-button-secondary-background-default); border-color: var(--icon-button-secondary-border-default); }
+.icon-btn--sm { width: 32px; height: 32px; }

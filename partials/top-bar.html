@@ -1,0 +1,28 @@
+<!-- Top app bar · Figma: Top app bar (107:4972) -->
+<header class="top-bar">
+  <a class="top-bar__logo" href="#dashboard" aria-label="RupeeQ LMS home">
+    <img src="assets/images/logo-full.png" alt="RupeeQ">
+  </a>
+  <div class="top-bar__actions">
+    <div class="top-bar__chips" style="display:flex;gap:8px">
+      <span class="chip chip--positive"><span class="icon icon--14" data-icon="circle-small"></span>Dialer ID: 12789</span>
+      <span class="chip chip--information"><span class="icon icon--14" data-icon="circle-small"></span>LMS ID: rpq_tl_3</span>
+    </div>
+    <span class="top-bar__divider" aria-hidden="true"></span>
+    <button class="icon-btn icon-btn--secondary" type="button" aria-label="Notifications" data-action="notifications">
+      <span class="icon" data-icon="bell"></span>
+    </button>
+    <button class="profile-menu" type="button" data-popover="profile-menu" aria-expanded="false" aria-haspopup="menu">
+      <span class="avatar"><img src="assets/images/avatar-anurag.jpg" alt=""></span>
+      <span class="profile-menu__text">
+        <span class="l14">Anurag Mandal</span>
+        <span class="profile-menu__role b12">Team Leader</span>
+      </span>
+      <span class="icon icon--16" data-icon="chevron-down"></span>
+    </button>
+  </div>
+</header>
+
+<div class="popover menu" id="profile-menu" role="menu" data-align="end" hidden>
+  <a class="menu__item" role="menuitem" href="#login"><span class="icon" data-icon="logout"></span>Logout</a>
+</div>

@@ -1,0 +1,27 @@
+/* Count badge — number next to a nav item, tab or title. */
+.count-badge {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: 28px; height: 28px; padding: 0 8px; border-radius: var(--radius-8);
+  font-size: 12px; line-height: 16px; font-weight: 500; font-variant-numeric: tabular-nums;
+  background: var(--count-badge-neutral-subtle-background); color: var(--count-badge-neutral-subtle-text);
+}
+.count-badge--primary { background: var(--count-badge-primary-subtle-background); color: var(--count-badge-primary-subtle-text); }
+
+/* Icon badge — one icon in a soft circle (36 small / 44 large). */
+.icon-badge {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 36px; height: 36px; border-radius: var(--radius-rounded);
+  background: var(--component-icon-badge-primary-subtle-background);
+  color: var(--component-icon-badge-primary-subtle-icon);
+}
+.icon-badge .icon { color: inherit; }
+.icon-badge--lg { width: 44px; height: 44px; }
+
+/* Avatar */
+.avatar {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; overflow: hidden;
+  width: 32px; height: 32px; border-radius: var(--radius-rounded);
+  background: #f1f1f1; color: var(--color-text-secondary);
+  font-size: 12px; font-weight: 600;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }

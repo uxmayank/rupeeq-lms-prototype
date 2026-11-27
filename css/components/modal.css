@@ -1,0 +1,37 @@
+/* Modal — centred dialog over a scrim. Opened with js/components/modal.js.
+   <div class="modal" id="x" role="dialog" aria-modal="true" aria-labelledby="x-title" hidden>
+     <div class="modal__panel" style="width:480px">
+       <header class="modal__header"><h2 class="modal__title h18" id="x-title">…</h2><button class="icon-btn" data-modal-close aria-label="Close">…</button></header>
+       <div class="modal__body">…</div>
+       <footer class="modal__footer">…buttons…</footer>
+     </div>
+   </div> */
+.modal {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px));
+  background: var(--color-scrim);
+  animation: modal-fade .15s ease;
+}
+.modal__panel {
+  display: flex; flex-direction: column;
+  width: 480px; max-width: 100%; max-height: 100%;
+  background: var(--color-surface-primary);
+  border-radius: var(--radius-12);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+  animation: modal-rise .18s ease;
+}
+.modal__header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 24px; border-bottom: 1px solid var(--color-border-default);
+}
+.modal__title { margin: 0; flex: 1 1 0; min-width: 0; }
+.modal__body { padding: 24px; overflow-y: auto; }
+.modal__footer {
+  display: flex; justify-content: flex-end; gap: 12px;
+  padding: 12px 24px; border-top: 1px solid var(--color-border-default);
+}
+@keyframes modal-fade { from { opacity: 0; } }
+@keyframes modal-rise { from { opacity: 0; transform: translateY(8px); } }
+body.has-modal { overflow: hidden; }

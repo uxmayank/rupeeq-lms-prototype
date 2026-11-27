@@ -1,0 +1,29 @@
+/* Table — header row, rows built from cells. Uses a real <table> so columns line up.
+   Cell content: .cell-title (+ .cell-subtitle), .cell-title--strong for IDs, a .chip, or .table__actions. */
+.table-wrap { width: 100%; overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; table-layout: auto; }
+.table th {
+  padding: 12px 16px; text-align: left; white-space: nowrap;
+  background: var(--table-header-background);
+  border-bottom: 1px solid var(--table-header-border);
+  color: var(--table-header-text);
+  font-size: 12px; line-height: 16px; font-weight: 500;
+}
+.table th.is-right, .table td.is-right { text-align: right; }
+.table td {
+  padding: 12px 16px; vertical-align: middle;
+  background: var(--table-row-background-default);
+  border-bottom: 1px solid var(--table-row-border);
+  font-variant-numeric: tabular-nums;
+}
+.table tbody tr { transition: background .12s; }
+.table tbody tr:hover td { background: var(--table-row-background-hover); }
+.table tbody tr.is-selected td { background: var(--table-row-background-selected); }
+.table tbody tr[data-href] { cursor: pointer; }
+.table tbody tr:last-child td { border-bottom: 0; }
+
+.cell-title { display: block; color: var(--table-cell-title); font-size: 14px; line-height: 20px; }
+.cell-title--strong { font-weight: 500; }
+.cell-subtitle { display: block; margin-top: 4px; color: var(--table-cell-subtitle); font-size: 12px; line-height: 16px; }
+.table__actions { display: flex; align-items: center; gap: 4px; }
+.table__checkbox { width: 48px; }

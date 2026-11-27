@@ -1,0 +1,26 @@
+/* Menu / Popover — floating panel anchored to a trigger. Positioned by js/components/popover.js.
+   <div class="popover menu" id="x" hidden> <button class="menu__item" role="menuitem">…</button> </div> */
+.popover {
+  position: fixed; z-index: 40;
+  background: var(--component-menu-background);
+  border: 1px solid var(--component-menu-border);
+  border-radius: var(--radius-8);
+  box-shadow: var(--shadow-popover);
+}
+.popover-scrim { position: fixed; inset: 0; z-index: 39; background: transparent; }
+
+.menu { display: flex; flex-direction: column; padding: 8px; min-width: 200px; }
+.menu__label { padding: 8px 12px 4px; color: var(--color-text-secondary); }
+.menu__item {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 10px 12px; border: 0; border-radius: var(--radius-6);
+  background: none; color: var(--component-menu-item-text); text-align: left;
+  font-size: 14px; line-height: 20px; cursor: pointer;
+}
+.menu__item:hover { background: var(--component-menu-item-background-hover); }
+.menu__item[aria-checked="true"], .menu__item.is-selected {
+  background: var(--component-menu-item-background-selected); color: var(--component-menu-item-text-selected); font-weight: 500;
+}
+.menu__item .menu__check { margin-left: auto; color: inherit; }
+.menu__item:not([aria-checked="true"]):not(.is-selected) .menu__check { visibility: hidden; }
+.menu__divider { height: 1px; margin: 4px 0; background: var(--component-menu-border); }
