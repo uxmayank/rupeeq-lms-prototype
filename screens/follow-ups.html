@@ -3,7 +3,7 @@
   <header class="page-header">
     <div class="page-header__text">
       <h1 class="page-header__title h24">Follow ups</h1>
-      <p class="page-header__subtitle b12">Leads due for a follow-up call. Select leads to reassign them to an agent.</p>
+      <p class="page-header__subtitle b12">Leads due for a follow-up call.</p>
     </div>
     <div class="page-header__actions">
       <button class="btn btn--secondary" type="button" id="fu-export"><span class="icon" data-icon="download"></span>Export</button>
@@ -185,46 +185,11 @@
       </div>
     </header>
 
-    <div class="bulk-bar" data-bulk>
-      <div class="bulk-bar__selection">
-        <span class="bulk-bar__count l14" data-bulk-count>2 leads selected</span>
-        <button class="btn btn--tertiary a12" type="button" data-clear-selection>Clear selection</button>
-      </div>
-      <div class="select" id="fu-action" data-placeholder="Select action">
-        <button class="select__field" type="button" data-popover="fu-action-list" aria-expanded="false" aria-haspopup="menu" aria-label="Bulk action">
-          <span class="select__value b14">Reassign to agent</span><span class="icon icon--16 select__chevron" data-icon="chevron-down"></span>
-        </button>
-      </div>
-      <div class="select" id="fu-agent" data-placeholder="Select agent">
-        <button class="select__field" type="button" data-popover="fu-agent-list" aria-expanded="false" aria-haspopup="menu" aria-label="Agent">
-          <span class="select__value b14 is-placeholder">Select agent</span><span class="icon icon--16 select__chevron" data-icon="chevron-down"></span>
-        </button>
-      </div>
-      <button class="btn btn--primary bulk-bar__submit" type="button" id="fu-submit">Submit</button>
-    </div>
-
-    <div class="popover menu menu--list select__list" id="fu-action-list" role="menu" hidden>
-      <button class="menu__item" role="menuitemradio" aria-checked="true" data-value="reassign">Reassign to agent<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-      <button class="menu__item" role="menuitemradio" aria-checked="false" data-value="reschedule">Reschedule to tomorrow<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-      <button class="menu__item" role="menuitemradio" aria-checked="false" data-value="appointment">Mark as appointment fixed<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-      <button class="menu__item" role="menuitemradio" aria-checked="false" data-value="not-interested">Mark as not interested<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-    </div>
-    <div class="popover menu menu--list select__list" id="fu-agent-list" role="menu" hidden></div>
-
     <div class="table-wrap">
-      <table class="table table--select">
-        <colgroup><col class="col-select"><col><col><col><col><col><col><col><col class="col-actions"></colgroup>
+      <table class="table table--list">
+        <colgroup><col><col><col><col><col><col><col><col class="col-actions"></colgroup>
         <thead>
           <tr>
-            <th class="cell-select">
-              <label class="checkbox">
-                <input class="checkbox__input" type="checkbox" data-select-all aria-label="Select all leads on this page">
-                <span class="checkbox__control"><span class="checkbox__box">
-                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true"><path d="M1 4l2.6 2.5L9 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="icon checkbox__minus" data-icon="minus"></span>
-                </span></span>
-              </label>
-            </th>
             <th>LEAD ID</th><th>CUSTOMER</th><th>FOLLOW-UP</th><th>LAST COMMENT</th><th>ALLOCATED TO</th><th>MONTHLY INC.</th><th>SUB-FEEDBACK</th><th>ACTIONS</th>
           </tr>
         </thead>

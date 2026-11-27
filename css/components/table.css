@@ -16,9 +16,8 @@
   border-bottom: 1px solid var(--table-row-border);
   font-variant-numeric: tabular-nums;
 }
-.table tbody tr { transition: background .12s; }
-.table tbody tr:hover td { background: var(--table-row-background-hover); }
-.table tbody tr.is-selected td { background: var(--table-row-background-selected); }
+/* Rows never look selected: no hover tint, no selected state, no focus box on mouse click (keyboard focus still shows). */
+.table tbody tr:focus:not(:focus-visible) { outline: none; }
 .table tbody tr[data-href] { cursor: pointer; }
 .table tbody tr:last-child td { border-bottom: 0; }
 
@@ -26,4 +25,3 @@
 .cell-title--strong { font-weight: 500; }
 .cell-subtitle { display: block; margin-top: 4px; color: var(--table-cell-subtitle); font-size: 12px; line-height: 16px; }
 .table__actions { display: flex; align-items: center; gap: 4px; }
-.table__checkbox { width: 48px; }

@@ -1,12 +1,10 @@
-// Screen: Follow ups — search, Sort by menu, Filters popover, follow-up date picker, row selection with
-// bulk actions (reassign / reschedule / appointment fixed / not interested), pagination.
+// Screen: Follow ups — search, Sort by menu, Filters popover, follow-up date picker, KPIs, pagination.
 import { followUps, FOLLOW_UP_FEEDBACK, SUB_FEEDBACK } from '../data/follow-ups.js';
 import { AGENTS } from '../data/appointments.js';
 import { showToast } from '../components/toast.js';
-import { createLeadList, rowCheckbox, rowActions, formatINR } from '../components/lead-list.js';
+import { createLeadList, rowActions, formatINR } from '../components/lead-list.js';
 import { createFilterPanel, countActive } from '../components/filter-panel.js';
-import { createDatePicker, formatValue, formatDate, parseDate, inRange, TODAY, addDays } from '../components/date-picker.js';
-import { initSelects, setSelectValue, getSelectValue, setSelectDisabled } from '../components/select.js';
+import { createDatePicker, formatValue, formatDate, parseDate, inRange, TODAY } from '../components/date-picker.js';
 
 const toMinutes = (t) => { const [hm, ap] = t.split(' '); let [h, m] = hm.split(':').map(Number); if (ap === 'PM' && h !== 12) h += 12; if (ap === 'AM' && h === 12) h = 0; return h * 60 + m; };
 const when = (r) => parseDate(r.date).getTime() + toMinutes(r.time) * 60000;
@@ -29,7 +27,7 @@ const AI = [
 const EMPTY = { feedback: [], subFeedback: '', occupation: [], income: [], allocation: [], agent: [], ai: [], identifier: '' };
 
 export default function initFollowUps(root) {
-  let rows = followUps.map((f) => ({ ...f }));
+  const rows = followUps.map((f) => ({ ...f }));
   let filters = { ...EMPTY, feedback: ['Follow Up'] };
   let dateValue = { preset: 'today' };
   const dismissed = new Set();
@@ -63,13 +61,11 @@ export default function initFollowUps(root) {
       'income-desc': (a, b) => b.income - a.income,
       'allocated-desc': (a, b) => b.since.localeCompare(a.since),
     },
-    columns: 9,
-    selected: ['6757739', '10742187'],
-    rowHtml: (r, selected) => {
+    columns: 8,
+    rowHtml: (r) => {
       const sf = SUB_FEEDBACK[r.subFeedback];
       return `
-        <tr data-id="${r.id}" class="${selected ? 'is-selected' : ''}">
-          ${rowCheckbox(r.id, r.name, selected)}
+        <tr data-id="${r.id}">
           <td><span class="cell-title cell-title--strong">${r.id}</span><span class="cell-subtitle">${r.ref}</span></td>
           <td><span class="cell-title">${r.name}</span><span class="cell-subtitle">${r.city || 'City not added'}</span></td>
           <td><span class="cell-title">${formatDate(parseDate(r.date))}</span><span class="cell-subtitle">${r.time}</span></td>
@@ -149,45 +145,6 @@ export default function initFollowUps(root) {
       dateLabel.textContent = formatValue(value);
       list.reset();
     },
-  });
-
-  // ---------- Bulk actions ----------
-  root.querySelector('#fu-agent-list').innerHTML = agents.map((a) => `<button class="menu__item" role="menuitemradio" aria-checked="false" data-value="${a}">${a}<span class="icon icon--16 menu__check" data-icon="check"></span></button>`).join('');
-  initSelects(root);
-  const actionSel = root.querySelector('#fu-action');
-  const agentSel = root.querySelector('#fu-agent');
-  actionSel.dataset.value = 'reassign';
-  actionSel.addEventListener('select:change', (e) => {
-    const reassign = e.detail.value === 'reassign';
-    setSelectDisabled(agentSel, !reassign);
-    if (!reassign) setSelectValue(agentSel, '');
-  });
-
-  root.querySelector('#fu-submit').addEventListener('click', () => {
-    const ids = list.selectedIds();
-    const action = getSelectValue(actionSel);
-    const n = `${ids.length} ${ids.length === 1 ? 'lead' : 'leads'}`;
-    if (!ids.length) return showToast('Select at least one lead.');
-    if (!action) return showToast('Choose an action first.');
-    const picked = rows.filter((r) => ids.includes(r.id));
-    if (action === 'reassign') {
-      const agent = getSelectValue(agentSel);
-      if (!agent) return showToast('Select an agent to reassign to.');
-      picked.forEach((r) => { r.agent = agent; r.since = '2026-11-27'; });
-      setSelectValue(agentSel, '');
-      showToast(`${n} reassigned to ${agent}`);
-    } else if (action === 'reschedule') {
-      const t = addDays(TODAY, 1);
-      picked.forEach((r) => { r.date = `${t.getFullYear()}-${t.getMonth() + 1}-${t.getDate()}`; });
-      showToast(`${n} rescheduled to ${formatDate(t)}`);
-    } else if (action === 'appointment') {
-      rows = rows.filter((r) => !ids.includes(r.id));
-      showToast(`${n} moved to Appointments`);
-    } else if (action === 'not-interested') {
-      picked.forEach((r) => { r.feedback = 'Not Interested'; });
-      showToast(`${n} marked as not interested`);
-    }
-    list.clearSelection();
   });
 
   root.querySelector('#fu-export').addEventListener('click', () => showToast(`Exporting ${list.visible().length} follow-ups…`));

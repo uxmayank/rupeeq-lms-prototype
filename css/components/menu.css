@@ -18,9 +18,6 @@
   font-size: 14px; line-height: 20px; cursor: pointer;
 }
 .menu__item:hover { background: var(--component-menu-item-background-hover); }
-.menu__item[aria-checked="true"], .menu__item.is-selected {
-  background: var(--component-menu-item-background-selected); color: var(--component-menu-item-text-selected); font-weight: 500;
-}
-.menu__item .menu__check { margin-left: auto; color: inherit; }
-.menu__item:not([aria-checked="true"]):not(.is-selected) .menu__check { visibility: hidden; }
+/* The current option is not highlighted or ticked — the trigger already shows the chosen value. */
+.menu__item .menu__check { display: none; }
 .menu__divider { height: 1px; margin: 4px 0; background: var(--component-menu-border); }

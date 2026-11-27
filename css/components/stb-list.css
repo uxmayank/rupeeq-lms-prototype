@@ -1,13 +1,11 @@
-/* STB / DND list parts — toolbar search, filter chips, compact select, filter panel, pagination,
-   bulk-actions bar and selectable table. Used by Team STB (129:7262) and Team DND (130:7742). */
+/* STB / DND list parts — toolbar search, filter chips, filter panel, pagination and
+   leads table. Used by Team STB (129:7262) and Team DND (130:7742). */
 :root {
   --filter-chip-background-default: #e6effb;
   --filter-chip-border-default: #c5daf6;
   --filter-chip-text-default: #114383;
   --filter-chip-icon-default: #1759af;
   --filter-chip-background-hover: #d6e5f8;
-  --color-surface-brand-subtle: #ede8f7;
-  --color-border-brand-subtle: #d5c8ec;
   --color-icon-primary: #212121;
   --color-icon-disabled: #a3a3a3;
   --component-pagination-label-text: #5c5c5c;
@@ -69,21 +67,6 @@
 .stb-menu-text { display: flex; flex-direction: column; gap: 2px; }
 .stb-menu-text__caption { color: var(--color-text-secondary); font-weight: 400; }
 
-/* Compact select trigger (Select · Field 40px) — opens a .popover.menu */
-.stb-select {
-  display: flex; align-items: center; gap: 8px;
-  width: 220px; height: 40px; padding: 0 16px;
-  background: var(--component-text-field-background);
-  border: 1px solid var(--component-text-field-border-default); border-radius: var(--radius-8);
-  color: var(--component-text-field-value-text-default); text-align: left; cursor: pointer;
-  transition: border-color .12s, box-shadow .12s;
-}
-.stb-select:hover:not(:disabled) { border-color: var(--component-text-field-border-hover); }
-.stb-select[aria-expanded="true"] { border-color: var(--component-text-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
-.stb-select:disabled { opacity: .5; cursor: not-allowed; }
-.stb-select__value { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.stb-select__value.is-placeholder { color: var(--component-text-field-placeholder); }
-
 /* Native select styled as a field (inside the filter panel) */
 .stb-field { display: flex; flex-direction: column; gap: 6px; }
 .stb-field__label { color: var(--color-text-primary); }
@@ -112,34 +95,9 @@
 .stb-table { table-layout: fixed; min-width: 1080px; }
 .stb-table th, .stb-table td { overflow-wrap: anywhere; }
 .stb-table .stb-col-actions { width: 157px; }
-.stb-table .stb-col-select { width: 48px; }
-.stb-table td.stb-cell-select, .stb-table th.stb-cell-select { padding-right: 0; }
 .stb-table .table__actions .icon-btn .icon { color: var(--color-icon-secondary); }
 .stb-empty { padding: 48px 16px !important; text-align: center; color: var(--color-text-secondary); }
 .stb-empty p { margin: 0 0 8px; }
-
-/* Selectable rows */
-.stb-table tbody tr.is-selected td { background: var(--color-surface-brand-subtle); }
-.stb-table tbody tr.is-selected:hover td { background: var(--color-surface-brand-subtle); }
-.stb-table .checkbox { display: flex; }
-.stb-table .checkbox__box { position: relative; }
-.stb-minus { position: absolute; width: 8px; height: 1.5px; border-radius: 1px; background: #fff; opacity: 0; }
-.stb-table .checkbox__input:indeterminate + .checkbox__control .checkbox__box {
-  background: var(--component-checkbox-checked-background); border-color: var(--component-checkbox-checked-background);
-}
-.stb-table .checkbox__input:indeterminate + .checkbox__control .checkbox__box .stb-minus { opacity: 1; }
-.stb-table .checkbox__input:indeterminate + .checkbox__control .checkbox__box svg { opacity: 0; }
-
-/* Bulk actions bar */
-.stb-bulk {
-  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  padding: 10px 16px;
-  background: var(--color-surface-brand-subtle);
-  border-bottom: 1px solid var(--color-border-brand-subtle);
-}
-.stb-bulk__selection { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 200px; }
-.stb-bulk__count { color: var(--color-text-brand); }
-.stb-bulk .btn--primary { height: 36px; }
 
 /* Pagination */
 .stb-pagination {
@@ -181,6 +139,5 @@
 @media (max-width: 640px) {
   .stb-search { width: 100%; }
   .stb-pagination { flex-wrap: wrap; }
-  .stb-select { width: 100%; }
   .stb-date-row { grid-template-columns: 1fr; }
 }

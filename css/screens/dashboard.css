@@ -33,8 +33,6 @@
 .period-menu { min-width: 200px; padding: 4px; gap: 2px; box-shadow: var(--shadow-elevation-mid); }
 .period-menu .menu__item { gap: 8px; padding: 8px 12px; border-radius: var(--radius-4); }
 .period-menu .menu__item:hover { background: var(--component-menu-option-background-hover); }
-.period-menu .menu__item[aria-checked="true"] { background: var(--component-menu-item-background-selected); }
-.period-menu .menu__check { color: var(--component-menu-item-text-selected); }
 
 /* ---------- Export report modal (132:10850) ---------- */
 .export-modal { background: var(--color-surface-inverse); }

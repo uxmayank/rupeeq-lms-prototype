@@ -17,9 +17,9 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const defaultFilters = () => ({
   feedback: [], subFeedback: '',
   city: '', occupation: '', income: '',
-  process: '', allocation: '', appointment: 'all',
+  process: '', allocation: '', appointment: '', // '' = nothing picked (same as All)
   agents: [],
-  aiPriority: 'any', qaMin: 0, qaMax: 100, fatal: false, aiAnalysed: false,
+  aiPriority: '', qaMin: 0, qaMax: 100, fatal: false, aiAnalysed: false,
   rqId: '', pan: '',
 });
 const clone = (f) => ({ ...f, feedback: [...f.feedback], agents: [...f.agents] });
@@ -51,7 +51,7 @@ function matchesFilters(l, f) {
   if (f.appointment === 'booked' && !l.appointment) return false;
   if (f.appointment === 'notBooked' && l.appointment) return false;
   if (f.agents.length && !f.agents.includes(l.agent)) return false;
-  if (f.aiPriority !== 'any' && l.aiPriority !== f.aiPriority) return false;
+  if (f.aiPriority && f.aiPriority !== 'any' && l.aiPriority !== f.aiPriority) return false;
   if ((f.qaMin > 0 || f.qaMax < 100) && (!l.aiAnalysed || l.qaScore < f.qaMin || l.qaScore > f.qaMax)) return false;
   if (f.fatal && !l.fatal) return false;
   if (f.aiAnalysed && !l.aiAnalysed) return false;
@@ -93,7 +93,7 @@ function sections(f) {
   const profile = [f.city && `City: ${f.city.trim()}`, f.occupation, f.income && INCOME_BANDS[f.income].label].filter(Boolean);
   const process = [f.process, f.allocation, APPOINTMENT_TEXT[f.appointment]].filter(Boolean);
   const qa = f.qaMin > 0 || f.qaMax < 100;
-  const ai = [f.aiPriority !== 'any' && `${PRIORITY_TEXT[f.aiPriority]} priority`, qa && `QA score ${f.qaMin}–${f.qaMax}`,
+  const ai = [f.aiPriority && f.aiPriority !== 'any' && `${PRIORITY_TEXT[f.aiPriority]} priority`, qa && `QA score ${f.qaMin}–${f.qaMax}`,
     f.fatal && 'Fatal calls only', f.aiAnalysed && 'AI analysed only'].filter(Boolean);
   const ids = [f.rqId && `RQ ID ${f.rqId.trim()}`, f.pan && `PAN ${f.pan.trim()}`].filter(Boolean);
   return {
@@ -116,9 +116,9 @@ function chips(f) {
   if (f.income) out.push({ label: `Income: ${INCOME_BANDS[f.income].label}`, remove: (x) => { x.income = ''; } });
   if (f.process) out.push({ label: `Process: ${f.process}`, remove: (x) => { x.process = ''; } });
   if (f.allocation) out.push({ label: `Allocation: ${f.allocation}`, remove: (x) => { x.allocation = ''; } });
-  if (f.appointment !== 'all') out.push({ label: APPOINTMENT_TEXT[f.appointment], remove: (x) => { x.appointment = 'all'; } });
+  if (f.appointment && f.appointment !== 'all') out.push({ label: APPOINTMENT_TEXT[f.appointment], remove: (x) => { x.appointment = ''; } });
   if (f.agents.length) out.push({ label: `Agent: ${listText(f.agents)}`, remove: (x) => { x.agents = []; } });
-  if (f.aiPriority !== 'any') out.push({ label: `AI priority: ${PRIORITY_TEXT[f.aiPriority]}`, remove: (x) => { x.aiPriority = 'any'; } });
+  if (f.aiPriority && f.aiPriority !== 'any') out.push({ label: `AI priority: ${PRIORITY_TEXT[f.aiPriority]}`, remove: (x) => { x.aiPriority = ''; } });
   if (f.qaMin > 0 || f.qaMax < 100) out.push({ label: `QA score: ${f.qaMin}–${f.qaMax}`, remove: (x) => { x.qaMin = 0; x.qaMax = 100; } });
   if (f.fatal) out.push({ label: 'Fatal calls only', remove: (x) => { x.fatal = false; } });
   if (f.aiAnalysed) out.push({ label: 'AI analysed only', remove: (x) => { x.aiAnalysed = false; } });
@@ -173,7 +173,7 @@ export default function initTeamLeads(root) {
     $('#tl-rows').innerHTML = pageRows.map((l) => {
       const fb = TEAM_FEEDBACK[l.feedback];
       return `
-        <tr class="${l.id === state.highlight ? 'is-new' : ''}" data-href="lead-details?id=${l.id}" data-id="${l.id}" data-name="${esc(l.name)}" tabindex="0">
+        <tr data-href="lead-details?id=${l.id}" data-id="${l.id}" data-name="${esc(l.name)}" tabindex="0">
           <td><span class="cell-title cell-title--strong">${l.id}</span><span class="cell-subtitle">${l.ref}</span></td>
           <td><span class="cell-title">${esc(l.name)}</span></td>
           <td><span class="cell-title">${fmtDate(l.date)}</span><span class="cell-subtitle">${l.time}</span></td>
@@ -432,11 +432,10 @@ export default function initTeamLeads(root) {
   window.addEventListener('resize', onViewport);
   window.addEventListener('scroll', onViewport, true);
 
-  // New lead from the Create Lead modal: show it at the top of the first page and highlight it
+  // New lead from the Create Lead modal: show it at the top of the first page
   if (onLeadCreated) document.removeEventListener('lead:created', onLeadCreated);
   onLeadCreated = (e) => {
     if (!root.isConnected || root.dataset.route !== 'team-leads') return;
-    state.highlight = e.detail.id;
     state.sort = 'newest';
     state.page = 1;
     render();

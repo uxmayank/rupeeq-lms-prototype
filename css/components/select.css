@@ -47,8 +47,4 @@
 .menu--list { gap: 2px; padding: 4px; box-shadow: var(--shadow-elevation-mid); }
 .menu--list .menu__item { gap: 8px; padding: 8px 12px; border-radius: var(--radius-4); }
 .menu--list .menu__item:hover { background: var(--component-menu-option-background-hover); }
-.menu--list .menu__item[aria-checked="true"] {
-  background: var(--component-menu-option-background-selected); color: var(--component-menu-option-text-selected);
-}
-.menu--list .menu__item:hover[aria-checked="true"] { background: var(--component-menu-option-background-selected); }
 .select__list { width: 320px; max-width: calc(100vw - 16px); }

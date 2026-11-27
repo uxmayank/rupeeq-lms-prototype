@@ -1,8 +1,7 @@
 /* Screen: Follow ups · Figma 126:4270. Layout pieces live in css/components/list-page.css
-   (toolbar, active filters, KPI row, bulk bar, selectable table), select.css, date-picker.css. */
+   (toolbar, active filters, KPI row, leads table), select.css, date-picker.css. */
 .follow-ups .card__heading { align-items: center; }
-.follow-ups .bulk-bar .select { flex: none; }
 /* Last comment wraps over several lines (rows grow to 85–105px) */
-.follow-ups .table--select td { padding-top: 12px; padding-bottom: 12px; }
-.follow-ups .table--select td:nth-child(5) .cell-title { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.follow-ups .table--list td { padding-top: 12px; padding-bottom: 12px; }
+.follow-ups .table--list td:nth-child(4) .cell-title { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .follow-ups .filter-popover__label { margin-top: 4px; }

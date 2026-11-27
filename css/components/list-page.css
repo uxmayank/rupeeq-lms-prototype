@@ -1,10 +1,5 @@
 /* List page pieces shared by Appointments and Follow ups (Figma 117:21112, 126:4270):
-   toolbar (search + view controls) · active filters row · 5-up KPI row · bulk actions bar ·
-   selectable table (checkbox column, indeterminate select-all) · empty row. */
-:root {
-  --color-surface-brand-subtle: #ede8f7;
-  --color-border-brand-subtle: #d5c8ec;
-}
+   toolbar (search + view controls) · active filters row · 5-up KPI row · leads table · empty row. */
 
 /* Toolbar — 64px: search on the left, Sort / Filter / Date on the right */
 .list-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
@@ -26,40 +21,15 @@
 .kpi-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin-bottom: 4px; }
 .kpi-row .kpi { min-height: 106px; }
 
-/* Bulk actions bar — sits between the card header and the table */
-.bulk-bar {
-  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  padding: 10px 16px;
-  background: var(--color-surface-brand-subtle);
-  border-bottom: 1px solid var(--color-border-brand-subtle);
-}
-.bulk-bar__selection { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; }
-.bulk-bar__count { color: var(--color-text-brand); white-space: nowrap; }
-.bulk-bar__submit { height: 36px; }
-
-/* Selectable table */
-.table--select { table-layout: fixed; min-width: 1100px; }
-.table--select col.col-select { width: 48px; }
-.table--select col.col-actions { width: 160px; }
-.table--select th.cell-select, .table--select td.cell-select { padding-right: 0; }
-.table--select td { vertical-align: middle; }
-.table--select .cell-title, .table--select .cell-subtitle { overflow-wrap: anywhere; }
-.table--select tbody tr.is-selected td { background: var(--color-surface-brand-subtle); }
-.table--select .checkbox { align-self: center; vertical-align: middle; }
-.table--select .chip { max-width: 100%; }
-.table--select .table__actions { gap: 4px; }
+/* Leads table */
+.table--list { table-layout: fixed; min-width: 1100px; }
+.table--list col.col-actions { width: 160px; }
+.table--list td { vertical-align: middle; }
+.table--list .cell-title, .table--list .cell-subtitle { overflow-wrap: anywhere; }
+.table--list .chip { max-width: 100%; }
+.table--list .table__actions { gap: 4px; }
 .table__empty td { padding: 48px 16px; text-align: center; color: var(--color-text-secondary); }
 .table__empty td:hover { background: var(--table-row-background-default) !important; }
-
-/* Checkbox — indeterminate (select-all with some rows ticked) */
-.checkbox__minus { display: none; width: 12px; height: 12px; color: #fff; }
-.checkbox__input:indeterminate + .checkbox__control .checkbox__box {
-  background: var(--component-checkbox-checked-background);
-  border-color: var(--component-checkbox-checked-background);
-}
-.checkbox__input:indeterminate + .checkbox__control .checkbox__box svg { opacity: 0; }
-.checkbox__input:indeterminate + .checkbox__control .checkbox__minus { display: inline-flex; }
-.checkbox__input:indeterminate + .checkbox__control .checkbox__minus svg { opacity: 1; }
 
 /* Sort menu (Menu / Sort by) */
 .sort-menu { min-width: 280px; }
@@ -70,5 +40,4 @@
 @media (max-width: 720px) {
   .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .list-toolbar .search-field { width: 100%; }
-  .bulk-bar .select { width: 100%; }
 }
