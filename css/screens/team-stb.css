@@ -1,0 +1,3 @@
+/* Screen: Team STB · Figma 129:7262. Shared list layout (toolbar, chips, KPI row, table, pagination)
+   lives in css/components/stb-list.css; only STB-specific tweaks go here. */
+.team-stb .stb-table td:nth-child(5) .cell-title { font-variant-numeric: tabular-nums; }

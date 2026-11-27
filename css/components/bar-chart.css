@@ -1,0 +1,83 @@
+/* Bar chart — Grouped vertical bars with legend, y-axis and hover tooltip. Built by js/components/bar-chart.js.
+   Figma: Bar chart (107:6158). Scale: 2.5px per unit when the top tick is 100. */
+:root {
+  --component-bar-chart-background: #ffffff;
+  --component-bar-chart-border: #e3e3e3;
+  --component-bar-chart-title-text: #212121;
+  --component-bar-chart-subtitle-text: #5c5c5c;
+  --component-bar-chart-legend-text: #5c5c5c;
+  --component-bar-chart-axis-text: #5c5c5c;
+  --component-bar-chart-category-text: #5c5c5c;
+  --component-bar-chart-value-text: #212121;
+  --component-bar-chart-series-1: #5b2bb6;
+  --component-bar-chart-series-2: #34ca8d;
+  --component-bar-chart-gridline-baseline: #e3e3e3;
+  --component-bar-chart-gridline-default: #f1f1f1;
+}
+
+.bar-chart {
+  position: relative;
+  display: flex; flex-direction: column; gap: 20px;
+  padding: 20px;
+  background: var(--component-bar-chart-background);
+  border: 1px solid var(--component-bar-chart-border);
+  border-radius: var(--radius-8);
+}
+
+/* Header */
+.bar-chart__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.bar-chart__heading { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bar-chart__title { margin: 0; color: var(--component-bar-chart-title-text); }
+.bar-chart__subtitle { margin: 0; color: var(--component-bar-chart-subtitle-text); }
+.bar-chart__legend { display: flex; align-items: center; gap: 16px; margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
+.bar-chart__legend-item { display: flex; align-items: center; gap: 6px; color: var(--component-bar-chart-legend-text); white-space: nowrap; }
+.bar-chart__swatch { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.bar-chart__legend-item--s1 .bar-chart__swatch { background: var(--component-bar-chart-series-1); }
+.bar-chart__legend-item--s2 .bar-chart__swatch { background: var(--component-bar-chart-series-2); }
+
+/* Chart: y-axis + plot */
+.bar-chart__chart { display: flex; align-items: flex-start; gap: 10px; width: 100%; overflow-x: auto; overflow-y: hidden; }
+.bar-chart__y-axis { position: relative; flex: none; width: 30px; height: 302px; color: var(--component-bar-chart-axis-text); text-align: right; }
+.bar-chart__tick { position: absolute; right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.bar-chart__plot { position: relative; flex: 1 1 0; min-width: calc(var(--groups, 6) * 80px); height: 302px; }
+.bar-chart__grid { position: absolute; inset: 0; pointer-events: none; }
+.bar-chart__gridline { position: absolute; left: 0; right: 0; height: 1px; background: var(--component-bar-chart-gridline-default); }
+.bar-chart__gridline--baseline { background: var(--component-bar-chart-gridline-baseline); }
+
+.bar-chart__groups { position: absolute; inset: 0; display: flex; align-items: stretch; }
+.bar-chart__group { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px; flex: 1 1 0; min-width: 0; }
+.bar-chart__bars { display: flex; align-items: stretch; gap: 12px; flex: 1 1 auto; }
+.bar-chart__category { color: var(--component-bar-chart-category-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+/* One bar + its value label. The whole column (full plot height) is the hover target. */
+.bar-chart__col {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px;
+  width: 28px; outline: none; cursor: default;
+  transition: opacity .15s;
+}
+.bar-chart__value { color: var(--component-bar-chart-value-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar-chart__bar { display: block; width: 28px; border-radius: var(--radius-4) var(--radius-4) 0 0; transition: height .4s ease, filter .15s; }
+.bar-chart__col--s1 .bar-chart__bar { background: var(--component-bar-chart-series-1); }
+.bar-chart__col--s2 .bar-chart__bar { background: var(--component-bar-chart-series-2); }
+.bar-chart__col.is-dimmed { opacity: .45; }
+.bar-chart__col:hover .bar-chart__bar { filter: brightness(1.08); }
+.bar-chart__col:focus-visible .bar-chart__bar { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+/* Tooltip */
+.bar-chart__tooltip {
+  position: absolute; z-index: 5; pointer-events: none;
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 8px 12px; min-width: 160px;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-8);
+  box-shadow: var(--shadow-popover);
+}
+.bar-chart__tooltip-category { margin: 0; color: var(--color-text-secondary); }
+.bar-chart__tooltip-row { display: flex; align-items: center; gap: 8px; margin: 0; white-space: nowrap; }
+.bar-chart__tooltip-key { width: 12px; height: 3px; border-radius: 2px; flex: none; }
+.bar-chart__tooltip--s1 .bar-chart__tooltip-key { background: var(--component-bar-chart-series-1); }
+.bar-chart__tooltip--s2 .bar-chart__tooltip-key { background: var(--component-bar-chart-series-2); }
+.bar-chart__tooltip-value { color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+.bar-chart__tooltip-name { color: var(--color-text-secondary); }

@@ -1,0 +1,31 @@
+/* Screen: My Team Leads · Figma 111:9519 */
+.team-leads { display: flex; flex-direction: column; gap: 4px; }
+.team-leads__header-actions { gap: 12px; }
+
+.team-leads__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+.team-leads__controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.team-leads__filter-btn.is-active { border-color: var(--color-surface-brand); color: var(--color-text-brand); }
+.team-leads__filter-btn.is-active .icon { color: var(--color-icon-brand); }
+
+.team-leads__active { display: flex; align-items: center; gap: 8px; padding: 0 0 12px; flex-wrap: wrap; }
+.team-leads__chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.team-leads__clear { font-size: 14px; line-height: 20px; color: var(--color-text-primary); padding: 4px; }
+
+.team-leads__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; }
+.team-leads__kpis .kpi { min-height: 0; }
+
+.team-leads__table td { height: 64px; }
+.team-leads__table td:last-child, .team-leads__table th:last-child { width: 1%; }
+.team-leads__card .pagination { border-top: 1px solid var(--table-row-border); }
+
+.team-leads__empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 48px 24px; text-align: center; color: var(--color-text-secondary); }
+.team-leads__empty p { margin: 0; }
+.team-leads__empty .h16 { color: var(--color-text-primary); }
+
+@media (max-width: 1100px) {
+  .team-leads__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .team-leads__kpis { grid-template-columns: 1fr; }
+  .team-leads__toolbar .search-field { width: 100%; }
+}

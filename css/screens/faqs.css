@@ -1,0 +1,137 @@
+/* Screen: FAQs · Figma 117:28376 (+ one frame per category tab) */
+
+:root {
+  --color-surface-brand-subtle: #ede8f7;
+  --color-surface-warning-subtle: #fef2e1;
+  --color-text-warning: #834c05;
+}
+
+/* Figma: 8px between header, toolbar, tabs and body */
+.faqs { display: flex; flex-direction: column; gap: 8px; }
+.faqs > .page-header { margin-bottom: 0; }
+
+/* ---------- Toolbar · search (Text field / Search, 40px) ---------- */
+.faqs__toolbar { padding: 12px 0; }
+.faqs__search .tf__field { height: 40px; cursor: text; }
+.faqs__search .tf__input { font-size: 14px; line-height: 20px; -webkit-appearance: none; appearance: none; }
+.faqs__search .tf__input::-webkit-search-cancel-button { cursor: pointer; }
+
+/* ---------- Body: question list + 340px sidebar ---------- */
+.faqs__body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.faqs__list { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.faqs__sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+.faqs__empty {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 48px 24px; text-align: center; color: var(--color-text-secondary);
+  background: var(--color-surface-primary); border: 1px solid var(--color-border-default); border-radius: var(--radius-12);
+}
+.faqs__empty strong { color: var(--color-text-primary); }
+
+/* ---------- FAQ item (faq-accordion) ---------- */
+.faq {
+  display: flex; flex-direction: column;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-12);
+  scroll-margin-top: calc(var(--top-bar-height) + 16px);
+  transition: border-color .12s, box-shadow .2s;
+}
+.faq:hover { border-color: var(--component-text-field-border-hover); }
+.faq.is-flash { box-shadow: 0 0 0 3px var(--focus-ring); }
+
+.faq__trigger {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%;
+  padding: 16px 20px; border: 0; border-radius: var(--radius-12); background: none;
+  text-align: left; cursor: pointer;
+}
+.faq__trigger:focus-visible { outline-offset: -2px; }
+
+/* Count badge — Medium; Primary subtle when closed, Primary intense when open */
+.faq__num { min-width: 30px; }
+.faq__trigger[aria-expanded="true"] .faq__num {
+  background: var(--count-badge-primary-intense-background); color: var(--count-badge-primary-intense-text);
+}
+
+.faq__question { display: flex; flex-direction: column; gap: 6px; flex: 1 1 0; min-width: 0; }
+.faq__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.faq__tags .chip { height: 24px; padding: 0 8px; }
+.faq__title { margin: 0; color: var(--color-text-primary); }
+
+.faq__chevron { margin-top: 4px; transition: transform .15s ease; }
+.faq__trigger[aria-expanded="true"] .faq__chevron { transform: rotate(180deg); }
+
+/* Answer — indented 40px under the question text (Figma: answer pl 40) */
+.faq__answer { display: flex; flex-direction: column; gap: 12px; padding: 0 20px 16px 60px; }
+
+.faq__rebuttal {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 12px 16px; border-radius: var(--radius-8);
+  background: var(--color-surface-secondary);
+}
+.faq__label { color: var(--color-text-brand); }
+.faq__rebuttal p { margin: 0; color: var(--color-text-primary); }
+
+.faq__or { display: flex; align-items: center; gap: 8px; color: var(--color-text-tertiary); }
+.faq__or::before, .faq__or::after { content: ''; flex: 1 1 0; height: 1px; background: var(--color-border-subtle); }
+
+.faq__tip {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 10px 16px; border-radius: var(--radius-8);
+  background: var(--color-surface-brand-subtle);
+}
+.faq__tip-label { flex: none; color: var(--color-text-brand); line-height: 20px; }
+.faq__tip p { margin: 0; flex: 1 1 0; min-width: 0; color: var(--color-text-primary); }
+
+.faq__pending {
+  margin: 0; padding: 12px 16px; border-radius: var(--radius-8);
+  background: var(--color-surface-warning-subtle); color: var(--color-text-warning);
+}
+
+/* ---------- Sidebar cards ---------- */
+.faqs-card {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-12);
+}
+.faqs-card__header { display: flex; flex-direction: column; gap: 4px; }
+.faqs-card__title { margin: 0; color: var(--color-text-primary); }
+.faqs-card__subtitle { margin: 0; color: var(--color-text-secondary); }
+
+/* Quick facts */
+.faqs-facts { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.faqs-facts__row { display: flex; flex-direction: column; gap: 2px; }
+.faqs-facts__row + .faqs-facts__row { padding-top: 12px; border-top: 1px solid var(--color-border-subtle); }
+.faqs-facts dt { color: var(--color-text-tertiary); }
+.faqs-facts dd { margin: 0; color: var(--color-text-primary); }
+
+/* Top 10 FAQs */
+.faqs-top { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.faqs-top__item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 0; border: 0; border-radius: var(--radius-4); background: none;
+  text-align: left; cursor: pointer;
+}
+.faqs-top__num { flex: none; width: 14px; color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; }
+.faqs-top__text { flex: 1 1 0; min-width: 0; color: var(--color-text-primary); }
+.faqs-top__ref { flex: none; color: var(--color-text-brand); }
+.faqs-top__item:hover .faqs-top__text { color: var(--color-text-brand); text-decoration: underline; }
+
+/* Call reminder */
+.faqs-reminder {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px;
+  border-radius: var(--radius-12); background: var(--color-surface-brand-subtle);
+}
+.faqs-reminder__title { margin: 0; color: var(--color-text-brand); }
+.faqs-reminder__text { margin: 0; color: var(--color-text-primary); }
+
+@media (max-width: 1100px) {
+  .faqs__body { grid-template-columns: minmax(0, 1fr); }
+  .faqs__sidebar { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+}
+@media (max-width: 600px) {
+  .tabs { padding: 0 4px; }
+  .faq__trigger { padding: 16px; }
+  .faq__answer { padding: 0 16px 16px; }
+}

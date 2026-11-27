@@ -1,0 +1,61 @@
+/* Toast card — icon · title + message · dismiss. Stacks top-right under the top bar.
+   Figma: Toast (111:11896), used on Lead details (117:20809). Created by js/components/toast-card.js. */
+:root {
+  --component-toast-positive-subtle-background: #e7f9e7;
+  --component-toast-positive-subtle-border: #c4efc3;
+  --component-toast-positive-subtle-text: #1e6b1c;
+  --component-toast-positive-subtle-text-body: #30aa2c;
+  --component-toast-negative-subtle-background: #fbe8e7;
+  --component-toast-negative-subtle-border: #f5c9c6;
+  --component-toast-negative-subtle-text: #821b13;
+  --component-toast-negative-subtle-text-body: #d92d20;
+  --component-toast-information-subtle-background: #e6effb;
+  --component-toast-information-subtle-border: #c5daf6;
+  --component-toast-information-subtle-text: #114383;
+  --component-toast-information-subtle-text-body: #1f6fd1;
+  --component-toast-notice-subtle-background: #fef2e1;
+  --component-toast-notice-subtle-border: #fddeb6;
+  --component-toast-notice-subtle-text: #834c05;
+  --component-toast-notice-subtle-text-body: #b26a07;
+  --elevation-high: 0 2px 6px rgba(33, 33, 33, 0.08), 0 8px 24px rgba(33, 33, 33, 0.12);
+}
+
+.toast-card-stack {
+  position: fixed; z-index: 70;
+  top: calc(var(--top-bar-height) + 16px); right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 12px;
+  width: 400px; max-width: calc(100% - 32px);
+  pointer-events: none;
+}
+
+.toast-card {
+  position: relative; pointer-events: auto;
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 16px; border: 1px solid; border-radius: var(--radius-8);
+  box-shadow: var(--elevation-high);
+  animation: toast-card-in .2s ease;
+}
+.toast-card.is-leaving { animation: toast-card-out .16s ease forwards; }
+.toast-card__icon { color: inherit; }
+.toast-card__content { display: flex; flex-direction: column; gap: 4px; flex: 1 1 0; min-width: 0; padding-right: 32px; }
+.toast-card__title, .toast-card__message { margin: 0; }
+.toast-card__dismiss {
+  position: absolute; top: 9px; right: 11px;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-8);
+  background: none; color: inherit; cursor: pointer;
+}
+.toast-card__dismiss .icon { color: inherit; }
+.toast-card__dismiss:hover { background: rgba(33, 33, 33, 0.06); }
+
+.toast-card--positive { background: var(--component-toast-positive-subtle-background); border-color: var(--component-toast-positive-subtle-border); color: var(--component-toast-positive-subtle-text); }
+.toast-card--positive .toast-card__message { color: var(--component-toast-positive-subtle-text-body); }
+.toast-card--negative { background: var(--component-toast-negative-subtle-background); border-color: var(--component-toast-negative-subtle-border); color: var(--component-toast-negative-subtle-text); }
+.toast-card--negative .toast-card__message { color: var(--component-toast-negative-subtle-text-body); }
+.toast-card--information { background: var(--component-toast-information-subtle-background); border-color: var(--component-toast-information-subtle-border); color: var(--component-toast-information-subtle-text); }
+.toast-card--information .toast-card__message { color: var(--component-toast-information-subtle-text-body); }
+.toast-card--notice { background: var(--component-toast-notice-subtle-background); border-color: var(--component-toast-notice-subtle-border); color: var(--component-toast-notice-subtle-text); }
+.toast-card--notice .toast-card__message { color: var(--component-toast-notice-subtle-text-body); }
+
+@keyframes toast-card-in { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes toast-card-out { to { opacity: 0; transform: translateY(-8px); } }

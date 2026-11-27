@@ -2,25 +2,30 @@
 
 Clickable prototype of the RupeeQ LMS web app, built screen by screen from the Figma file **Final Screens**.
 
-**Live:** https://uxmayank.github.io/rupeeq-lms-prototype/
+**Live:** https://uxmayank.github.io/rupeeq-lms-prototype/ — sign in with any username and a password of 6+ characters.
 
 ## Structure
 
 ```
-index.html                 App shell: fonts, stylesheets, #app container
+index.html                 App shell: fonts, every stylesheet, #app container
+partials/                  Top bar, side nav, and feature modals (partials/features/)
+screens/                   Screen markup, loaded into the shell by the router
 css/
   tokens.css               Design tokens (mirror DS - Foundations variables)
   base.css                 Reset + text styles (h24, b14, l12, a14 …)
-  components/              One file per component (text-field, button, checkbox, alert, toast)
-  screens/                 One file per screen (login …)
+  components/              One file per component (button, table, chip, modal, date-picker …)
+  layout/                  App shell, top bar, side nav
+  screens/                 One file per screen
+  features/                Styles for feature modals (AI call analysis, obligation sheet)
 js/
-  app.js                   Hash router — registers every screen
-  components/              Component behaviour (text-field, toast)
-  screens/                 Screen logic (login …)
-screens/                   Screen markup, loaded into #app by the router
+  app.js                   Hash router — every screen and feature is registered here
+  components/              Component behaviour (icons, popover, modal, tabs, date picker …)
+  screens/                 Screen logic — export default function init(root, params)
+  features/                Modals opened from any screen via data-feature="<name>"
+  data/                    Example data (not real customers)
 assets/
-  images/                  Logo, illustrations, screenshots
-  icons/                   SVG icons exported from Figma
+  images/                  Logo, avatar, illustrations
+  icons/                   SVG icons from Figma, painted with currentColor
 deploy.sh                  Commit + push to GitHub Pages
 ```
 
@@ -29,13 +34,31 @@ deploy.sh                  Commit + push to GitHub Pages
 | Route | Screen | Figma node |
 | --- | --- | --- |
 | `#login` | Login | 134:36959 |
+| `#dashboard` | Performance Dashboard (+ period menu, export, exported) | 111:8779, 132:10497, 132:10850, 132:11355 |
+| `#team-leads` | My Team Leads (+ filter popover) | 111:9519, 111:10195 … 111:10510 |
+| `#lead-details?id=…` | Lead Details (+ bank application, add bank, delete, toast) | 117:20623, 134:36213, 134:36182, 134:36498, 117:20809 |
+| `#appointments` | Appointments (+ action / agent menus) | 117:21112, 124:2947, 124:3492 |
+| `#follow-ups` | Follow ups (+ sort, filter, date) | 126:4270, 128:4929, 128:5249, 128:5591 |
+| `#team-stb` | Team STB | 129:7262 |
+| `#team-dnd` | Team DND | 130:7742 |
+| `#faqs` | FAQs (5 tabs) | 117:28376, 117:28723, 117:28914, 117:29052, 117:29177 |
+| `#scripts` | Scripts (Flexi OD, ACE English / Hindi) | 117:29313, 117:29602, 117:29875 |
+
+Feature modals (from Lead Details): AI call analysis (134:34266, 134:34482), Obligation sheet with Add Loan / Add Card / Payment history (134:35360, 134:35314, 134:35340, 134:35554).
+
+## Conventions
+
+- Icons: `<span class="icon" data-icon="bell"></span>` — inlined from `assets/icons/bell.svg`, coloured with CSS `color`.
+- Dropdowns: trigger `data-popover="panel-id"`, panel `<div class="popover" id="panel-id" hidden>`.
+- Modals: `data-modal-open="id"` / `data-modal-close`, or `openModal(id)`.
+- Feature modals: any element with `data-feature="call-analysis"` or `data-feature="obligation-sheet"`.
 
 ## Adding a screen
 
 1. `screens/<name>.html` — markup
 2. `css/screens/<name>.css` — styles, linked in `index.html`
-3. `js/screens/<name>.js` — `export default function init(root) {}`
-4. Register it in `routes` in `js/app.js`
+3. `js/screens/<name>.js` — `export default function init(root, params) {}`
+4. Register it in `routes` in `js/app.js` (and add a side-nav link in `partials/side-nav.html` if needed)
 
 ## Run locally
 

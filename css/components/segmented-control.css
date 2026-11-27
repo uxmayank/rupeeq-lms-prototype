@@ -1,0 +1,40 @@
+/* Segmented control — pick one of 2–4 related options in a row. Figma: Segmented control (109:6919).
+   <div class="segmented" role="radiogroup" aria-label="Format">
+     <label class="segmented__item"><input class="segmented__input" type="radio" name="f" value="xlsx" checked><span class="segmented__label">Excel (.xlsx)</span></label>
+     …
+   </div> */
+:root {
+  --component-segmented-control-container-background: #ffffff;
+  --component-segmented-control-container-border: #e3e3e3;
+  --component-segmented-control-item-background-hover: #f9f9f9;
+  --component-segmented-control-item-background-selected: #ede8f7;
+  --component-segmented-control-item-border-selected: #d5c8ec;
+  --component-segmented-control-item-text-default: #5c5c5c;
+  --component-segmented-control-item-text-selected: #5b2bb6;
+}
+
+.segmented {
+  display: flex; gap: 2px; width: 100%; padding: 4px;
+  background: var(--component-segmented-control-container-background);
+  border: 1px solid var(--component-segmented-control-container-border);
+  border-radius: var(--radius-6);
+}
+.segmented__item { position: relative; display: flex; flex: 1 1 0; min-width: 0; cursor: pointer; }
+.segmented__input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.segmented__label {
+  display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-width: 0;
+  height: 32px; padding: 0 12px;
+  border: 1px solid transparent; border-radius: var(--radius-4);
+  color: var(--component-segmented-control-item-text-default);
+  font-size: 14px; line-height: 20px; font-weight: 400;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background .12s, border-color .12s;
+}
+.segmented__item:hover .segmented__label { background: var(--component-segmented-control-item-background-hover); }
+.segmented__input:checked + .segmented__label {
+  background: var(--component-segmented-control-item-background-selected);
+  border-color: var(--component-segmented-control-item-border-selected);
+  color: var(--component-segmented-control-item-text-selected);
+  font-weight: 500;
+}
+.segmented__input:focus-visible + .segmented__label { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }

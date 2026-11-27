@@ -1,0 +1,49 @@
+<!-- Screen: FAQs · Figma: Final Screens › LMS / FAQs / Dispositions (117:28376), Need & Interest (117:28723),
+     Rate & Fees (117:28914), Using OD (117:29052), Trust & Privacy (117:29177).
+     Questions, tabs and sidebar content are rendered from js/data/faqs.js by js/screens/faqs.js. -->
+<div class="faqs">
+  <header class="page-header">
+    <div class="page-header__text">
+      <h1 class="page-header__title h24">FAQs</h1>
+      <p class="page-header__subtitle b12">Rebuttals for common customer objections on Overdraft (OD) calls. Open a question to see what to say.</p>
+    </div>
+  </header>
+
+  <div class="faqs__toolbar">
+    <div class="tf faqs__search">
+      <label class="tf__field" for="faq-search">
+        <span class="icon icon--16" data-icon="search"></span>
+        <input class="tf__input" id="faq-search" type="search" placeholder="Search questions, e.g. processing fee" autocomplete="off" aria-label="Search questions">
+      </label>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="FAQ categories" id="faq-tabs"></div>
+
+  <div class="faqs__body">
+    <div class="faqs__list" id="faq-list" role="tabpanel" aria-labelledby="faq-tabs"></div>
+
+    <aside class="faqs__sidebar" aria-label="Call aids">
+      <section class="faqs-card">
+        <div class="faqs-card__header">
+          <h2 class="faqs-card__title h16">Quick facts</h2>
+          <p class="faqs-card__subtitle b12">Keep these handy while you are on a call.</p>
+        </div>
+        <dl class="faqs-facts" id="faq-facts"></dl>
+      </section>
+
+      <section class="faqs-card">
+        <div class="faqs-card__header">
+          <h2 class="faqs-card__title h16">Top 10 FAQs</h2>
+          <p class="faqs-card__subtitle b12">Most asked on OD calls.</p>
+        </div>
+        <ol class="faqs-top" id="faq-top"></ol>
+      </section>
+
+      <section class="faqs-reminder">
+        <h2 class="faqs-reminder__title l14">Calls are recorded</h2>
+        <p class="faqs-reminder__text b12">Recorded for training, quality and customer safety (as per TRAI guidelines). Never promise anything you can’t commit to.</p>
+      </section>
+    </aside>
+  </div>
+</div>

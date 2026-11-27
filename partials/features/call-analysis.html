@@ -1,0 +1,141 @@
+<!-- AI call analysis — Figma 134:34266. Opened by js/features/call-analysis.js (open()). Filled with data at open time. -->
+<div class="modal ca" id="call-analysis-modal" role="dialog" aria-modal="true" aria-labelledby="ca-title" hidden>
+  <div class="modal__panel ca__panel">
+    <header class="modal__header ca__header">
+      <span class="ca__header-icon"><span class="icon icon--16" data-icon="sparkles"></span></span>
+      <div class="ca__heading">
+        <h2 class="modal__title h16" id="ca-title">AI call analysis</h2>
+        <div class="ca__meta b12">
+          <span data-ca="lead"></span>
+          <span aria-hidden="true">·</span>
+          <span data-ca="analysed"></span>
+          <span class="chip ca__chip" data-ca="call-status"></span>
+        </div>
+      </div>
+      <button type="button" class="icon-btn icon-btn--sm" data-modal-close aria-label="Close"><span class="icon" data-icon="close"></span></button>
+    </header>
+
+    <div class="modal__body ca__body">
+      <!-- Quick actions -->
+      <section class="ca__section" aria-labelledby="ca-qa-title">
+        <h3 class="ca__section-title a14" id="ca-qa-title">Quick Actions</h3>
+        <div class="ca__actions">
+          <div class="ca__action">
+            <span class="ca__action-icon ca__action-icon--negative"><span class="icon" data-icon="alert-triangle"></span></span>
+            <div class="ca__action-text">
+              <p class="ca__action-title ca__action-title--negative a14" data-ca="fatal-title"></p>
+              <p class="ca__action-desc b14" data-ca="fatal-desc"></p>
+            </div>
+            <button type="button" class="btn btn--sm btn--negative" data-ca-action="compliance">Compliance review</button>
+          </div>
+          <div class="ca__action">
+            <span class="ca__action-icon"><span class="icon" data-icon="zap"></span></span>
+            <div class="ca__action-text">
+              <p class="ca__action-title a14">Recommended action</p>
+              <p class="ca__action-desc b14" data-ca="recommendation"></p>
+            </div>
+            <button type="button" class="btn btn--sm btn--secondary" data-ca-action="recovery">Recovery queue<span class="icon icon--16" data-icon="arrow-right"></span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Overview -->
+      <section class="ca__overview" aria-label="Overview">
+        <div class="ca__summary">
+          <h3 class="a14">Summary</h3>
+          <p class="b14" data-ca="summary"></p>
+        </div>
+        <div class="ca__stats">
+          <div class="ca__score">
+            <div class="ca__ring" data-ca="ring">
+              <svg width="68" height="68" viewBox="0 0 68 68" aria-hidden="true">
+                <circle class="ca__ring-track" cx="34" cy="34" r="32.64" fill="none" stroke-width="2.72"></circle>
+                <circle class="ca__ring-bar" cx="34" cy="34" r="32.64" fill="none" stroke-width="2.72" transform="rotate(-90 34 34)"></circle>
+              </svg>
+              <div class="ca__ring-value">
+                <span class="l12" data-ca="score"></span>
+                <span class="ca__b10">QA score</span>
+              </div>
+            </div>
+            <span class="chip ca__chip" data-ca="score-chip"></span>
+            <p class="b12 text-secondary" data-ca="passed"></p>
+          </div>
+          <div class="ca__signals" data-ca="signals"></div>
+        </div>
+      </section>
+
+      <!-- Scorecard -->
+      <section class="ca__section" aria-labelledby="ca-sc-title">
+        <div class="ca__sc-head">
+          <h3 class="a14" id="ca-sc-title">Scorecard</h3>
+          <span class="ca__legend b12"><span class="ca__sw ca__sw--good"></span>≥70%</span>
+          <span class="ca__legend b12"><span class="ca__sw ca__sw--mid"></span>40–69%</span>
+          <span class="ca__legend b12"><span class="ca__sw ca__sw--low"></span>&lt;40%</span>
+          <span class="ca__legend b12"><span class="ca__sw ca__sw--target"></span><span data-ca="target-label"></span></span>
+        </div>
+        <div class="ca__chart" data-ca="scorecard"></div>
+      </section>
+
+      <!-- Details -->
+      <div class="ca__details">
+        <section class="ca__card" aria-labelledby="ca-agent-title">
+          <header class="ca__card-head">
+            <span class="ca__card-icon"><span class="icon" data-icon="user"></span></span>
+            <h3 class="a14" id="ca-agent-title">Agent check</h3>
+          </header>
+          <div class="ca__card-body">
+            <div class="ca__field">
+              <span class="b12 text-tertiary">Interest mismatch</span>
+              <span class="chip ca__chip" data-ca="mismatch"></span>
+            </div>
+            <div class="ca__field">
+              <span class="b12 text-tertiary">Agent disposition</span>
+              <p class="b14" data-ca="disposition"></p>
+            </div>
+          </div>
+        </section>
+        <section class="ca__card" aria-labelledby="ca-call-title">
+          <header class="ca__card-head">
+            <span class="ca__card-icon"><span class="icon" data-icon="phone"></span></span>
+            <h3 class="a14" id="ca-call-title">Call details</h3>
+          </header>
+          <div class="ca__card-body">
+            <div class="ca__field">
+              <span class="b12 text-tertiary">Analysed at</span>
+              <p class="l14" data-ca="analysed-at"></p>
+            </div>
+            <div class="ca__rec">
+              <button type="button" class="ca__rec-play" data-ca-action="play" aria-label="Play call recording" aria-pressed="false">
+                <span class="icon icon--24" data-icon="record"></span>
+                <span class="ca__rec-pause" aria-hidden="true"></span>
+              </button>
+              <div class="ca__rec-text">
+                <span class="l12">Call recording <span class="ca__rec-time b12 text-tertiary" data-ca="rec-time"></span></span>
+                <span class="ca__rec-file b12" data-ca="rec-file"></span>
+                <span class="ca__rec-track" data-ca="rec-track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ca__rec-progress" data-ca="rec-progress"></span></span>
+              </div>
+              <button type="button" class="icon-btn icon-btn--sm" data-ca-action="copy" aria-label="Copy file name"><span class="icon" data-icon="copy"></span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Previous analysed calls (expanded from the footer) -->
+      <section class="ca__history" id="ca-history" aria-label="Previous analysed calls" hidden>
+        <h3 class="a14">Previous analysed calls</h3>
+        <div class="ca__history-list" data-ca="history"></div>
+      </section>
+    </div>
+
+    <footer class="modal__footer ca__footer">
+      <button type="button" class="ca__toggle a14" data-ca-action="history" aria-expanded="false" aria-controls="ca-history">
+        <span data-ca="history-label"></span>
+        <span class="icon" data-icon="chevron-down"></span>
+      </button>
+      <div class="ca__footer-actions">
+        <button type="button" class="btn btn--secondary" data-ca-action="report"><span class="icon" data-icon="download"></span>Report</button>
+        <button type="button" class="btn btn--primary" data-modal-close autofocus>Done</button>
+      </div>
+    </footer>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<!-- Screen: Script · Figma: Final Screens › LMS / Script / Flexi OD (117:29313), ACE / English (117:29602),
+     ACE / Hindi (117:29875). Steps, call flow and sidebar are rendered from js/data/scripts.js by js/screens/scripts.js. -->
+<div class="scripts page-stack">
+  <header class="page-header">
+    <div class="page-header__text">
+      <h1 class="page-header__title h24">Script</h1>
+      <p class="page-header__subtitle b12">Follow the steps in order. Words in purple brackets are blanks — fill them with the customer’s details.</p>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Scripts" id="script-tabs"></div>
+
+  <div class="scripts__meta">
+    <div class="scripts__info">
+      <span class="chip chip--information scripts__chip" id="script-language-chip" hidden></span>
+      <p class="b14" id="script-meta"></p>
+    </div>
+    <div class="scripts__language" id="script-language" hidden>
+      <span class="l14">Language</span>
+      <div class="segmented scripts__segmented" role="radiogroup" aria-label="Language" id="script-language-options"></div>
+    </div>
+  </div>
+
+  <div class="scripts__body">
+    <nav class="script-flow" aria-label="Call flow">
+      <div class="script-flow__header">
+        <h2 class="script-flow__title a14">Call flow</h2>
+        <p class="script-flow__subtitle b12" id="script-flow-count"></p>
+      </div>
+      <div class="script-flow__list" id="script-flow"></div>
+    </nav>
+
+    <div class="scripts__steps" id="script-steps"></div>
+
+    <aside class="scripts__sidebar" id="script-sidebar" aria-label="Call aids"></aside>
+  </div>
+</div>

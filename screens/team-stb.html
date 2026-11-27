@@ -1,0 +1,96 @@
+<!-- Screen: Team STB · Figma: Final Screens › Team STB (129:7262) -->
+<div class="team-stb stb-page">
+  <header class="page-header">
+    <div class="page-header__text">
+      <h1 class="page-header__title h24">Team STB</h1>
+      <p class="page-header__subtitle b12">Leads sent to banks, with their approval and disbursal status.</p>
+    </div>
+    <div class="page-header__actions">
+      <button class="btn btn--secondary" type="button" data-action-export><span class="icon" data-icon="download"></span>Export</button>
+    </div>
+  </header>
+
+  <div class="stb-toolbar">
+    <label class="stb-search">
+      <span class="icon" data-icon="search"></span>
+      <span class="sr-only">Search leads</span>
+      <input class="stb-search__input" type="search" placeholder="Search by name, lead ID, RQ ID or PAN" data-list="search" autocomplete="off">
+    </label>
+    <div class="stb-toolbar__controls">
+      <button class="btn btn--secondary" type="button" data-popover="stb-sort-menu" aria-expanded="false" aria-haspopup="menu"><span class="icon" data-icon="arrow-sort"></span>Sort by</button>
+      <button class="btn btn--secondary" type="button" data-popover="stb-filter-panel" aria-expanded="false" aria-haspopup="dialog"><span class="icon" data-icon="filter"></span>Filter</button>
+      <button class="btn btn--secondary" type="button" data-popover="stb-date-menu" aria-expanded="false" aria-haspopup="menu"><span data-list="date-label">26 – 27 Nov 2026</span><span class="icon" data-icon="chevron-down"></span></button>
+    </div>
+  </div>
+
+  <div class="popover menu" id="stb-sort-menu" role="menu" data-align="end" hidden></div>
+  <div class="popover stb-filter-panel" id="stb-filter-panel" role="dialog" aria-label="Filters" data-align="end" hidden></div>
+  <div class="popover menu" id="stb-date-menu" role="menu" data-align="end" hidden></div>
+
+  <div class="stb-chips" data-list="chips" aria-label="Active filters"></div>
+
+  <section class="stb-kpis" aria-label="Summary">
+    <article class="kpi">
+      <div class="kpi__header">
+        <div class="kpi__heading"><p class="kpi__label b14">Approved amount</p><p class="kpi__caption b12" data-kpi="approved-caption">3 leads · This period</p></div>
+        <span class="icon-badge"><span class="icon" data-icon="money"></span></span>
+      </div>
+      <p class="kpi__value h20" data-kpi="approved">₹37,41,644</p>
+    </article>
+    <article class="kpi">
+      <div class="kpi__header">
+        <div class="kpi__heading"><p class="kpi__label b14">Disbursed amount</p><p class="kpi__caption b12" data-kpi="disbursed-caption">3 leads · This period</p></div>
+        <span class="icon-badge"><span class="icon" data-icon="money"></span></span>
+      </div>
+      <p class="kpi__value h20" data-kpi="disbursed">₹37,41,644</p>
+    </article>
+    <article class="kpi">
+      <div class="kpi__header">
+        <div class="kpi__heading"><p class="kpi__label b14">Sent to bank</p><p class="kpi__caption b12">Leads with a bank right now</p></div>
+        <span class="icon-badge"><span class="icon" data-icon="bank"></span></span>
+      </div>
+      <p class="kpi__value h20" data-kpi="with-bank">1</p>
+    </article>
+  </section>
+
+  <section class="card">
+    <header class="card__header">
+      <div class="card__heading">
+        <div class="stb-card-text">
+          <h2 class="card__title h16">Sent to bank leads</h2>
+          <p class="card__subtitle b12" data-list="product" style="margin:0">Personal loans</p>
+        </div>
+        <span class="count-badge" data-list="count">1</span>
+      </div>
+    </header>
+    <div class="table-wrap">
+      <table class="table stb-table">
+        <colgroup><col span="8"><col class="stb-col-actions"></colgroup>
+        <thead>
+          <tr><th>LEAD ID</th><th>CUSTOMER</th><th>DISBURSED ON</th><th>BANK</th><th>DISBURSED AMT.</th><th>MONTHLY INC.</th><th>SUB-FEEDBACK</th><th>STATUS</th><th>ACTIONS</th></tr>
+        </thead>
+        <tbody id="stb-rows"></tbody>
+      </table>
+    </div>
+    <div class="stb-pagination" data-list="pagination">
+      <div class="stb-pagination__size">
+        <span class="b14">Show</span>
+        <button class="stb-pagination__select b14" type="button" data-popover="stb-size-menu" aria-expanded="false" aria-haspopup="menu" aria-label="Rows per page"><span data-list="size">10</span><span class="icon icon--16" data-icon="chevron-down"></span></button>
+      </div>
+      <div class="stb-pagination__pager">
+        <span class="stb-pagination__range b14" data-list="range" aria-live="polite">1–1 of 1 lead</span>
+        <div class="stb-pagination__nav">
+          <button class="icon-btn icon-btn--sm" type="button" data-page="prev" aria-label="Previous page"><span class="icon icon--16" data-icon="chevron-left"></span></button>
+          <button class="icon-btn icon-btn--sm" type="button" data-page="next" aria-label="Next page"><span class="icon icon--16" data-icon="chevron-right"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="popover menu stb-size-menu" id="stb-size-menu" role="menu" hidden>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="true" data-value="10">10<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="20">20<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="50">50<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="100">100<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+  </div>
+</div>

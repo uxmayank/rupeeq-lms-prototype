@@ -1,0 +1,49 @@
+/* Tabs — switch between views of the same content. Figma: Tabs (83:1185), _Tabs/ Item (83:1142).
+   Behaviour: js/components/tabs.js.
+   <div class="tabs" role="tablist" aria-label="…">
+     <button class="tabs__item" role="tab" type="button" aria-selected="true" data-tab="a">
+       <span class="tabs__label">Dispositions</span><span class="tabs__count">18</span>
+     </button>
+     …
+   </div> */
+:root {
+  --component-tabs-container-border: #f1f1f1;
+  --component-tabs-item-text-default: #5c5c5c;
+  --component-tabs-item-text-selected: #5b2bb6;
+  --component-tabs-indicator-selected: #5b2bb6;
+  --count-badge-primary-intense-background: #5b2bb6;
+  --count-badge-primary-intense-text: #ffffff;
+}
+
+.tabs {
+  display: flex; align-items: flex-end; gap: 24px;
+  padding: 0 24px; overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid var(--component-tabs-container-border);
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tabs__item {
+  position: relative; display: flex; align-items: center; gap: 6px; flex: none;
+  padding: 14px 0; border: 0; background: none; cursor: pointer;
+  color: var(--component-tabs-item-text-default);
+  font-size: 14px; line-height: 20px; font-weight: 400; white-space: nowrap;
+}
+.tabs__item::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: transparent; transition: background .12s;
+}
+.tabs__item:hover { color: var(--color-text-primary); }
+.tabs__item[aria-selected="true"] { color: var(--component-tabs-item-text-selected); font-weight: 500; }
+.tabs__item[aria-selected="true"]::after { background: var(--component-tabs-indicator-selected); }
+.tabs__item:focus-visible { outline-offset: -2px; }
+
+/* Count badge — Small (20px). Neutral subtle by default, Primary intense on the selected tab. */
+.tabs__count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-6);
+  background: var(--count-badge-neutral-subtle-background); color: var(--count-badge-neutral-subtle-text);
+  font-size: 12px; line-height: 16px; font-weight: 500; font-variant-numeric: tabular-nums;
+}
+.tabs__item[aria-selected="true"] .tabs__count {
+  background: var(--count-badge-primary-intense-background); color: var(--count-badge-primary-intense-text);
+}

@@ -1,0 +1,25 @@
+/* Filter chip — an applied filter with a dismiss button. Figma: Filter chip (Active filters row).
+   <span class="filter-chip l12">Feedback: Follow Up<button class="filter-chip__dismiss" aria-label="Remove filter"><span class="icon icon--16" data-icon="close"></span></button></span> */
+:root {
+  --filter-chip-background-default: #e6effb;
+  --filter-chip-border-default: #c5daf6;
+  --filter-chip-text-default: #114383;
+}
+
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 4px; flex: none; max-width: 100%;
+  height: 28px; padding: 0 8px 0 16px;
+  background: var(--filter-chip-background-default);
+  border: 1px solid var(--filter-chip-border-default);
+  border-radius: var(--radius-6);
+  color: var(--filter-chip-text-default);
+  white-space: nowrap;
+}
+.filter-chip__text { overflow: hidden; text-overflow: ellipsis; }
+.filter-chip__dismiss {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 20px; height: 20px; padding: 0; border: 0; border-radius: var(--radius-4);
+  background: none; color: inherit; cursor: pointer;
+}
+.filter-chip__dismiss .icon { color: inherit; }
+.filter-chip__dismiss:hover { background: rgba(17, 67, 131, .08); }

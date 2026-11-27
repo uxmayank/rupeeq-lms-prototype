@@ -1,0 +1,305 @@
+<!-- Obligation sheet — Figma 134:35360, with Add Loan (134:35314) and Add Card (134:35340).
+     Opened by js/features/obligation-sheet.js (open()). Table rows and totals are rendered at open time. -->
+<div class="modal ob" id="obligation-sheet-modal" role="dialog" aria-modal="true" aria-labelledby="ob-title" hidden>
+  <div class="modal__panel ob__panel">
+    <header class="modal__header ob__header">
+      <div class="ob__heading">
+        <h2 class="modal__title h16" id="ob-title">Obligation sheet</h2>
+        <p class="b12 text-tertiary" data-ob="lead"></p>
+      </div>
+      <div class="ob__header-actions">
+        <div class="segmented ob__tabs" role="radiogroup" aria-label="Sheet view">
+          <label class="segmented__item"><input class="segmented__input" type="radio" name="ob-view" value="obligations" checked><span class="segmented__label">Obligations</span></label>
+          <label class="segmented__item"><input class="segmented__input" type="radio" name="ob-view" value="eligibility"><span class="segmented__label">Eligibility</span></label>
+        </div>
+        <button type="button" class="icon-btn icon-btn--sm" data-modal-close aria-label="Close"><span class="icon" data-icon="close"></span></button>
+      </div>
+    </header>
+
+    <div class="modal__body ob__body">
+      <!-- Obligations -->
+      <div class="ob__view" id="ob-panel-obligations" aria-label="Obligations">
+        <section class="ob__kpis" aria-label="Summary">
+          <div class="ob__emi">
+            <p class="l12 text-brand">Total EMI per month</p>
+            <p class="h24 tabular" data-ob="total-emi"></p>
+            <div class="ob__breakdown" aria-hidden="true">
+              <span class="ob__breakdown-loans" data-ob="bar-loans"></span>
+              <span class="ob__breakdown-cards" data-ob="bar-cards"></span>
+            </div>
+            <div class="ob__legend">
+              <span class="ob__legend-item b12"><span class="ob__dot ob__dot--loans"></span>Loans <strong class="l12" data-ob="legend-loans"></strong></span>
+              <span class="ob__legend-item b12"><span class="ob__dot ob__dot--cards"></span>Cards (5% of balance) <strong class="l12" data-ob="legend-cards"></strong></span>
+            </div>
+          </div>
+          <div class="ob__grid">
+            <div class="ob__grid-row">
+              <div class="ob__stat">
+                <span class="b12 text-tertiary">Total Obligation</span>
+                <span class="a14 tabular" data-ob="total-obligation"></span>
+              </div>
+              <div class="ob__stat">
+                <span class="b12 text-tertiary">Credit Score</span>
+                <span class="ob__stat-v"><span class="a14 tabular" data-ob="score"></span><span class="chip ob__chip" data-ob="score-chip"></span></span>
+              </div>
+            </div>
+            <div class="ob__stat">
+              <span class="b12 text-tertiary">Active Accounts</span>
+              <span class="a14" data-ob="accounts"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Loans -->
+        <section class="card ob__section" aria-labelledby="ob-loans-title">
+          <header class="card__header ob__section-head">
+            <div class="card__heading">
+              <span class="icon icon--24 ob__section-icon" data-icon="building-bank"></span>
+              <h3 class="card__title h16" id="ob-loans-title">Loans</h3>
+              <span class="count-badge" data-ob="loan-count"></span>
+            </div>
+            <button type="button" class="btn btn--secondary" data-ob-action="add-loan"><span class="icon" data-icon="plus"></span>Add Loan</button>
+          </header>
+          <div class="table-wrap">
+            <table class="table ob__table ob__table--loans">
+              <thead>
+                <tr>
+                  <th scope="col">Lender</th>
+                  <th scope="col" class="is-center">Loan type</th>
+                  <th scope="col" class="is-center">Sanction <span>(₹)</span></th>
+                  <th scope="col" class="is-center">Balance <span>(₹)</span></th>
+                  <th scope="col" class="is-center">EMI <span>(₹)</span></th>
+                  <th scope="col" class="is-center">ROI (%)</th>
+                  <th scope="col" class="is-center">Tenure (Mo.)</th>
+                  <th scope="col" class="is-center">Start date</th>
+                  <th scope="col" class="is-center">Status</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody data-ob="loans"></tbody>
+              <tfoot>
+                <tr><td colspan="10"><div class="ob__total"><span class="l14">Total loan EMI</span><span class="a14 text-brand tabular" data-ob="loan-total"></span></div></td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <!-- Credit cards -->
+        <section class="card ob__section" aria-labelledby="ob-cards-title">
+          <header class="card__header ob__section-head">
+            <div class="card__heading">
+              <span class="icon icon--24 ob__section-icon" data-icon="credit-card"></span>
+              <h3 class="card__title h16" id="ob-cards-title">Credit Cards</h3>
+              <span class="count-badge" data-ob="card-count"></span>
+            </div>
+            <button type="button" class="btn btn--secondary" data-ob-action="add-card"><span class="icon" data-icon="plus"></span>Add Card</button>
+          </header>
+          <div class="table-wrap">
+            <table class="table ob__table ob__table--cards">
+              <thead>
+                <tr>
+                  <th scope="col">Card</th>
+                  <th scope="col" class="is-center">Balance <span>(₹)</span></th>
+                  <th scope="col" class="is-center">Limit <span>(₹)</span></th>
+                  <th scope="col" class="is-center">EMI <span>(₹)</span></th>
+                  <th scope="col" class="is-center">Status</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody data-ob="cards"></tbody>
+              <tfoot>
+                <tr><td colspan="6"><div class="ob__total"><span class="l14">Total card EMI</span><span class="a14 text-brand tabular" data-ob="card-total"></span></div></td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Eligibility (computed from the obligations above) -->
+      <div class="ob__view" id="ob-panel-eligibility" aria-label="Eligibility" hidden>
+        <section class="card ob__elig">
+          <header class="card__header">
+            <div class="card__heading"><h3 class="card__title h16">Loan eligibility</h3></div>
+          </header>
+          <div class="card__body ob__elig-body">
+            <div class="ob__elig-inputs">
+              <div class="tf tf--md">
+                <label class="tf__label l12" for="ob-salary">Net monthly salary</label>
+                <div class="tf__field">
+                  <span class="icon icon--16" data-icon="rupee"></span>
+                  <input class="tf__input" id="ob-salary" inputmode="numeric" autocomplete="off" data-ob-money>
+                </div>
+              </div>
+              <div class="tf tf--md">
+                <label class="tf__label l12" for="ob-foir">FOIR limit (%)</label>
+                <div class="tf__field"><input class="tf__input" id="ob-foir" inputmode="decimal" autocomplete="off"></div>
+              </div>
+              <div class="tf tf--md">
+                <label class="tf__label l12" for="ob-elig-roi">ROI (%)</label>
+                <div class="tf__field"><input class="tf__input" id="ob-elig-roi" inputmode="decimal" autocomplete="off"></div>
+              </div>
+              <div class="tf tf--md">
+                <label class="tf__label l12" for="ob-elig-tenure">Tenure (in months)</label>
+                <div class="tf__field"><input class="tf__input" id="ob-elig-tenure" inputmode="numeric" autocomplete="off"></div>
+              </div>
+            </div>
+            <dl class="ob__elig-list">
+              <div><dt class="b14 text-secondary">Max EMI allowed</dt><dd class="a14 tabular" data-ob="elig-max"></dd></div>
+              <div><dt class="b14 text-secondary">Current obligations</dt><dd class="a14 tabular" data-ob="elig-current"></dd></div>
+              <div><dt class="b14 text-secondary">Available EMI</dt><dd class="a14 tabular" data-ob="elig-headroom"></dd></div>
+              <div class="ob__elig-result"><dt class="l14">Eligible loan amount</dt><dd class="h20 tabular text-brand" data-ob="elig-amount"></dd></div>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="modal__footer ob__footer">
+      <button type="button" class="btn btn--secondary" data-ob-action="experian"><span class="icon" data-icon="wallet-credit-card"></span>View Experian Report</button>
+      <div class="ob__footer-actions">
+        <button type="button" class="btn btn--secondary" data-modal-close>Cancel</button>
+        <button type="button" class="btn btn--primary" data-ob-action="save">Save Changes</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- Add Loan — Figma 134:35314 -->
+<div class="modal ob-form" id="ob-add-loan" role="dialog" aria-modal="true" aria-labelledby="ob-add-loan-title" hidden>
+  <form class="modal__panel ob-form__panel" novalidate data-ob-form="loan">
+    <header class="modal__header ob-form__header">
+      <h2 class="modal__title h16" id="ob-add-loan-title">Add Loan</h2>
+      <button type="button" class="icon-btn icon-btn--sm" data-modal-close aria-label="Close"><span class="icon" data-icon="close"></span></button>
+    </header>
+    <div class="modal__body ob-form__body">
+      <div class="tf tf--md" data-name="lender">
+        <label class="tf__label l12" for="al-lender">Lender</label>
+        <div class="tf__field"><input class="tf__input" id="al-lender" name="lender" autocomplete="off" placeholder="Enter here" list="ob-lenders"></div>
+        <div class="tf__footer" hidden><span class="tf__message b12"></span></div>
+      </div>
+      <div class="ob-form__row">
+        <div class="tf tf--md" data-name="type">
+          <label class="tf__label l12" for="al-type">Loan Type</label>
+          <div class="tf__field tf__field--select">
+            <select class="tf__input" id="al-type" name="type">
+              <option value="" selected>Select</option>
+            </select>
+            <span class="icon" data-icon="chevron-down"></span>
+          </div>
+          <div class="tf__footer" hidden><span class="tf__message b12"></span></div>
+        </div>
+        <div class="tf tf--md" data-name="sanction">
+          <label class="tf__label l12" for="al-sanction">Sanctioned Amount</label>
+          <div class="tf__field"><span class="icon icon--16" data-icon="rupee"></span><input class="tf__input" id="al-sanction" name="sanction" inputmode="numeric" autocomplete="off" placeholder="Enter here" data-ob-money></div>
+          <div class="tf__footer" hidden><span class="tf__message b12"></span></div>
+        </div>
+      </div>
+      <div class="ob-form__row">
+        <div class="tf tf--md" data-name="balance">
+          <label class="tf__label l12" for="al-balance">Balance</label>
+          <div class="tf__field"><span class="icon icon--16" data-icon="rupee"></span><input class="tf__input" id="al-balance" name="balance" inputmode="numeric" autocomplete="off" placeholder="Enter here" data-ob-money></div>
+          <div class="tf__footer" hidden><span class="tf__message b12"></span></div>
+        </div>
+        <div class="tf tf--md" data-name="emi">
+          <label class="tf__label l12" for="al-emi">EMI</label>
+          <div class="tf__field"><span class="icon icon--16" data-icon="rupee"></span><input class="tf__input" id="al-emi" name="emi" inputmode="numeric" autocomplete="off" placeholder="Enter here" data-ob-money></div>
+          <div class="tf__footer" hidden><span class="tf__message b12"></span></div>
+        </div>
+      </div>
+      <div class="ob-form__row">
+        <div class="tf tf--md" data-name="roi">
+          <label class="tf__label l12" for="al-roi">ROI (%)</label>
+          <div class="tf__field"><input class="tf__input" id="al-roi" name="roi" inputmode="decimal" autocomplete="off" placeholder="Enter here"></div>
+          <div class="tf__footer" hidden><span class="tf__message b12"></span></div>
+        </div>
+        <div class="tf tf--md" data-name="tenure">
+          <label class="tf__label l12" for="al-tenure">Tenure (In months)</label>
+          <div class="tf__field"><input class="tf__input" id="al-tenure" name="tenure" inputmode="numeric" autocomplete="off" placeholder="Enter here"></div>
+          <div class="tf__footer" hidden><span class="tf__message b12"></span></div>
+        </div>
+      </div>
+      <div class="ob-form__row">
+        <div class="tf tf--md" data-name="start">
+          <label class="tf__label l12" for="al-start">Start Date</label>
+          <div class="tf__field ob-date">
+            <input class="tf__input" id="al-start" name="start" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yyyy" maxlength="10" data-ob-date>
+            <button type="button" class="ob-date__btn" data-ob-picker aria-label="Pick start date"><span class="icon" data-icon="calendar"></span></button>
+            <input class="ob-date__native" type="date" tabindex="-1" aria-hidden="true">
+          </div>
+          <div class="tf__footer" hidden><span class="tf__message b12"></span></div>
+        </div>
+        <div class="tf tf--md" data-name="status">
+          <label class="tf__label l12" for="al-status">Status</label>
+          <div class="tf__field tf__field--select ob-status" data-status="Active">
+            <span class="ob-status__dot"></span>
+            <select class="tf__input" id="al-status" name="status"><option>Active</option><option>Closed</option></select>
+            <span class="icon" data-icon="chevron-down"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="modal__footer ob-form__footer">
+      <button type="button" class="btn btn--secondary ob-form__cancel" data-modal-close>Cancel</button>
+      <button type="submit" class="btn btn--primary ob-form__submit">Add Loan</button>
+    </footer>
+  </form>
+</div>
+
+<!-- Add Card — Figma 134:35340 -->
+<div class="modal ob-form" id="ob-add-card" role="dialog" aria-modal="true" aria-labelledby="ob-add-card-title" hidden>
+  <form class="modal__panel ob-form__panel" novalidate data-ob-form="card">
+    <header class="modal__header ob-form__header">
+      <h2 class="modal__title h16" id="ob-add-card-title">Add Card</h2>
+      <button type="button" class="icon-btn icon-btn--sm" data-modal-close aria-label="Close"><span class="icon" data-icon="close"></span></button>
+    </header>
+    <div class="modal__body ob-form__body">
+      <div class="tf tf--md" data-name="card">
+        <label class="tf__label l12" for="ac-card">Card</label>
+        <div class="tf__field"><input class="tf__input" id="ac-card" name="card" autocomplete="off" placeholder="Enter here" list="ob-issuers"></div>
+        <div class="tf__footer" hidden><span class="tf__message b12"></span></div>
+      </div>
+      <div class="ob-form__row">
+        <div class="tf tf--md" data-name="balance">
+          <label class="tf__label l12" for="ac-balance">Balance</label>
+          <div class="tf__field"><span class="icon icon--16" data-icon="rupee"></span><input class="tf__input" id="ac-balance" name="balance" inputmode="numeric" autocomplete="off" placeholder="Enter here" data-ob-money></div>
+          <div class="tf__footer" hidden><span class="tf__message b12"></span></div>
+        </div>
+        <div class="tf tf--md" data-name="limit">
+          <label class="tf__label l12" for="ac-limit">Limit</label>
+          <div class="tf__field"><span class="icon icon--16" data-icon="rupee"></span><input class="tf__input" id="ac-limit" name="limit" inputmode="numeric" autocomplete="off" placeholder="Enter here" data-ob-money></div>
+          <div class="tf__footer" hidden><span class="tf__message b12"></span></div>
+        </div>
+      </div>
+      <div class="ob-form__row">
+        <div class="tf tf--md" data-name="emi">
+          <label class="tf__label l12" for="ac-emi">EMI</label>
+          <div class="tf__field"><span class="icon icon--16" data-icon="rupee"></span><input class="tf__input" id="ac-emi" name="emi" inputmode="numeric" autocomplete="off" placeholder="Enter here" data-ob-money></div>
+          <div class="tf__footer" hidden><span class="tf__message b12"></span></div>
+        </div>
+        <div class="tf tf--md" data-name="status">
+          <label class="tf__label l12" for="ac-status">Status</label>
+          <div class="tf__field tf__field--select ob-status" data-status="Active">
+            <span class="ob-status__dot"></span>
+            <select class="tf__input" id="ac-status" name="status"><option>Active</option><option>Closed</option></select>
+            <span class="icon" data-icon="chevron-down"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="modal__footer ob-form__footer">
+      <button type="button" class="btn btn--secondary ob-form__cancel" data-modal-close>Cancel</button>
+      <button type="submit" class="btn btn--primary ob-form__submit">Add Card</button>
+    </footer>
+  </form>
+</div>
+
+<datalist id="ob-lenders">
+  <option value="State Bank of India"></option><option value="HDFC Bank"></option><option value="ICICI Bank"></option>
+  <option value="Axis Bank"></option><option value="Kotak Mahindra Bank"></option><option value="Bajaj Finance"></option>
+  <option value="Tata Capital"></option><option value="IDFC FIRST Bank"></option><option value="Muthoot Finance"></option>
+  <option value="The Suryoday Small Finance Bank"></option>
+</datalist>
+<datalist id="ob-issuers">
+  <option value="HDFC Bank Regalia"></option><option value="ICICI Bank Amazon Pay"></option><option value="SBI Card SimplyCLICK"></option>
+  <option value="Axis Bank ACE"></option><option value="Kotak 811 #DreamDifferent"></option><option value="IDFC FIRST Millennia"></option>
+</datalist>

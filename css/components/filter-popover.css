@@ -1,0 +1,85 @@
+/* Filter popover (Accordion) — 480px panel: header (title + live count + close), accordion of filter
+   sections, footer (Reset all · Cancel · Apply Filters). Figma: Filter popover (Accordion) 111:10195.
+   Opened with the shared popover (js/components/popover.js); content scrolls between header and footer. */
+:root {
+  --component-filter-popover-background: #ffffff;
+  --component-filter-popover-border: #e3e3e3;
+  --component-filter-popover-header-background: #f9f9f9;
+  --component-filter-popover-footer-background: #f9f9f9;
+  --color-border-strong: #cfcfcf;
+  --color-shadow-default: rgba(33, 33, 33, 0.08);
+  --color-shadow-strong: rgba(33, 33, 33, 0.12);
+  --shadow-elevation-high: 0 2px 6px 0 var(--color-shadow-default), 0 8px 24px 0 var(--color-shadow-strong);
+}
+
+.filter-popover.popover {
+  display: flex; flex-direction: column;
+  width: 480px; max-width: calc(100vw - 16px);
+  overflow: hidden !important; /* the body scrolls, not the panel */
+  background: var(--component-filter-popover-background);
+  border-color: var(--component-filter-popover-border);
+  box-shadow: var(--shadow-elevation-high);
+}
+.filter-popover[hidden] { display: none; }
+
+.filter-popover__header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none;
+  height: 57px; padding: 16px 20px;
+  background: var(--component-filter-popover-header-background);
+  border-bottom: 1px solid var(--component-filter-popover-border);
+}
+.filter-popover__title { display: flex; align-items: center; gap: 8px; margin: 0; }
+.filter-popover__count { color: var(--color-text-secondary); font-weight: 400; }
+
+.filter-popover__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.filter-popover__body .accordion__trigger { padding: 12px 20px; }
+
+.filter-popover__footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none;
+  padding: 12px 20px;
+  background: var(--component-filter-popover-footer-background);
+  border-top: 1px solid var(--component-filter-popover-border);
+}
+.filter-popover__footer-actions { display: flex; gap: 12px; }
+.filter-popover__reset { font-size: 14px; line-height: 20px; }
+.filter-popover__reset:disabled { opacity: .5; cursor: not-allowed; text-decoration: none; }
+
+/* ---------- Section content ---------- */
+.filter-popover__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 2px; }
+.filter-popover__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.filter-popover__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.filter-popover__label { display: flex; gap: 8px; margin: 0; color: var(--color-text-primary); }
+.filter-popover__value { color: var(--color-text-brand); }
+.filter-popover__hint { margin: 0; color: var(--color-text-tertiary); }
+.filter-popover__toggles { display: flex; flex-direction: column; gap: 8px; }
+.filter-popover__more { align-self: flex-start; }
+
+/* Filter checkbox — 16px box, 1.5px Border/Strong, Surface/Brand when checked */
+.filter-popover .checkbox { align-items: center; align-self: stretch; gap: 10px; padding: 6px 0; min-width: 0; }
+.filter-popover .checkbox__control { height: 16px; }
+.filter-popover .checkbox__box { border-width: 1.5px; border-color: var(--color-border-strong); }
+.filter-popover .checkbox__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Agent list — checkbox · name · lead count */
+.filter-popover__agents { display: flex; flex-direction: column; }
+.filter-popover__agent .checkbox__label { flex: 1 1 0; }
+.filter-popover__agent-count { flex: none; color: var(--color-text-tertiary); }
+.filter-popover__empty { margin: 0; padding: 6px 0; color: var(--color-text-secondary); }
+
+/* Medium (40px) text field + select, label L12 */
+.filter-popover .tf { gap: 6px; min-width: 0; }
+.filter-popover .tf__field { position: relative; height: 40px; padding: 0 16px; }
+.filter-popover .tf__input { font-size: 14px; line-height: 20px; }
+.filter-popover .tf__icon { width: 16px; height: 16px; }
+.tf__select {
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  height: 100%; margin-right: -16px; padding-right: 44px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.tf__select.is-placeholder { color: var(--component-text-field-placeholder); }
+.tf__select option { color: var(--color-text-primary); }
+.tf__select-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+
+@media (max-width: 560px) {
+  .filter-popover__row { grid-template-columns: 1fr; }
+}

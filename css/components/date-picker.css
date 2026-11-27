@@ -1,0 +1,80 @@
+/* Date picker popover — presets list · month calendar · footer (selected date + Cancel / Apply).
+   Figma: Popover / Date (128:5817), _Date picker/ Calendar (128:5954), _Date picker/ Day (128:5946).
+   Markup is rendered by js/components/date-picker.js into <div class="popover date-popover" id="…" hidden></div>. */
+:root {
+  --component-date-picker-calendar-background: #ffffff;
+  --component-date-picker-calendar-border: #e3e3e3;
+  --component-date-picker-title-text: #212121;
+  --component-date-picker-weekday-text: #5c5c5c;
+  --component-date-picker-day-text-default: #212121;
+  --component-date-picker-day-text-outside: #5c5c5c;
+  --component-date-picker-day-text-selected: #ffffff;
+  --component-date-picker-day-background-selected: #5b2bb6;
+  --component-date-picker-day-background-hover: #f6f6f6;
+  --component-date-picker-day-background-range: #ede8f7;
+}
+
+.date-popover.popover {
+  display: flex; flex-direction: column; max-width: calc(100vw - 16px);
+  border-radius: var(--radius-12); overflow: hidden !important;
+  box-shadow: 0 2px 4px rgba(33, 33, 33, 0.04), 0 4px 12px rgba(33, 33, 33, 0.08);
+}
+.date-popover[hidden] { display: none; }
+.date-popover__body { display: flex; align-items: flex-start; }
+
+.date-popover__presets {
+  display: flex; flex-direction: column; gap: 2px; align-self: stretch;
+  width: 193px; padding: 8px; flex: none;
+  border-right: 1px solid var(--color-border-default);
+}
+.date-popover__presets .menu__item { padding: 8px 12px; border-radius: var(--radius-4); gap: 8px; }
+.date-popover__presets .menu__item:hover { background: var(--component-menu-option-background-hover, #f9f9f9); }
+
+/* Calendar */
+.calendar {
+  display: flex; flex-direction: column; gap: 8px; padding: 12px; flex: none;
+  background: var(--component-date-picker-calendar-background);
+  border: 1px solid var(--component-date-picker-calendar-border);
+  border-radius: var(--radius-8);
+  box-shadow: 0 2px 2px rgba(33, 33, 33, 0.04), 0 4px 6px rgba(33, 33, 33, 0.08);
+}
+.calendar__header { display: flex; align-items: center; }
+.calendar__title { flex: 1 1 0; margin: 0; text-align: center; color: var(--component-date-picker-title-text); }
+.calendar__weekdays, .calendar__week { display: grid; grid-template-columns: repeat(7, 36px); }
+.calendar__weekday {
+  display: flex; align-items: center; justify-content: center; height: 28px;
+  color: var(--component-date-picker-weekday-text);
+}
+.calendar__days { display: flex; flex-direction: column; gap: 2px; }
+.calendar__day {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; border: 0; border-radius: var(--radius-rounded);
+  background: none; color: var(--component-date-picker-day-text-default);
+  font-size: 14px; line-height: 20px; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.calendar__day:hover { background: var(--component-date-picker-day-background-hover); }
+.calendar__day.is-outside { color: var(--component-date-picker-day-text-outside); }
+.calendar__day.is-in-range { background: var(--component-date-picker-day-background-range); border-radius: 0; }
+.calendar__day.is-selected {
+  background: var(--component-date-picker-day-background-selected);
+  color: var(--component-date-picker-day-text-selected); font-weight: 500;
+}
+.calendar__day.is-today:not(.is-selected)::after {
+  content: ''; position: absolute; bottom: 5px; left: 50%; width: 4px; height: 4px; margin-left: -2px;
+  border-radius: 50%; background: var(--component-date-picker-day-background-selected);
+}
+
+/* Footer */
+.date-popover__footer {
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  padding: 12px 16px; border-top: 1px solid var(--color-border-default);
+}
+.date-popover__summary { flex: 1 1 0; min-width: 0; margin: 0; color: var(--color-text-secondary); }
+.date-popover__footer .btn { height: 36px; }
+
+@media (max-width: 560px) {
+  .date-popover__body { flex-direction: column; }
+  .date-popover__presets { width: 100%; flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--color-border-default); }
+  .date-popover__presets .menu__item { width: auto; }
+}

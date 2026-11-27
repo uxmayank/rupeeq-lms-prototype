@@ -1,0 +1,4 @@
+/* Screen: Appointments · Figma 117:21112. Layout pieces live in css/components/list-page.css
+   (toolbar, active filters, KPI row, bulk bar, selectable table), select.css, date-picker.css. */
+.appointments .card__heading { align-items: center; }
+.appointments .bulk-bar .select { flex: none; }

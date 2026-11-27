@@ -1,0 +1,153 @@
+/* Screen: Script · Figma 117:29313 (Flexi OD), 117:29602 (ACE / English), 117:29875 (ACE / Hindi) */
+
+:root {
+  --color-border-brand: #5b2bb6;
+  --color-surface-brand-subtle: #ede8f7;
+  --color-surface-warning-subtle: #fef2e1;
+  --color-border-warning-subtle: #fddeb6;
+  --component-divider-subtle-line: #f1f1f1;
+  --component-card-header-subtitle-text: #5c5c5c;
+}
+
+.scripts > .page-header { margin-bottom: 0; }
+
+/* ---------- Meta row: language chip / source · language switch ---------- */
+.scripts__meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 24px; }
+.scripts__info { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.scripts__info p { margin: 0; color: var(--color-text-secondary); }
+.scripts__chip { height: 24px; padding: 0 8px; }
+.scripts__language { display: flex; align-items: center; gap: 8px; color: var(--color-text-secondary); }
+.scripts__segmented { width: 360px; max-width: 100%; }
+
+/* ---------- Body: call flow 248 · steps · sidebar 300 ---------- */
+.scripts__body {
+  display: grid; grid-template-columns: 248px minmax(0, 1fr) 300px; gap: 20px; align-items: start;
+}
+.scripts__steps { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.scripts__sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+/* Shared card shell (call flow + sidebar cards) */
+.script-flow, .script-aside {
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-12);
+  overflow: hidden;
+}
+.script-flow__header, .script-aside__header {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 12px 16px; border-bottom: 1px solid var(--component-card-header-border);
+}
+.script-flow__title, .script-aside__title { margin: 0; color: var(--component-card-header-title-text); }
+.script-flow__subtitle, .script-aside__subtitle { margin: 0; color: var(--component-card-header-subtitle-text); }
+
+/* ---------- Call flow ---------- */
+.script-flow {
+  position: sticky; top: calc(var(--top-bar-height) + 16px);
+  display: flex; flex-direction: column;
+  max-height: calc(100vh - var(--top-bar-height) - 32px);
+}
+.script-flow__list { display: flex; flex-direction: column; gap: 2px; padding: 8px 8px 12px; overflow-y: auto; }
+.script-flow__group { padding: 4px 8px; color: var(--color-text-tertiary); }
+.script-flow__group + .script-flow__group, .script-flow__step + .script-flow__group { padding-top: 12px; }
+
+.script-flow__step {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 8px; border: 0; border-radius: var(--radius-8); background: none;
+  color: var(--color-text-secondary); text-align: left; cursor: pointer;
+  font-size: 14px; line-height: 20px; font-weight: 400;
+  transition: background .12s;
+}
+.script-flow__step:hover { background: var(--color-surface-secondary); }
+.script-flow__step:focus-visible { outline-offset: -2px; }
+.script-flow__step.is-active { background: var(--color-surface-brand-subtle); color: var(--color-text-brand); font-weight: 500; }
+
+/* Count badge — Small (20px): Neutral subtle, Primary intense on the active step */
+.script-flow__num {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: 26px; height: 20px; padding: 0 6px; border-radius: var(--radius-6);
+  background: var(--count-badge-neutral-subtle-background); color: var(--count-badge-neutral-subtle-text);
+  font-size: 12px; line-height: 16px; font-weight: 500; font-variant-numeric: tabular-nums;
+}
+.script-flow__step.is-active .script-flow__num {
+  background: var(--count-badge-primary-intense-background); color: var(--count-badge-primary-intense-text);
+}
+.script-flow__label { flex: 1 1 0; min-width: 0; }
+
+/* ---------- Step card ---------- */
+.script-part { margin: 0; padding-left: 4px; color: var(--color-text-tertiary); }
+.script-part:not(:first-child) { padding-top: 12px; }
+
+.script-step {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-12);
+  scroll-margin-top: calc(var(--top-bar-height) + 16px);
+  transition: border-color .2s, box-shadow .2s;
+}
+.script-step.is-flash { box-shadow: 0 0 0 3px var(--focus-ring); }
+.script-step__header { display: flex; align-items: center; gap: 12px; }
+.script-step__title { margin: 0; flex: 1 1 0; min-width: 0; color: var(--color-text-primary); }
+.script-step__header .chip { height: 24px; padding: 0 8px; }
+
+/* Blank to fill in */
+.script-blank { color: var(--color-text-brand); }
+
+/* Line to say — purple rule on the left */
+.script-say { margin: 0; padding: 2px 0 2px 12px; border-left: 2px solid var(--color-border-brand); color: var(--color-text-primary); }
+
+/* Conditional branch */
+.script-branch {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  padding: 12px; border-radius: var(--radius-8); background: var(--color-surface-secondary);
+}
+.script-branch .chip { height: 24px; padding: 0 8px; }
+.script-branch p { margin: 0; color: var(--color-text-primary); }
+
+/* Worked example */
+.script-example {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 12px; border-radius: var(--radius-8); background: var(--color-surface-brand-subtle);
+}
+.script-example__label { color: var(--color-text-brand); }
+.script-example p { margin: 0; color: var(--color-text-primary); }
+
+/* Agent note */
+.script-note {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 10px 12px; border-radius: var(--radius-8);
+  background: var(--color-surface-warning-subtle); border: 1px solid var(--color-border-warning-subtle);
+}
+.script-note .icon { margin-top: 2px; }
+.script-note p { margin: 0; flex: 1 1 0; min-width: 0; color: var(--color-text-primary); }
+
+/* Numbered questions (purple rule) and plain numbered list */
+.script-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.script-list--questions { padding-left: 12px; border-left: 2px solid var(--color-border-brand); }
+.script-list li { display: flex; align-items: flex-start; gap: 8px; color: var(--color-text-primary); }
+.script-list__num { flex: none; width: 16px; color: var(--color-text-tertiary); }
+.script-list--questions .script-list__num { padding-top: 2px; }
+.script-list__text { flex: 1 1 0; min-width: 0; }
+
+/* ---------- Sidebar cards ---------- */
+.script-aside__numbers { padding: 4px 16px; }
+.script-aside__row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.script-aside__row + .script-aside__row { border-top: 1px solid var(--component-divider-subtle-line); }
+.script-aside__row dt { flex: 1 1 0; min-width: 0; color: var(--color-text-secondary); }
+.script-aside__row dd { margin: 0; color: var(--color-text-primary); text-align: right; white-space: nowrap; }
+.script-aside__checks { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.script-aside__checks .checkbox__label { white-space: normal; }
+
+@media (max-width: 1240px) {
+  .scripts__body { grid-template-columns: 220px minmax(0, 1fr); }
+  .scripts__sidebar { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
+}
+@media (max-width: 800px) {
+  .scripts__body { grid-template-columns: minmax(0, 1fr); }
+  .script-flow { position: static; max-height: none; }
+  .script-flow__list { flex-direction: row; overflow-x: auto; }
+  .script-flow__group { display: none; }
+  .script-flow__step { width: auto; flex: none; }
+  .scripts__language { width: 100%; }
+  .scripts__segmented { flex: 1 1 0; width: auto; }
+}

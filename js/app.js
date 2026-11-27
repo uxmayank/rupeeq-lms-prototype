@@ -13,11 +13,34 @@ import './components/modal.js';
 import { showToast } from './components/toast.js';
 import initLogin from './screens/login.js';
 import initDashboard from './screens/dashboard.js';
+import initTeamLeads from './screens/team-leads.js';
+import initLeadDetails from './screens/lead-details.js';
+import initAppointments from './screens/appointments.js';
+import initFollowUps from './screens/follow-ups.js';
+import initTeamStb from './screens/team-stb.js';
+import initTeamDnd from './screens/team-dnd.js';
+import initFaqs from './screens/faqs.js';
+import initScripts from './screens/scripts.js';
 
 export const routes = {
-  login:     { title: 'Login',     template: 'screens/login.html',     init: initLogin,     layout: 'blank' },
-  dashboard: { title: 'Dashboard', template: 'screens/dashboard.html', init: initDashboard, layout: 'app', nav: 'dashboard' },
+  login:          { title: 'Login',            template: 'screens/login.html',        init: initLogin,        layout: 'blank' },
+  dashboard:      { title: 'Dashboard',        template: 'screens/dashboard.html',    init: initDashboard,    layout: 'app', nav: 'dashboard' },
+  'team-leads':   { title: 'My Team Leads',    template: 'screens/team-leads.html',   init: initTeamLeads,    layout: 'app', nav: 'team-leads' },
+  'lead-details': { title: 'Lead Details',     template: 'screens/lead-details.html', init: initLeadDetails,  layout: 'app', nav: 'team-leads' },
+  appointments:   { title: 'Appointments',     template: 'screens/appointments.html', init: initAppointments, layout: 'app', nav: 'appointments' },
+  'follow-ups':   { title: 'Follow ups',       template: 'screens/follow-ups.html',   init: initFollowUps,    layout: 'app', nav: 'follow-ups' },
+  'team-stb':     { title: 'Team STB',         template: 'screens/team-stb.html',     init: initTeamStb,      layout: 'app', nav: 'team-stb' },
+  'team-dnd':     { title: 'Team DND',         template: 'screens/team-dnd.html',     init: initTeamDnd,      layout: 'app', nav: 'team-dnd' },
+  faqs:           { title: 'FAQs',             template: 'screens/faqs.html',         init: initFaqs,         layout: 'app', nav: 'faqs' },
+  scripts:        { title: 'Script',           template: 'screens/scripts.html',      init: initScripts,      layout: 'app', nav: 'scripts' },
   'team-performance': { title: 'Team Performance', template: 'screens/coming-soon.html', layout: 'app', nav: 'team-performance' },
+};
+
+// Features: modals opened from any screen by an element with data-feature="<name>".
+// Each module in js/features/ exports open(context). Loaded on first use.
+const features = {
+  'call-analysis':    () => import('./features/call-analysis.js'),
+  'obligation-sheet': () => import('./features/obligation-sheet.js'),
 };
 const DEFAULT_ROUTE = 'login';
 
@@ -44,6 +67,7 @@ async function mountShell() {
         <main class="app-shell__main" id="screen"></main>
       </div>
     </div>`;
+  delete app.dataset.route;
   shellMounted = true;
 }
 
@@ -89,7 +113,17 @@ export function navigate(name, params) {
 }
 
 // Shell actions with no screen of their own yet
-document.addEventListener('click', (e) => {
+document.addEventListener('click', async (e) => {
+  const feature = e.target.closest('[data-feature]');
+  if (feature && features[feature.dataset.feature]) {
+    e.preventDefault();
+    const { params } = parseHash();
+    const mod = await features[feature.dataset.feature]();
+    const name = document.querySelector('[data-lead-name]')?.dataset.leadName
+      || document.querySelector('.page-header__title, h1')?.textContent.trim();
+    mod.open({ leadId: params.id, name });
+    return;
+  }
   const action = e.target.closest('[data-action]')?.dataset.action;
   if (action === 'notifications') showToast('You have no new notifications.');
   if (action === 'whats-new') showToast('What’s New isn’t designed yet.');

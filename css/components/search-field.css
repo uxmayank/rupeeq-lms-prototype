@@ -1,0 +1,21 @@
+/* Search field — toolbar search input (40px). Figma: Search input (111:9526).
+   <label class="search-field"><span class="icon search-field__icon" data-icon="search"></span>
+     <input class="search-field__input b14" type="search" placeholder="Search…"></label> */
+.search-field {
+  display: flex; align-items: center; gap: 8px;
+  width: 330px; max-width: 100%; height: 40px; padding: 0 16px;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-8);
+  cursor: text;
+  transition: border-color .12s, box-shadow .12s;
+}
+.search-field:hover { border-color: var(--component-text-field-border-hover); }
+.search-field:focus-within { border-color: var(--component-text-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+.search-field__icon { width: 18px; height: 18px; }
+.search-field__input {
+  flex: 1 1 0; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent;
+  color: var(--color-text-primary);
+}
+.search-field__input::placeholder { color: var(--color-text-secondary); opacity: 1; }
+.search-field__input::-webkit-search-cancel-button { cursor: pointer; }

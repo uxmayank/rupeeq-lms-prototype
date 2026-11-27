@@ -6,17 +6,21 @@
       <p class="page-header__subtitle b12">Real-time team leaderboard: approvals and disbursement metrics</p>
     </div>
     <div class="page-header__actions">
-      <button class="btn btn--secondary" type="button" id="dashboard-export"><span class="icon" data-icon="download"></span>Export</button>
-      <button class="btn btn--secondary" type="button" data-popover="period-menu" aria-expanded="false" aria-haspopup="menu">
+      <button class="btn btn--secondary" type="button" id="dashboard-export" data-modal-open="export-modal" aria-haspopup="dialog"><span class="icon" data-icon="download"></span>Export</button>
+      <button class="btn btn--secondary dashboard__period" type="button" id="period-trigger" data-popover="period-menu" aria-expanded="false" aria-haspopup="menu">
         <span id="period-label">Weekly</span><span class="icon" data-icon="chevron-down"></span>
       </button>
     </div>
   </header>
 
-  <div class="popover menu" id="period-menu" role="menu" data-align="end" hidden>
-    <button class="menu__item" role="menuitemradio" aria-checked="false" data-period="Daily">Daily</button>
-    <button class="menu__item" role="menuitemradio" aria-checked="true" data-period="Weekly">Weekly</button>
-    <button class="menu__item" role="menuitemradio" aria-checked="false" data-period="Monthly">Monthly</button>
+  <!-- Period menu · Figma: Performance Dashboard / Period menu open (132:10497) -->
+  <div class="dashboard__scrim" id="period-scrim" hidden></div>
+  <div class="popover menu period-menu" id="period-menu" role="menu" aria-label="Period" data-align="end" hidden>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-period="Daily">Daily<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="true" data-period="Weekly">Weekly<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-period="Monthly">Monthly<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-period="Quarterly">Quarterly<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-period="Custom">Custom range<span class="icon icon--16 menu__check" data-icon="check"></span></button>
   </div>
 
   <!-- Overview row: hero KPI + 2×2 KPI grid -->
@@ -84,8 +88,8 @@
     </div>
   </section>
 
-  <!-- Approvals vs disbursement chart (filled in by js/screens/dashboard.js) -->
-  <section class="card dashboard__chart" id="approvals-chart" aria-label="Approvals vs disbursement"></section>
+  <!-- Approvals vs disbursement · Figma: Bar chart (111:8802). Built by js/components/bar-chart.js -->
+  <section class="dashboard__chart" id="approvals-chart" aria-label="Approvals vs disbursement"></section>
 
   <!-- Recent leads -->
   <section class="card">
@@ -105,4 +109,81 @@
       </table>
     </div>
   </section>
+
+  <!-- Export report · Figma: Performance Dashboard / Export open (132:10850) -->
+  <div class="modal export-modal" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title" hidden>
+    <form class="modal__panel export-modal__panel" id="export-form" novalidate>
+      <header class="modal__header export-modal__header">
+        <div class="export-modal__title">
+          <h2 class="modal__title h16" id="export-modal-title">Export report</h2>
+          <span class="b14 text-secondary">(Performance Dashboard)</span>
+        </div>
+        <button class="icon-btn icon-btn--sm" type="button" data-modal-close aria-label="Close"><span class="icon" data-icon="close"></span></button>
+      </header>
+
+      <div class="modal__body export-modal__body">
+        <div class="export-modal__group" role="group" aria-labelledby="export-format-label">
+          <p class="export-modal__label l12" id="export-format-label">Format</p>
+          <div class="segmented" role="radiogroup" aria-label="Format">
+            <label class="segmented__item"><input class="segmented__input" type="radio" name="format" value="xlsx" checked><span class="segmented__label">Excel (.xlsx)</span></label>
+            <label class="segmented__item"><input class="segmented__input" type="radio" name="format" value="csv"><span class="segmented__label">CSV</span></label>
+            <label class="segmented__item"><input class="segmented__input" type="radio" name="format" value="pdf"><span class="segmented__label">PDF</span></label>
+          </div>
+        </div>
+
+        <div class="export-modal__group">
+          <label class="export-modal__label l12" for="export-period">Period</label>
+          <div class="export-select">
+            <select class="export-select__input b14" id="export-period" name="period">
+              <option value="Daily">Today (27 Nov 2026)</option>
+              <option value="Weekly" selected>This week (21 – 27 Nov 2026)</option>
+              <option value="Monthly">This month (1 – 27 Nov 2026)</option>
+              <option value="Quarterly">This quarter (1 Oct – 27 Nov 2026)</option>
+            </select>
+            <span class="icon icon--16 export-select__chevron" data-icon="chevron-down"></span>
+          </div>
+        </div>
+
+        <div class="export-modal__group" role="group" aria-labelledby="export-include-label">
+          <p class="export-modal__label l12" id="export-include-label">Include</p>
+          <label class="checkbox checkbox--md">
+            <input class="checkbox__input" type="checkbox" name="include" value="kpi" checked>
+            <span class="checkbox__control"><span class="checkbox__box"><span class="icon icon--16" data-icon="check"></span></span></span>
+            <span class="checkbox__label b16">KPI summary</span>
+          </label>
+          <label class="checkbox checkbox--md">
+            <input class="checkbox__input" type="checkbox" name="include" value="chart" checked>
+            <span class="checkbox__control"><span class="checkbox__box"><span class="icon icon--16" data-icon="check"></span></span></span>
+            <span class="checkbox__label b16">Approvals vs disbursement chart</span>
+          </label>
+          <label class="checkbox checkbox--md">
+            <input class="checkbox__input" type="checkbox" name="include" value="leads" checked>
+            <span class="checkbox__control"><span class="checkbox__box"><span class="icon icon--16" data-icon="check"></span></span></span>
+            <span class="checkbox__label b16">Recent leads</span>
+          </label>
+          <label class="checkbox checkbox--md">
+            <input class="checkbox__input" type="checkbox" name="include" value="team">
+            <span class="checkbox__control"><span class="checkbox__box"><span class="icon icon--16" data-icon="check"></span></span></span>
+            <span class="checkbox__label b16">Team leader breakdown</span>
+          </label>
+          <p class="export-modal__error b12" id="export-error" hidden>Pick at least one section to export.</p>
+        </div>
+      </div>
+
+      <footer class="modal__footer export-modal__footer">
+        <button class="btn btn--secondary" type="button" data-modal-close>Cancel</button>
+        <button class="btn btn--primary" type="submit" id="export-submit">Export</button>
+      </footer>
+    </form>
+  </div>
+
+  <!-- Report exported · Figma: Performance Dashboard / Exported (132:11355) -->
+  <div class="export-toast" id="export-toast" role="status" aria-live="polite" hidden>
+    <span class="icon export-toast__icon" data-icon="check-circle"></span>
+    <div class="export-toast__content">
+      <p class="export-toast__title l14">Report exported</p>
+      <p class="export-toast__message b14"><span id="export-toast-file">performance-dashboard-21-27-nov-2026.xlsx</span> is in your downloads.</p>
+    </div>
+    <button class="icon-btn icon-btn--sm export-toast__dismiss" type="button" aria-label="Dismiss"><span class="icon icon--16" data-icon="close"></span></button>
+  </div>
 </div>

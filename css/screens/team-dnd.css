@@ -1,0 +1,3 @@
+/* Screen: Team DND · Figma 130:7742 — layout comes from css/components/stb-list.css */
+.team-dnd .stb-bulk .stb-select { flex: none; }
+.team-dnd .stb-table tbody tr[data-id] { cursor: pointer; }

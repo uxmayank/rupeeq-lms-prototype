@@ -1,0 +1,128 @@
+<!-- Screen: Team DND · Figma: Final Screens › Team DND (130:7742) -->
+<div class="team-dnd stb-page">
+  <header class="page-header">
+    <div class="page-header__text">
+      <h1 class="page-header__title h24">Team DND</h1>
+      <p class="page-header__subtitle b12">Leads who asked not to be called. Select leads to reassign them to an agent.</p>
+    </div>
+    <div class="page-header__actions">
+      <button class="btn btn--secondary" type="button" data-action-export><span class="icon" data-icon="download"></span>Export</button>
+    </div>
+  </header>
+
+  <div class="stb-toolbar">
+    <label class="stb-search">
+      <span class="icon" data-icon="search"></span>
+      <span class="sr-only">Search leads</span>
+      <input class="stb-search__input" type="search" placeholder="Search by name, lead ID, RQ ID or PAN" data-list="search" autocomplete="off">
+    </label>
+    <div class="stb-toolbar__controls">
+      <button class="btn btn--secondary" type="button" data-popover="dnd-sort-menu" aria-expanded="false" aria-haspopup="menu"><span class="icon" data-icon="arrow-sort"></span>Sort by</button>
+      <button class="btn btn--secondary" type="button" data-popover="dnd-filter-panel" aria-expanded="false" aria-haspopup="dialog"><span class="icon" data-icon="filter"></span>Filter</button>
+      <button class="btn btn--secondary" type="button" data-popover="dnd-date-menu" aria-expanded="false" aria-haspopup="menu"><span data-list="date-label">26 – 27 Nov 2026</span><span class="icon" data-icon="chevron-down"></span></button>
+    </div>
+  </div>
+
+  <div class="popover menu" id="dnd-sort-menu" role="menu" data-align="end" hidden></div>
+  <div class="popover stb-filter-panel" id="dnd-filter-panel" role="dialog" aria-label="Filters" data-align="end" hidden></div>
+  <div class="popover menu" id="dnd-date-menu" role="menu" data-align="end" hidden></div>
+
+  <div class="stb-chips" data-list="chips" aria-label="Active filters"></div>
+
+  <section class="stb-kpis" aria-label="Summary">
+    <article class="kpi">
+      <div class="kpi__header">
+        <div class="kpi__heading"><p class="kpi__label b14">Approved amount</p><p class="kpi__caption b12" data-kpi="approved-caption">3 leads · This period</p></div>
+        <span class="icon-badge"><span class="icon" data-icon="money"></span></span>
+      </div>
+      <p class="kpi__value h20" data-kpi="approved">₹37,41,644</p>
+    </article>
+    <article class="kpi">
+      <div class="kpi__header">
+        <div class="kpi__heading"><p class="kpi__label b14">Disbursed amount</p><p class="kpi__caption b12" data-kpi="disbursed-caption">3 leads · This period</p></div>
+        <span class="icon-badge"><span class="icon" data-icon="money"></span></span>
+      </div>
+      <p class="kpi__value h20" data-kpi="disbursed">₹37,41,644</p>
+    </article>
+    <article class="kpi">
+      <div class="kpi__header">
+        <div class="kpi__heading"><p class="kpi__label b14">DND leads</p><p class="kpi__caption b12">Marked DND this period</p></div>
+        <span class="icon-badge"><span class="icon" data-icon="block"></span></span>
+      </div>
+      <p class="kpi__value h20" data-kpi="dnd">18</p>
+    </article>
+  </section>
+
+  <section class="card">
+    <header class="card__header">
+      <div class="card__heading">
+        <div class="stb-card-text">
+          <h2 class="card__title h16">DND leads</h2>
+          <p class="card__subtitle b12" data-list="product" style="margin:0">Personal loans</p>
+        </div>
+        <span class="count-badge" data-list="count">18</span>
+      </div>
+    </header>
+
+    <div class="stb-bulk" data-bulk hidden>
+      <div class="stb-bulk__selection">
+        <span class="stb-bulk__count l14" data-bulk="count" aria-live="polite">2 leads selected</span>
+        <button class="btn btn--tertiary a12" type="button" data-bulk="clear">Clear selection</button>
+      </div>
+      <button class="stb-select b14" type="button" data-popover="dnd-action-menu" aria-expanded="false" aria-haspopup="menu" aria-label="Bulk action">
+        <span class="stb-select__value" data-bulk="action-label">Reassign to agent</span><span class="icon icon--16" data-icon="chevron-down"></span>
+      </button>
+      <button class="stb-select b14" type="button" data-popover="dnd-agent-menu" aria-expanded="false" aria-haspopup="menu" aria-label="Agent" data-bulk="agent-trigger">
+        <span class="stb-select__value is-placeholder" data-bulk="agent-label">Select agent</span><span class="icon icon--16" data-icon="chevron-down"></span>
+      </button>
+      <button class="btn btn--primary" type="button" data-bulk="submit">Submit</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table stb-table">
+        <colgroup><col class="stb-col-select"><col span="7"><col class="stb-col-actions"></colgroup>
+        <thead>
+          <tr>
+            <th class="stb-cell-select">
+              <label class="checkbox">
+                <input class="checkbox__input" type="checkbox" data-select-all aria-label="Select all leads on this page">
+                <span class="checkbox__control"><span class="checkbox__box">
+                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true"><path d="M1 4l2.6 2.5L9 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="stb-minus"></span>
+                </span></span>
+              </label>
+            </th>
+            <th>LEAD ID</th><th>CUSTOMER</th><th>MARKED DND</th><th>LAST COMMENT</th><th>ALLOCATED TO</th><th>MONTHLY INC.</th><th>SUB-FEEDBACK</th><th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="dnd-rows"></tbody>
+      </table>
+    </div>
+    <div class="stb-pagination" data-list="pagination">
+      <div class="stb-pagination__size">
+        <span class="b14">Show</span>
+        <button class="stb-pagination__select b14" type="button" data-popover="dnd-size-menu" aria-expanded="false" aria-haspopup="menu" aria-label="Rows per page"><span data-list="size">10</span><span class="icon icon--16" data-icon="chevron-down"></span></button>
+      </div>
+      <div class="stb-pagination__pager">
+        <span class="stb-pagination__range b14" data-list="range" aria-live="polite">1–10 of 18 leads</span>
+        <div class="stb-pagination__nav">
+          <button class="icon-btn icon-btn--sm" type="button" data-page="prev" aria-label="Previous page"><span class="icon icon--16" data-icon="chevron-left"></span></button>
+          <button class="icon-btn icon-btn--sm" type="button" data-page="next" aria-label="Next page"><span class="icon icon--16" data-icon="chevron-right"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="popover menu" id="dnd-action-menu" role="menu" hidden>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="true" data-value="reassign">Reassign to agent<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="remove">Remove DND tag<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+  </div>
+  <div class="popover menu" id="dnd-agent-menu" role="menu" hidden></div>
+
+  <div class="popover menu stb-size-menu" id="dnd-size-menu" role="menu" hidden>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="true" data-value="10">10<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="20">20<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="50">50<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="100">100<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+  </div>
+</div>

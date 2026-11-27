@@ -1,0 +1,300 @@
+<!-- Screen: Lead Details · Figma: Final Screens › Lead Details (117:20623), with bank applications (134:36213).
+     Modals: Add Bank Application (134:36182), Delete (134:36498). Toast card (117:20809).
+     Selects, menus and lists are filled in by js/screens/lead-details.js. -->
+<div class="lead-details">
+  <!-- Title row -->
+  <header class="ld-title">
+    <div class="ld-title__text">
+      <div class="ld-title__row">
+        <div class="ld-title__name">
+          <a class="icon-btn icon-btn--sm" href="#team-leads" aria-label="Back to My Team Leads"><span class="icon icon--16" data-icon="chevron-left"></span></a>
+          <h1 class="h24 ld-title__heading" id="ld-name">Lead</h1>
+        </div>
+        <span class="chip ld-chip" id="ld-status"></span>
+      </div>
+      <p class="ld-title__meta b14">RQID: <span id="ld-rqid"></span></p>
+    </div>
+    <div class="page-header__actions">
+      <button class="btn btn--secondary" type="button" data-popover="ld-recordings-menu" aria-expanded="false" aria-haspopup="menu">
+        <span class="icon" data-icon="phone"></span>Call Recordings
+      </button>
+      <button class="btn btn--primary" type="button" id="ld-experian"><span class="icon" data-icon="money"></span><span id="ld-experian-label">Check Experian Credit Score</span></button>
+      <button class="btn btn--primary" type="button" id="ld-obligation" data-feature="obligation-sheet" hidden><span class="icon" data-icon="document-text"></span>Obligation Sheet</button>
+    </div>
+  </header>
+
+  <div class="popover menu ld-recordings" id="ld-recordings-menu" role="menu" data-align="end" hidden>
+    <div class="menu__label o12">Call recordings</div>
+    <div id="ld-recordings"></div>
+  </div>
+
+  <div class="page-stack">
+    <!-- Lead details form -->
+    <form class="card ld-card" id="ld-form" novalidate>
+      <header class="card__header card__header--filled ld-card__header">
+        <div class="card__heading"><h2 class="card__title h16">Lead details</h2></div>
+      </header>
+
+      <div class="ld-sections">
+        <!-- Personal details -->
+        <section class="ld-section" aria-labelledby="ld-sec-personal">
+          <h3 class="ld-section__title a14" id="ld-sec-personal">Personal details</h3>
+          <div class="ld-grid">
+            <div class="ld-field" data-field="fullName">
+              <label class="ld-label l12" for="ld-fullName">Full name (as per PAN)<span class="ld-label__req">*</span><span class="ld-label__dot" aria-hidden="true"></span></label>
+              <div class="ld-inline">
+                <button class="tf__field ld-select ld-select--salutation" type="button" data-key="salutation" data-select="salutation" aria-label="Salutation"><span class="ld-select__value"></span><span class="icon" data-icon="chevron-down"></span></button>
+                <div class="tf__field"><input class="tf__input" id="ld-fullName" data-key="fullName" autocomplete="name"></div>
+              </div>
+              <p class="ld-error b12" hidden></p>
+            </div>
+
+            <div class="ld-field" data-field="mobile">
+              <label class="ld-label l12" for="ld-mobile">Mobile No.</label>
+              <div class="tf__field tf__field--prefixed is-locked">
+                <span class="ld-prefix b14">+91</span>
+                <input class="tf__input" id="ld-mobile" data-key="mobile" readonly aria-readonly="true">
+                <span class="icon icon--16" data-icon="lock" title="Primary mobile can’t be changed"></span>
+              </div>
+            </div>
+
+            <div class="ld-field" data-field="altMobile">
+              <label class="ld-label l12" for="ld-altMobile">Alternate Mobile No.<span class="ld-label__dot" aria-hidden="true"></span></label>
+              <div class="tf__field tf__field--prefixed">
+                <span class="ld-prefix b14">+91</span>
+                <input class="tf__input" id="ld-altMobile" data-key="altMobile" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit number" autocomplete="tel-national">
+              </div>
+              <p class="ld-error b12" hidden></p>
+            </div>
+
+            <div class="ld-field" data-field="email">
+              <label class="ld-label l12" for="ld-email">Email ID<span class="ld-label__dot" aria-hidden="true"></span></label>
+              <div class="tf__field"><input class="tf__input" id="ld-email" data-key="email" type="email" placeholder="name@example.com" autocomplete="email"></div>
+              <p class="ld-error b12" hidden></p>
+            </div>
+
+            <div class="ld-field" data-field="pan">
+              <label class="ld-label l12" for="ld-pan">PAN card<span class="ld-label__dot" aria-hidden="true"></span></label>
+              <div class="tf__field"><input class="tf__input" id="ld-pan" data-key="pan" maxlength="10" placeholder="ABCDE1234F" autocapitalize="characters"></div>
+              <p class="ld-error b12" hidden></p>
+            </div>
+
+            <div class="ld-field" data-field="dob">
+              <label class="ld-label l12" for="ld-dob">Date of birth<span class="ld-label__dot" aria-hidden="true"></span></label>
+              <div class="tf__field ld-date">
+                <input class="tf__input" id="ld-dob" data-key="dob" type="date" max="2008-12-31">
+                <span class="icon icon--16" data-icon="calendar"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="ld-divider">
+
+        <!-- Employment & income -->
+        <section class="ld-section" aria-labelledby="ld-sec-employment">
+          <h3 class="ld-section__title a14" id="ld-sec-employment">Employment &amp; income</h3>
+          <div class="ld-grid ld-grid--employment">
+            <div class="ld-field" data-field="occupation">
+              <span class="ld-label l12" id="ld-occupation-label">Occupation<span class="ld-label__dot" aria-hidden="true"></span></span>
+              <div class="segmented" role="radiogroup" aria-labelledby="ld-occupation-label" data-key="occupation" data-segmented></div>
+            </div>
+
+            <div class="ld-field" data-field="company">
+              <label class="ld-label l12" for="ld-company">Company name<span class="ld-label__req">*</span><span class="ld-label__dot" aria-hidden="true"></span></label>
+              <div class="ld-combo">
+                <div class="tf__field">
+                  <span class="icon icon--16" data-icon="search"></span>
+                  <input class="tf__input" id="ld-company" data-key="company" placeholder="Search company" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ld-company-list" aria-autocomplete="list">
+                </div>
+                <div class="ld-suggest" id="ld-company-list" role="listbox" hidden></div>
+              </div>
+              <p class="ld-error b12" hidden></p>
+            </div>
+
+            <div class="ld-field" data-field="income">
+              <label class="ld-label l12" for="ld-income">Net monthly income<span class="ld-label__dot" aria-hidden="true"></span></label>
+              <div class="tf__field">
+                <span class="ld-currency b14">₹</span>
+                <input class="tf__input" id="ld-income" data-key="income" data-money inputmode="numeric" placeholder="Enter amount">
+              </div>
+              <p class="ld-error b12" hidden></p>
+            </div>
+
+            <div class="ld-field" data-field="experience">
+              <label class="ld-label l12" for="ld-experience">Total Experience<span class="ld-label__req">*</span><span class="ld-label__dot" aria-hidden="true"></span></label>
+              <div class="tf__field"><input class="tf__input" id="ld-experience" data-key="experience" inputmode="decimal" maxlength="5" placeholder="yy.mm"></div>
+              <p class="ld-error b12" hidden></p>
+            </div>
+          </div>
+        </section>
+
+        <hr class="ld-divider">
+
+        <!-- Loan & location -->
+        <section class="ld-section" aria-labelledby="ld-sec-loan">
+          <h3 class="ld-section__title a14" id="ld-sec-loan">Loan &amp; location</h3>
+          <div class="ld-grid">
+            <div class="ld-field" data-field="loanAmount">
+              <label class="ld-label l12" for="ld-loanAmount">Loan amount<span class="ld-label__req">*</span><span class="ld-label__dot" aria-hidden="true"></span></label>
+              <div class="tf__field">
+                <span class="ld-currency b14">₹</span>
+                <input class="tf__input" id="ld-loanAmount" data-key="loanAmount" data-money inputmode="numeric" placeholder="Enter amount">
+              </div>
+              <p class="ld-error b12" hidden></p>
+            </div>
+
+            <div class="ld-field" data-field="pincode">
+              <label class="ld-label l12" for="ld-pincode">Pincode<span class="ld-label__dot" aria-hidden="true"></span></label>
+              <div class="tf__field"><input class="tf__input" id="ld-pincode" data-key="pincode" inputmode="numeric" maxlength="6" placeholder="6-digit pincode" autocomplete="postal-code"></div>
+              <p class="ld-error b12" hidden></p>
+            </div>
+
+            <div class="ld-field" data-field="city">
+              <span class="ld-label l12" id="ld-city-label">City<span class="ld-label__dot" aria-hidden="true"></span></span>
+              <button class="tf__field ld-select" type="button" data-key="city" data-select="city" aria-labelledby="ld-city-label"><span class="ld-select__value"></span><span class="icon" data-icon="chevron-down"></span></button>
+            </div>
+
+            <div class="ld-field" data-field="state">
+              <span class="ld-label l12" id="ld-state-label">State<span class="ld-label__dot" aria-hidden="true"></span></span>
+              <button class="tf__field ld-select" type="button" data-key="state" data-select="state" aria-labelledby="ld-state-label"><span class="ld-select__value"></span><span class="icon" data-icon="chevron-down"></span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Form action bar -->
+      <footer class="ld-action-bar" id="ld-action-bar">
+        <p class="ld-action-bar__summary b14"><span class="ld-action-bar__indicator" aria-hidden="true"></span><span id="ld-edit-summary">No unsaved changes</span></p>
+        <button class="btn btn--secondary" type="button" id="ld-discard" disabled>Discard</button>
+        <button class="btn btn--primary" type="submit" id="ld-submit" disabled>Submit Changes<span class="ld-action-bar__count" id="ld-edit-count" hidden></span></button>
+      </footer>
+    </form>
+
+    <!-- Feedback -->
+    <section class="card ld-card" aria-labelledby="ld-feedback-title">
+      <header class="card__header card__header--filled ld-card__header">
+        <div class="card__heading"><h2 class="card__title h16" id="ld-feedback-title">Feedback</h2></div>
+        <button class="btn btn--sm ld-ai-btn" type="button" data-feature="call-analysis"><span class="icon icon--16" data-icon="sparkles"></span>AI Call Anaylsis</button>
+      </header>
+      <div class="ld-feedback">
+        <div class="ld-field" data-field="feedback">
+          <span class="ld-label l12" id="ld-fb-label">Feedback</span>
+          <button class="tf__field ld-select" type="button" id="ld-fb" data-select="feedback" aria-labelledby="ld-fb-label"><span class="ld-select__value"></span><span class="icon" data-icon="chevron-down"></span></button>
+        </div>
+        <div class="ld-field" data-field="subFeedback">
+          <span class="ld-label l12" id="ld-subfb-label">Sub-feedback</span>
+          <button class="tf__field ld-select" type="button" id="ld-subfb" data-select="subFeedback" data-placeholder="Select sub-feedback" aria-labelledby="ld-subfb-label"><span class="ld-select__value"></span><span class="icon" data-icon="chevron-down"></span></button>
+        </div>
+        <div class="ld-field ld-feedback__comment" data-field="comment">
+          <label class="ld-label l12" for="ld-comment">Comments</label>
+          <div class="tf__field"><input class="tf__input" id="ld-comment" maxlength="200" placeholder="Comment here..."></div>
+        </div>
+        <button class="btn btn--secondary ld-feedback__submit" type="button" id="ld-update-feedback" disabled>Update Feedback</button>
+      </div>
+    </section>
+
+    <!-- Bank applications -->
+    <section class="card ld-card" aria-labelledby="ld-banks-title">
+      <header class="card__header card__header--filled ld-card__header ld-card__header--tall">
+        <div class="card__heading ld-banks__heading">
+          <h2 class="card__title h16" id="ld-banks-title">Bank Applications</h2>
+          <span class="chip chip--negative ld-chip" id="ld-banks-action" hidden><span class="icon ld-chip__dot" data-icon="circle-small"></span>Action Needed</span>
+        </div>
+        <button class="btn btn--secondary" type="button" id="ld-add-bank"><span class="icon" data-icon="plus"></span>Add Bank</button>
+      </header>
+      <div class="ld-banks__empty" id="ld-banks-empty">
+        <img src="assets/images/bank-empty.svg" alt="" width="22.5" height="22.5">
+        <p class="b16">No Bank Applications Added</p>
+      </div>
+      <div class="ld-banks" id="ld-banks" hidden></div>
+    </section>
+
+    <!-- History -->
+    <section class="card ld-card">
+      <div class="ld-tabs" role="tablist" aria-label="Lead history">
+        <button class="ld-tab" type="button" role="tab" id="ld-tab-dispositions" aria-controls="ld-panel-dispositions" aria-selected="true">Dispositions<span class="ld-tab__count" data-count="dispositions">1</span></button>
+        <button class="ld-tab" type="button" role="tab" id="ld-tab-whatsapp" aria-controls="ld-panel-whatsapp" aria-selected="false" tabindex="-1">WhatsApp Send History<span class="ld-tab__count" data-count="whatsapp">0</span></button>
+        <button class="ld-tab" type="button" role="tab" id="ld-tab-bank" aria-controls="ld-panel-bank" aria-selected="false" tabindex="-1">Bank dispositions<span class="ld-tab__count" data-count="bank">0</span></button>
+      </div>
+
+      <div class="table-wrap" role="tabpanel" id="ld-panel-dispositions" aria-labelledby="ld-tab-dispositions">
+        <table class="table ld-history">
+          <thead><tr><th>Name</th><th>Type</th><th>Feedback</th><th>Sub-feedback</th><th>Follow-up date</th><th>Comments</th><th class="ld-history__created">Created at</th></tr></thead>
+          <tbody id="ld-dispositions"></tbody>
+        </table>
+      </div>
+      <div class="ld-tab-empty" role="tabpanel" id="ld-panel-whatsapp" aria-labelledby="ld-tab-whatsapp" hidden>
+        <p class="b14">No WhatsApp messages sent to this lead yet.</p>
+      </div>
+      <div role="tabpanel" id="ld-panel-bank" aria-labelledby="ld-tab-bank" hidden>
+        <div class="table-wrap" id="ld-bank-history-wrap" hidden>
+          <table class="table ld-history">
+            <thead><tr><th>Name</th><th>Bank</th><th>Stage</th><th>Reason</th><th>Follow-up date</th><th>Application no.</th><th class="ld-history__created">Created at</th></tr></thead>
+            <tbody id="ld-bank-history"></tbody>
+          </table>
+        </div>
+        <div class="ld-tab-empty" id="ld-bank-history-empty"><p class="b14">No bank dispositions yet. Update a bank application to log one.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Add Bank Application modal (134:36182) -->
+  <div class="modal ld-modal" id="ld-add-bank-modal" role="dialog" aria-modal="true" aria-labelledby="ld-add-bank-title" hidden>
+    <form class="modal__panel" id="ld-add-bank-form" novalidate>
+      <header class="modal__header">
+        <h2 class="modal__title h16" id="ld-add-bank-title">Add Bank Application</h2>
+        <button class="ld-modal__close" type="button" data-modal-close aria-label="Close"><span class="icon" data-icon="close"></span></button>
+      </header>
+      <div class="modal__body ld-modal__body">
+        <div class="ld-field" data-field="bank">
+          <span class="ld-label ld-label--strong l12" id="ld-ab-bank-label">Bank</span>
+          <button class="tf__field ld-select ld-select--lg" type="button" data-select="bank" data-placeholder="Select bank" aria-labelledby="ld-ab-bank-label"><span class="ld-select__value"></span><span class="icon" data-icon="chevron-down"></span></button>
+          <p class="ld-error b12" hidden></p>
+        </div>
+        <div class="ld-field" data-field="loanType">
+          <span class="ld-label ld-label--strong l12" id="ld-ab-type-label">Loan Type</span>
+          <div class="ld-options" role="radiogroup" aria-labelledby="ld-ab-type-label" id="ld-ab-types"></div>
+        </div>
+        <div class="ld-field" data-field="scheme">
+          <span class="ld-label ld-label--strong l12" id="ld-ab-scheme-label">Scheme</span>
+          <button class="tf__field ld-select ld-select--lg" type="button" data-select="scheme" data-placeholder="Select" aria-labelledby="ld-ab-scheme-label"><span class="ld-select__value"></span><span class="icon" data-icon="chevron-down"></span></button>
+          <p class="ld-error b12" hidden></p>
+        </div>
+        <div class="ld-modal__row">
+          <div class="ld-field" data-field="appNo">
+            <label class="ld-label ld-label--strong l12" for="ld-ab-appno">Application no.</label>
+            <div class="tf__field ld-field--lg"><input class="tf__input" id="ld-ab-appno" maxlength="16" placeholder="Enter here" autocapitalize="characters"></div>
+            <p class="ld-error b12" hidden></p>
+          </div>
+          <div class="ld-field" data-field="amount">
+            <label class="ld-label ld-label--strong l12" for="ld-ab-amount">Loan Amount</label>
+            <div class="tf__field ld-field--lg"><span class="icon icon--16" data-icon="rupee"></span><input class="tf__input" id="ld-ab-amount" data-money inputmode="numeric" placeholder="Enter here"></div>
+            <p class="ld-error b12" hidden></p>
+          </div>
+        </div>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--secondary ld-modal__cancel" type="button" data-modal-close>Cancel</button>
+        <button class="btn btn--primary ld-modal__confirm" type="submit">Add Bank Application</button>
+      </footer>
+    </form>
+  </div>
+
+  <!-- Delete modal (134:36498) -->
+  <div class="modal ld-modal" id="ld-delete-modal" role="dialog" aria-modal="true" aria-labelledby="ld-delete-title" aria-describedby="ld-delete-text" hidden>
+    <div class="modal__panel">
+      <header class="modal__header">
+        <h2 class="modal__title h16" id="ld-delete-title">Delete Bank Application</h2>
+        <button class="ld-modal__close" type="button" data-modal-close aria-label="Close"><span class="icon" data-icon="close"></span></button>
+      </header>
+      <div class="modal__body ld-modal__body">
+        <p class="b16 ld-delete__text" id="ld-delete-text"></p>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--secondary ld-modal__cancel" type="button" id="ld-delete-confirm">Yes, Delete</button>
+        <button class="btn btn--primary ld-modal__confirm" type="button" data-modal-close autofocus>No, Cancel</button>
+      </footer>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+/* Range slider — two handles over one track (min / max). Two native range inputs are stacked;
+   the screen sets --from / --to (fractions 0–1) on .range-slider to paint the selected range.
+   <div class="range-slider" style="--from:.4;--to:1">
+     <div class="range-slider__track"></div><div class="range-slider__range"></div>
+     <input class="range-slider__input" type="range" min="0" max="100" value="40" aria-label="Minimum">
+     <input class="range-slider__input" type="range" min="0" max="100" value="100" aria-label="Maximum">
+   </div> */
+:root {
+  --component-range-slider-track: #e3e3e3;
+  --component-range-slider-range: #5b2bb6;
+  --component-range-slider-handle-background: #ffffff;
+  --component-range-slider-handle-border: #5b2bb6;
+}
+
+.range-slider { position: relative; height: 20px; width: 100%; --from: 0; --to: 1; }
+.range-slider__track, .range-slider__range { position: absolute; top: 8px; height: 4px; border-radius: 2px; }
+.range-slider__track { left: 0; right: 0; background: var(--component-range-slider-track); }
+/* Handles travel 8px in from each end, so the range is painted between handle centres. */
+.range-slider__range {
+  left: calc(8px + var(--from) * (100% - 16px));
+  right: calc(8px + (1 - var(--to)) * (100% - 16px));
+  background: var(--component-range-slider-range);
+}
+
+.range-slider__input {
+  position: absolute; inset: 0; width: 100%; height: 20px; margin: 0;
+  background: none; pointer-events: none;
+  -webkit-appearance: none; appearance: none;
+}
+.range-slider__input::-webkit-slider-runnable-track { height: 20px; background: none; }
+.range-slider__input::-moz-range-track { height: 20px; background: none; }
+.range-slider__input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; pointer-events: auto; cursor: grab;
+  width: 16px; height: 16px; margin-top: 2px; border-radius: 50%;
+  background: var(--component-range-slider-handle-background);
+  border: 2px solid var(--component-range-slider-handle-border);
+}
+.range-slider__input::-moz-range-thumb {
+  pointer-events: auto; cursor: grab; box-sizing: border-box;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--component-range-slider-handle-background);
+  border: 2px solid var(--component-range-slider-handle-border);
+}
+.range-slider__input:focus-visible { outline: none; }
+.range-slider__input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--focus-ring); }
+.range-slider__input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--focus-ring); }

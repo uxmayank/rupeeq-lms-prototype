@@ -1,0 +1,258 @@
+<!-- Screen: Follow ups · Figma: Final Screens › Prototype › Follow ups (126:4270) · Sort open (128:4929) · Filter open (128:5249) · Date open (128:5591) -->
+<div class="follow-ups">
+  <header class="page-header">
+    <div class="page-header__text">
+      <h1 class="page-header__title h24">Follow ups</h1>
+      <p class="page-header__subtitle b12">Leads due for a follow-up call. Select leads to reassign them to an agent.</p>
+    </div>
+    <div class="page-header__actions">
+      <button class="btn btn--secondary" type="button" id="fu-export"><span class="icon" data-icon="download"></span>Export</button>
+    </div>
+  </header>
+
+  <!-- Toolbar -->
+  <div class="list-toolbar">
+    <label class="search-field">
+      <span class="icon search-field__icon" data-icon="search"></span>
+      <span class="sr-only">Search follow-ups</span>
+      <input class="search-field__input b14" type="search" data-list-search placeholder="Search by name, lead ID, RQ ID or PAN" autocomplete="off">
+    </label>
+    <div class="list-toolbar__controls">
+      <button class="btn btn--secondary" type="button" data-popover="fu-sort-menu" aria-expanded="false" aria-haspopup="menu">
+        <span class="icon" data-icon="arrow-sort"></span>Sort by
+      </button>
+      <button class="btn btn--secondary" type="button" data-popover="fu-filter" aria-expanded="false" aria-haspopup="dialog">
+        <span class="icon" data-icon="filter"></span>Filter<span class="accordion__count" id="fu-filter-count" hidden></span>
+      </button>
+      <button class="btn btn--secondary" type="button" data-popover="fu-date" aria-expanded="false" aria-haspopup="dialog">
+        <span id="fu-date-label">Today, 27 Nov 2026</span><span class="icon" data-icon="chevron-down"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu / Sort by (128:5202) -->
+  <div class="popover menu menu--list sort-menu" id="fu-sort-menu" role="menu" data-align="end" hidden>
+    <button class="menu__item" role="menuitemradio" aria-checked="true" data-sort="date-asc">Follow-up date: earliest first<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" role="menuitemradio" aria-checked="false" data-sort="date-desc">Follow-up date: latest first<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" role="menuitemradio" aria-checked="false" data-sort="updated-desc">Last updated: newest first<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" role="menuitemradio" aria-checked="false" data-sort="income-desc">Monthly income: high to low<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" role="menuitemradio" aria-checked="false" data-sort="allocated-desc">Allocation date: newest first<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+  </div>
+
+  <!-- Popover / Date (128:5817) — filled in by js/components/date-picker.js -->
+  <div class="popover date-popover" id="fu-date" role="dialog" aria-label="Follow-up date" data-align="end" hidden></div>
+
+  <!-- Popover / Filter (128:5475) -->
+  <div class="popover filter-popover" id="fu-filter" role="dialog" aria-labelledby="fu-filter-title" data-align="end" hidden>
+    <header class="filter-popover__header">
+      <h2 class="filter-popover__title h16" id="fu-filter-title">Filters <span class="filter-popover__count b14" data-filter-match>(0 leads)</span></h2>
+      <button class="icon-btn icon-btn--sm" type="button" data-popover-close aria-label="Close filters"><span class="icon" data-icon="close"></span></button>
+    </header>
+    <div class="filter-popover__body">
+      <div class="accordion" data-accordion="single">
+        <section class="accordion__item">
+          <button class="accordion__trigger" type="button" aria-expanded="true" aria-controls="fu-acc-feedback">
+            <span class="accordion__text"><span class="accordion__title b14">Feedback</span><span class="accordion__summary b12" data-summary="feedback"></span></span>
+            <span class="accordion__count" data-count="feedback,subFeedback" hidden></span>
+            <span class="icon accordion__chevron" data-icon="chevron-down"></span>
+          </button>
+          <div class="accordion__panel" id="fu-acc-feedback">
+            <div class="filter-popover__options" data-options="feedback"></div>
+            <div class="tf">
+              <label class="tf__label l12" for="fu-subfeedback">Sub Feedback</label>
+              <div class="tf__field">
+                <select class="tf__input tf__select b14 is-placeholder" id="fu-subfeedback" name="subFeedback"></select>
+                <span class="icon tf__select-icon" data-icon="chevron-down"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="accordion__item">
+          <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="fu-acc-profile">
+            <span class="accordion__text"><span class="accordion__title b14">Lead profile</span><span class="accordion__summary b12" data-summary="occupation"></span></span>
+            <span class="accordion__count" data-count="occupation,income" hidden></span>
+            <span class="icon accordion__chevron" data-icon="chevron-down"></span>
+          </button>
+          <div class="accordion__panel" id="fu-acc-profile" hidden>
+            <p class="filter-popover__label l12">Occupation</p>
+            <div class="filter-popover__options" data-options="occupation"></div>
+            <p class="filter-popover__label l12">Monthly income</p>
+            <div class="filter-popover__options" data-options="income"></div>
+          </div>
+        </section>
+        <section class="accordion__item">
+          <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="fu-acc-process">
+            <span class="accordion__text"><span class="accordion__title b14">Process &amp; allocation</span><span class="accordion__summary b12" data-summary="allocation"></span></span>
+            <span class="accordion__count" data-count="allocation" hidden></span>
+            <span class="icon accordion__chevron" data-icon="chevron-down"></span>
+          </button>
+          <div class="accordion__panel" id="fu-acc-process" hidden>
+            <p class="filter-popover__label l12">Allocated</p>
+            <div class="filter-popover__options" data-options="allocation"></div>
+          </div>
+        </section>
+        <section class="accordion__item">
+          <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="fu-acc-agent">
+            <span class="accordion__text"><span class="accordion__title b14">Agent</span><span class="accordion__summary b12" data-summary="agent"></span></span>
+            <span class="accordion__count" data-count="agent" hidden></span>
+            <span class="icon accordion__chevron" data-icon="chevron-down"></span>
+          </button>
+          <div class="accordion__panel" id="fu-acc-agent" hidden><div class="filter-popover__options" data-options="agent"></div></div>
+        </section>
+        <section class="accordion__item">
+          <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="fu-acc-ai">
+            <span class="accordion__text"><span class="accordion__title b14">AI insights</span><span class="accordion__summary b12" data-summary="ai"></span></span>
+            <span class="accordion__count" data-count="ai" hidden></span>
+            <span class="icon accordion__chevron" data-icon="chevron-down"></span>
+          </button>
+          <div class="accordion__panel" id="fu-acc-ai" hidden><div class="filter-popover__options" data-options="ai"></div></div>
+        </section>
+        <section class="accordion__item">
+          <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="fu-acc-ids">
+            <span class="accordion__text"><span class="accordion__title b14">Lead identifiers</span><span class="accordion__summary b12" data-summary="identifier"></span></span>
+            <span class="accordion__count" data-count="identifier" hidden></span>
+            <span class="icon accordion__chevron" data-icon="chevron-down"></span>
+          </button>
+          <div class="accordion__panel" id="fu-acc-ids" hidden>
+            <div class="tf">
+              <label class="tf__label l12" for="fu-identifier">Lead ID or RQ ID</label>
+              <div class="tf__field"><input class="tf__input" id="fu-identifier" name="identifier" type="text" placeholder="e.g. 6757739 or RQ427786" autocomplete="off"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="filter-popover__footer">
+      <button class="btn btn--tertiary filter-popover__reset" type="button" data-filter-reset>Reset all</button>
+      <div class="filter-popover__footer-actions">
+        <button class="btn btn--secondary" type="button" data-popover-close>Cancel</button>
+        <button class="btn btn--primary" type="button" data-filter-apply>Apply Filters</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Active filters -->
+  <div class="list-filters" data-list-chips></div>
+
+  <!-- KPI cards -->
+  <section class="kpi-row" aria-label="Summary">
+    <article class="kpi">
+      <div class="kpi__header">
+        <div class="kpi__heading"><p class="kpi__label b14">Approved amount</p><p class="kpi__caption b12">3 leads</p></div>
+        <span class="icon-badge"><span class="icon" data-icon="money"></span></span>
+      </div>
+      <p class="kpi__value h20">₹37,41,644</p>
+    </article>
+    <article class="kpi">
+      <div class="kpi__header">
+        <div class="kpi__heading"><p class="kpi__label b14">Disbursed amount</p><p class="kpi__caption b12">3 leads</p></div>
+        <span class="icon-badge"><span class="icon" data-icon="money"></span></span>
+      </div>
+      <p class="kpi__value h20">₹37,41,644</p>
+    </article>
+    <article class="kpi">
+      <div class="kpi__header">
+        <div class="kpi__heading"><p class="kpi__label b14">Missed follow-ups</p><p class="kpi__caption b12">Overdue in total</p></div>
+        <span class="icon-badge"><span class="icon" data-icon="phone"></span></span>
+      </div>
+      <p class="kpi__value h20">49</p>
+    </article>
+    <article class="kpi">
+      <div class="kpi__header">
+        <div class="kpi__heading"><p class="kpi__label b14">Missed today</p><p class="kpi__caption b12">Missed so far today</p></div>
+        <span class="icon-badge"><span class="icon" data-icon="phone"></span></span>
+      </div>
+      <p class="kpi__value h20">68</p>
+    </article>
+    <article class="kpi">
+      <div class="kpi__header">
+        <div class="kpi__heading"><p class="kpi__label b14">Upcoming follow-ups</p><p class="kpi__caption b12">Scheduled for today</p></div>
+        <span class="icon-badge"><span class="icon" data-icon="phone"></span></span>
+      </div>
+      <p class="kpi__value h20">94</p>
+    </article>
+  </section>
+
+  <!-- Follow-up leads -->
+  <section class="card">
+    <header class="card__header">
+      <div class="card__heading">
+        <div>
+          <h2 class="card__title h16">Follow-up leads</h2>
+          <p class="card__subtitle b12">Personal loans</p>
+        </div>
+        <span class="count-badge" data-list-count>0</span>
+      </div>
+    </header>
+
+    <div class="bulk-bar" data-bulk>
+      <div class="bulk-bar__selection">
+        <span class="bulk-bar__count l14" data-bulk-count>2 leads selected</span>
+        <button class="btn btn--tertiary a12" type="button" data-clear-selection>Clear selection</button>
+      </div>
+      <div class="select" id="fu-action" data-placeholder="Select action">
+        <button class="select__field" type="button" data-popover="fu-action-list" aria-expanded="false" aria-haspopup="menu" aria-label="Bulk action">
+          <span class="select__value b14">Reassign to agent</span><span class="icon icon--16 select__chevron" data-icon="chevron-down"></span>
+        </button>
+      </div>
+      <div class="select" id="fu-agent" data-placeholder="Select agent">
+        <button class="select__field" type="button" data-popover="fu-agent-list" aria-expanded="false" aria-haspopup="menu" aria-label="Agent">
+          <span class="select__value b14 is-placeholder">Select agent</span><span class="icon icon--16 select__chevron" data-icon="chevron-down"></span>
+        </button>
+      </div>
+      <button class="btn btn--primary bulk-bar__submit" type="button" id="fu-submit">Submit</button>
+    </div>
+
+    <div class="popover menu menu--list select__list" id="fu-action-list" role="menu" hidden>
+      <button class="menu__item" role="menuitemradio" aria-checked="true" data-value="reassign">Reassign to agent<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+      <button class="menu__item" role="menuitemradio" aria-checked="false" data-value="reschedule">Reschedule to tomorrow<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+      <button class="menu__item" role="menuitemradio" aria-checked="false" data-value="appointment">Mark as appointment fixed<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+      <button class="menu__item" role="menuitemradio" aria-checked="false" data-value="not-interested">Mark as not interested<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    </div>
+    <div class="popover menu menu--list select__list" id="fu-agent-list" role="menu" hidden></div>
+
+    <div class="table-wrap">
+      <table class="table table--select">
+        <colgroup><col class="col-select"><col><col><col><col><col><col><col><col class="col-actions"></colgroup>
+        <thead>
+          <tr>
+            <th class="cell-select">
+              <label class="checkbox">
+                <input class="checkbox__input" type="checkbox" data-select-all aria-label="Select all leads on this page">
+                <span class="checkbox__control"><span class="checkbox__box">
+                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true"><path d="M1 4l2.6 2.5L9 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="icon checkbox__minus" data-icon="minus"></span>
+                </span></span>
+              </label>
+            </th>
+            <th>LEAD ID</th><th>CUSTOMER</th><th>FOLLOW-UP</th><th>LAST COMMENT</th><th>ALLOCATED TO</th><th>MONTHLY INC.</th><th>SUB-FEEDBACK</th><th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody data-list-body></tbody>
+      </table>
+    </div>
+
+    <nav class="pagination" aria-label="Pagination">
+      <div class="pagination__size">
+        <span class="b14">Show</span>
+        <button class="pagination__select b14" type="button" data-popover="fu-size-menu" aria-expanded="false" aria-haspopup="menu" aria-label="Rows per page">
+          <span data-page-size-label>10</span><span class="icon icon--16" data-icon="chevron-down"></span>
+        </button>
+      </div>
+      <div class="pagination__pager">
+        <span class="pagination__range b14" data-list-range aria-live="polite">1–10 of 0 leads</span>
+        <div class="pagination__nav">
+          <button class="icon-btn icon-btn--sm" type="button" data-list-prev aria-label="Previous page"><span class="icon icon--16" data-icon="chevron-left"></span></button>
+          <button class="icon-btn icon-btn--sm" type="button" data-list-next aria-label="Next page"><span class="icon icon--16" data-icon="chevron-right"></span></button>
+        </div>
+      </div>
+    </nav>
+  </section>
+
+  <div class="popover menu menu--list pagination__menu" id="fu-size-menu" role="menu" hidden>
+    <button class="menu__item" role="menuitemradio" aria-checked="false" data-page-size="5">5<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" role="menuitemradio" aria-checked="true" data-page-size="10">10<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" role="menuitemradio" aria-checked="false" data-page-size="20">20<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+    <button class="menu__item" role="menuitemradio" aria-checked="false" data-page-size="50">50<span class="icon icon--16 menu__check" data-icon="check"></span></button>
+  </div>
+</div>
