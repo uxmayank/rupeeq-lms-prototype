@@ -21,20 +21,27 @@
 }
 .segmented__item { position: relative; display: flex; flex: 1 1 0; min-width: 0; cursor: pointer; }
 .segmented__input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.segmented__label {
+.segmented__label,
+.segmented__button {
   display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-width: 0;
   height: 32px; padding: 0 12px;
   border: 1px solid transparent; border-radius: var(--radius-4);
+  background: none;
   color: var(--component-segmented-control-item-text-default);
   font-size: 14px; line-height: 20px; font-weight: 400;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: background .12s, border-color .12s;
 }
-.segmented__item:hover .segmented__label { background: var(--component-segmented-control-item-background-hover); }
-.segmented__input:checked + .segmented__label {
+.segmented__item:hover .segmented__label,
+.segmented__button:hover { background: var(--component-segmented-control-item-background-hover); }
+.segmented__input:checked + .segmented__label,
+.segmented__button[aria-checked="true"] {
   background: var(--component-segmented-control-item-background-selected);
   border-color: var(--component-segmented-control-item-border-selected);
   color: var(--component-segmented-control-item-text-selected);
   font-weight: 500;
 }
-.segmented__input:focus-visible + .segmented__label { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.segmented__input:focus-visible + .segmented__label,
+.segmented__button:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+/* Button variant — <div class="segmented" role="radiogroup"><button class="segmented__button" role="radio" aria-checked="true">…</button></div> */
+.segmented__button { cursor: pointer; display: block; text-align: center; line-height: 30px; }

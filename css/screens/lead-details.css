@@ -145,25 +145,7 @@
 .ld-suggest__empty { padding: 10px 12px; color: var(--color-text-secondary); }
 .ld-suggest mark { background: none; color: var(--color-text-brand); font-weight: 600; }
 
-/* Segmented control */
-.segmented {
-  display: flex; gap: 2px; padding: 4px;
-  background: var(--component-segmented-control-container-background);
-  border: 1px solid var(--component-segmented-control-container-border);
-  border-radius: var(--radius-6);
-}
-.segmented__item {
-  flex: 1 1 0; min-width: 0; height: 32px; padding: 0 12px;
-  border: 1px solid transparent; border-radius: var(--radius-4); background: none; cursor: pointer;
-  font-size: 14px; line-height: 20px; color: var(--component-segmented-control-item-text-default);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.segmented__item:hover { background: var(--side-nav-item-background-hover); }
-.segmented__item[aria-checked="true"] {
-  background: var(--component-segmented-control-item-background-selected);
-  border-color: var(--component-segmented-control-item-border-selected);
-  color: var(--component-segmented-control-item-text-selected); font-weight: 500;
-}
+/* Segmented control — styles come from css/components/segmented-control.css (button variant) */
 .ld-field.is-edited .segmented { border-color: var(--color-border-brand); }
 
 /* Form action bar */

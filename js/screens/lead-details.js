@@ -201,7 +201,7 @@ function initLeadForm(root, $, profile, menuHost) {
     refresh();
   }));
 
-  const occ = createRadioGroup(form.querySelector('[data-segmented]'), OCCUPATIONS, original.occupation, { itemClass: 'segmented__item', onChange: refresh });
+  const occ = createRadioGroup(form.querySelector('[data-segmented]'), OCCUPATIONS, original.occupation, { itemClass: 'segmented__button', onChange: refresh });
   ctl.occupation = { box: form.querySelector('[data-segmented]'), get: () => occ.value, set: (v) => occ.set(v, { silent: true }) };
 
   function setAll(values) {
