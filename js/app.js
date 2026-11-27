@@ -71,6 +71,21 @@ async function mountShell() {
   shellMounted = true;
 }
 
+// ---------- Sign-in state (prototype only) ----------
+// sessionStorage = until the tab closes; localStorage when "Keep me signed in" is ticked.
+const AUTH_KEY = 'rupeeq-lms-signed-in';
+const store = (fn) => { try { return fn(); } catch { return null; } };
+
+export function isSignedIn() {
+  return store(() => sessionStorage.getItem(AUTH_KEY) || localStorage.getItem(AUTH_KEY)) === '1';
+}
+export function signIn(remember = false) {
+  store(() => (remember ? localStorage : sessionStorage).setItem(AUTH_KEY, '1'));
+}
+export function signOut() {
+  store(() => { sessionStorage.removeItem(AUTH_KEY); localStorage.removeItem(AUTH_KEY); });
+}
+
 function parseHash() {
   // #lead-details?id=43038567 → { name: 'lead-details', params: { id: '43038567' } }
   const [name, query = ''] = location.hash.slice(1).split('?');
@@ -79,7 +94,11 @@ function parseHash() {
 
 async function render() {
   const { name, params } = parseHash();
-  const routeName = routes[name] ? name : DEFAULT_ROUTE;
+  let routeName = routes[name] ? name : DEFAULT_ROUTE;
+  // Inner pages need a sign-in; the login page signs you out.
+  if (routes[routeName].layout === 'app' && !isSignedIn()) routeName = 'login';
+  if (routeName === 'login') signOut();
+  if (routeName !== name && location.hash.slice(1) !== routeName) history.replaceState(null, '', `#${routeName}`);
   const route = routes[routeName];
   try {
     const html = await load(route.template);

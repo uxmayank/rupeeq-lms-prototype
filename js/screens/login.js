@@ -1,8 +1,11 @@
 // Screen: Login — validation, loading state and sign-in.
-// Demo rules: any username + a password of 6+ characters signs in; the password "wrong" shows the error banner.
+// Prototype credentials: username rpq_tl_3, password Anurag@123 (anything else shows the error banner).
+// Note: this is a front-end prototype — the check runs in the browser and is not real security.
 import { initTextFields, setFieldError } from '../components/text-field.js';
 import { showToast } from '../components/toast.js';
-import { navigate } from '../app.js';
+import { navigate, signIn } from '../app.js';
+
+const CREDENTIALS = { username: 'rpq_tl_3', password: 'Anurag@123' };
 
 export default function initLogin(root) {
   initTextFields(root);
@@ -28,19 +31,19 @@ export default function initLogin(root) {
     let valid = true;
     if (!user.value.trim()) { setFieldError(tfUser, 'Enter your username'); valid = false; }
     if (!pass.value) { setFieldError(tfPass, 'Enter your password'); valid = false; }
-    else if (pass.value.length < 6) { setFieldError(tfPass, 'Password must be at least 6 characters'); valid = false; }
     if (!valid) { root.querySelector('.tf.is-error input').focus(); return; }
 
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
-      if (pass.value === 'wrong') {
+      if (user.value.trim() !== CREDENTIALS.username || pass.value !== CREDENTIALS.password) {
         alertEl.textContent = 'Incorrect username or password. Check both and try again.';
         alertEl.hidden = false;
         return;
       }
+      signIn(document.getElementById('remember')?.checked);
       navigate('dashboard');
-      showToast(`Signed in as ${user.value.trim()}`);
+      showToast('Signed in as Anurag Mandal');
     }, 900);
   });
 
