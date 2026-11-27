@@ -1,0 +1,20 @@
+/* Button — Primary, Medium (40). */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 16px;
+  border: 0; border-radius: var(--radius-8);
+  cursor: pointer; transition: background .12s;
+}
+.btn--block { width: 100%; }
+
+.btn--primary { background: var(--button-primary-background-default); color: var(--button-primary-text); }
+.btn--primary:hover { background: var(--button-primary-background-hover); }
+.btn--primary:active { background: var(--button-primary-background-pressed); }
+
+.btn[aria-busy="true"] { cursor: progress; }
+.btn__spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .35); border-top-color: var(--button-primary-text);
+  animation: btn-spin .7s linear infinite;
+}
+@keyframes btn-spin { to { transform: rotate(360deg); } }

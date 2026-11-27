@@ -1,0 +1,27 @@
+/* Checkbox — Small. Native input kept for accessibility, visual box drawn in .checkbox__box. */
+.checkbox {
+  display: inline-flex; align-items: flex-start; gap: 8px; align-self: flex-start;
+  cursor: pointer; user-select: none;
+}
+.checkbox__input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.checkbox__control { display: flex; align-items: center; justify-content: center; width: 16px; height: 20px; flex: none; }
+.checkbox__box {
+  display: flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px;
+  background: var(--color-surface-primary);
+  border: 2px solid var(--component-checkbox-border);
+  border-radius: var(--radius-4);
+  transition: background .12s, border-color .12s;
+}
+.checkbox__box svg { opacity: 0; }
+.checkbox__label { color: var(--color-text-primary); }
+
+.checkbox:hover .checkbox__box { border-color: var(--component-text-field-border-focus); }
+.checkbox__input:checked + .checkbox__control .checkbox__box {
+  background: var(--component-checkbox-checked-background);
+  border-color: var(--component-checkbox-checked-background);
+}
+.checkbox__input:checked + .checkbox__control .checkbox__box svg { opacity: 1; }
+.checkbox__input:focus-visible + .checkbox__control .checkbox__box {
+  outline: 2px solid var(--component-text-field-border-focus); outline-offset: 2px;
+}

@@ -1,0 +1,69 @@
+<!-- Screen: Login · Figma: Final Screens › Login - LMS (134:36959) -->
+<main class="login">
+  <section class="login__left">
+    <img class="login__logo" src="assets/images/logo.png" alt="RupeeQ">
+
+    <div class="login__panel">
+      <div class="login__titles">
+        <h1 class="h24">Welcome back</h1>
+        <p class="b14">Enter your username and password to access your account.</p>
+      </div>
+
+      <form class="login__form" id="login-form" novalidate>
+        <div class="alert alert--negative b14" id="login-alert" role="alert" hidden></div>
+
+        <div class="login__fields">
+          <!-- Username -->
+          <div class="tf" data-field="username">
+            <label class="tf__label l12" for="username">Username</label>
+            <div class="tf__field">
+              <img class="tf__icon" src="assets/icons/user.svg" width="20" height="20" alt="">
+              <input class="tf__input" id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username">
+            </div>
+            <div class="tf__footer" hidden>
+              <span class="tf__message b12"></span>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="tf" data-field="password">
+            <label class="tf__label l12" for="password">Password</label>
+            <div class="tf__field">
+              <img class="tf__icon" src="assets/icons/lock.svg" width="20" height="20" alt="">
+              <input class="tf__input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+              <button type="button" class="tf__trailing" data-toggle-password aria-label="Show password" aria-pressed="false">
+                <img src="assets/icons/eye.svg" width="20" height="20" alt="">
+                <span class="tf__slash" hidden></span>
+              </button>
+            </div>
+            <div class="tf__footer">
+              <span class="tf__message b12"></span>
+              <button type="button" class="tf__action a12" id="forgot-password">Forgot password?</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="checkbox">
+          <input class="checkbox__input" type="checkbox" id="remember">
+          <span class="checkbox__control"><span class="checkbox__box">
+            <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true"><path d="M1 4l2.6 2.5L9 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span></span>
+          <span class="checkbox__label b14">Keep me signed in</span>
+        </label>
+
+        <button type="submit" class="btn btn--primary btn--block a14" id="login-submit">Continue</button>
+      </form>
+    </div>
+
+    <footer class="login__footer b12">
+      <span>© 2026 Intuino Business Consulting India Pvt. Ltd.</span>
+      <a href="https://www.rupeeq.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
+    </footer>
+  </section>
+
+  <aside class="login__brand" aria-hidden="true">
+    <h2 class="h32">Manage every lead and loan, effortlessly.</h2>
+    <p class="b16">Log in to your LMS dashboard to pick up calls, follow-ups and disbursals.</p>
+    <div class="login__preview"><img src="assets/images/dashboard-preview.png" alt=""></div>
+  </aside>
+</main>

@@ -1,0 +1,32 @@
+/* Reset, page defaults and text styles (Figma text styles → utility classes). */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-primary);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--component-text-field-border-focus); outline-offset: 2px; }
+#app { min-height: 100%; }
+
+/* Heading */
+.h32 { font-size: 32px; line-height: 40px; letter-spacing: -0.4px; font-weight: 700; }
+.h24 { font-size: 24px; line-height: 32px; letter-spacing: -0.4px; font-weight: 700; }
+/* Body */
+.b16 { font-size: 16px; line-height: 24px; font-weight: 400; }
+.b14 { font-size: 14px; line-height: 20px; font-weight: 400; }
+.b12 { font-size: 12px; line-height: 16px; font-weight: 400; }
+/* Label */
+.l12 { font-size: 12px; line-height: 16px; font-weight: 500; }
+/* Action */
+.a14 { font-size: 14px; line-height: 20px; font-weight: 600; }
+.a12 { font-size: 12px; line-height: 16px; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation-duration: 0s !important; }
+}

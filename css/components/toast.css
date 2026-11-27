@@ -1,0 +1,8 @@
+/* Toast — bottom-centre status message. */
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+  transform: translateX(-50%); max-width: calc(100% - 32px);
+  padding: 10px 16px; border-radius: var(--radius-8);
+  background: var(--toast-background); color: var(--toast-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}

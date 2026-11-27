@@ -1,0 +1,45 @@
+/* Design tokens — mirror RupeeQ DS - Foundations (Figma variables). */
+:root {
+  color-scheme: light;
+
+  /* Color · semantic */
+  --color-surface-primary: #ffffff;
+  --color-surface-brand: #5b2bb6;
+  --color-text-primary: #212121;
+  --color-text-secondary: #5c5c5c;
+  --color-text-tertiary: #7a7a7a;
+  --color-text-on-brand: #ffffff;
+  --color-text-negative: #d92d20;
+  --color-border-negative: #d92d20;
+  --color-surface-negative-subtle: #fef3f2;
+  --color-border-negative-subtle: #fecdca;
+  --color-text-negative-strong: #b42318;
+  --color-icon-secondary: #5c5c5c;
+
+  /* Color · components */
+  --component-text-field-background: #ffffff;
+  --component-text-field-border-default: #e3e3e3;
+  --component-text-field-border-hover: #cfcfcf;
+  --component-text-field-border-focus: #5b2bb6;
+  --component-text-field-placeholder: #5c5c5c;
+  --component-checkbox-border: #cfcfcf;
+  --component-checkbox-checked-background: #5b2bb6;
+  --button-primary-background-default: #5b2bb6;
+  --button-primary-background-hover: #4c2399;
+  --button-primary-background-pressed: #3f1d80;
+  --button-primary-text: #ffffff;
+  --button-tertiary-text: #5b2bb6;
+  --focus-ring: rgba(91, 43, 182, 0.24);
+  --focus-ring-negative: rgba(217, 45, 32, 0.16);
+  --toast-background: #212121;
+  --toast-text: #ffffff;
+
+  /* Typography */
+  --font-family-primary: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+  /* Radius */
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-16: 16px;
+}

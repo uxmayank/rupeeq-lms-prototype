@@ -1,0 +1,47 @@
+/* Text field — label (header) · field · footer (message / action). */
+.tf { display: flex; flex-direction: column; gap: 6px; }
+.tf__label { color: var(--color-text-primary); }
+
+.tf__field {
+  display: flex; align-items: center; gap: 8px;
+  height: 48px; padding: 0 16px;
+  background: var(--component-text-field-background);
+  border: 1px solid var(--component-text-field-border-default);
+  border-radius: var(--radius-8);
+  cursor: text;
+  transition: border-color .12s, box-shadow .12s;
+}
+.tf__field:hover { border-color: var(--component-text-field-border-hover); }
+.tf__field:focus-within { border-color: var(--component-text-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+
+.tf__icon { width: 20px; height: 20px; flex: none; }
+
+.tf__input {
+  flex: 1 1 0; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent;
+  font-size: 16px; line-height: 24px; color: var(--color-text-primary);
+}
+.tf__input::placeholder { color: var(--component-text-field-placeholder); opacity: 1; }
+
+/* Trailing icon button (e.g. show/hide password) */
+.tf__trailing {
+  position: relative; flex: none; width: 20px; height: 20px; padding: 0;
+  border: 0; background: none; border-radius: var(--radius-4); cursor: pointer;
+}
+.tf__trailing img { display: block; }
+.tf__slash {
+  position: absolute; left: 1px; top: 9px; width: 18px; height: 1.5px; border-radius: 1px;
+  background: var(--color-icon-secondary); transform: rotate(45deg);
+  box-shadow: 0 0 0 1px var(--component-text-field-background);
+}
+
+.tf__footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 16px; }
+.tf__message { color: var(--color-text-negative); }
+.tf__action {
+  margin-left: auto; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--button-tertiary-text); border-radius: var(--radius-4);
+}
+.tf__action:hover { text-decoration: underline; }
+
+/* Error state */
+.tf.is-error .tf__field { border-color: var(--color-border-negative); }
+.tf.is-error .tf__field:focus-within { box-shadow: 0 0 0 3px var(--focus-ring-negative); }

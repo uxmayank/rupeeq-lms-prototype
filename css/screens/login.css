@@ -1,0 +1,53 @@
+/* Screen: Login — two equal halves (form | brand panel). Figma: Final Screens › Login - LMS (134:36959) */
+.login { display: flex; min-height: 100vh; }
+
+/* Left: logo · form panel · footer */
+.login__left {
+  flex: 1 1 0; min-width: 0;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  padding: 32px 40px;
+}
+.login__logo { display: block; width: 129px; height: 40px; }
+
+.login__panel {
+  width: 100%; max-width: 504px; margin-inline: auto;
+  display: flex; flex-direction: column; gap: 32px;
+}
+.login__titles { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.login__titles h1, .login__titles p { margin: 0; }
+.login__titles p { color: var(--color-text-secondary); }
+
+.login__form { display: flex; flex-direction: column; gap: 16px; }
+.login__fields { display: flex; flex-direction: column; gap: 20px; }
+
+.login__footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; color: var(--color-text-tertiary); }
+.login__footer a { color: inherit; text-decoration: none; }
+.login__footer a:hover { text-decoration: underline; }
+
+/* Right: brand panel with dashboard preview */
+.login__brand {
+  position: relative; overflow: hidden;
+  flex: 1 1 0; min-width: 0;
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 88px 56px 0;
+  background: var(--color-surface-brand); color: var(--color-text-on-brand);
+}
+.login__brand h2, .login__brand p { margin: 0; max-width: 440px; }
+.login__brand h2 { text-wrap: balance; }
+.login__preview {
+  position: absolute; top: 292px; left: 160px; right: -35px;
+  aspect-ratio: 1440 / 1331; overflow: hidden;
+  border: 8px solid rgba(255, 255, 255, .3); border-radius: var(--radius-10);
+}
+.login__preview img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .login__brand { padding: 64px 40px 0; }
+  .login__preview { top: 280px; left: 80px; }
+}
+@media (max-width: 860px) {
+  .login__brand { display: none; }
+  .login__left { padding: 24px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); }
+  .login__panel { padding-block: 24px; }
+}
