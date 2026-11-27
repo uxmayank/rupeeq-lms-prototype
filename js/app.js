@@ -101,9 +101,9 @@ async function render() {
   if (routeName === 'login') signOut();
   if (routeName !== name && location.hash.slice(1) !== routeName) history.replaceState(null, '', `#${routeName}`);
   const route = routes[routeName];
+  let root;
   try {
     const html = await load(route.template);
-    let root;
     if (route.layout === 'app') {
       if (!shellMounted) await mountShell();
       root = document.getElementById('screen');
@@ -120,10 +120,27 @@ async function render() {
     root.dataset.route = routeName;
     document.title = `${route.title} · RupeeQ LMS`;
     window.scrollTo(0, 0);
+  } catch (err) {
+    // The page's HTML couldn't be fetched (offline, or opened as a local file).
+    const local = location.protocol === 'file:';
+    app.innerHTML = `
+      <div class="empty-state">
+        <h1 class="h20">This page couldn’t load</h1>
+        <p class="b14">${local
+          ? 'Open the prototype through a web server (GitHub Pages or VS Code Live Server), not by double-clicking the file.'
+          : 'Check your connection, then reload the page.'}</p>
+        <button class="btn btn--secondary" type="button" onclick="location.reload()">Reload</button>
+      </div>`;
+    shellMounted = false;
+    console.error(err);
+    return;
+  }
+  // A bug in one screen's script shouldn't blank the page: log it and keep what rendered.
+  try {
     route.init?.(root, params);
   } catch (err) {
-    app.innerHTML = `<p class="b14" style="padding:24px">${err.message}. Open the prototype through a web server (GitHub Pages or VS Code Live Server), not by double-clicking the file.</p>`;
-    shellMounted = false;
+    console.error(`Screen "${routeName}" failed to start:`, err);
+    showToast('Part of this page didn’t load. Reload the page to try again.');
   }
 }
 
