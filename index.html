@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>RupeeQ LMS Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: hash-routed screens; login = two equal halves (form | brand panel). Tokens mirror RupeeQ DS - Foundations. Single light look by choice (LMS is a light-only product). */
+:root {
+  color-scheme: light;
+  /* color – semantic */
+  --color-surface-primary: #ffffff;
+  --color-surface-brand: #5b2bb6;
+  --color-text-primary: #212121;
+  --color-text-secondary: #5c5c5c;
+  --color-text-tertiary: #7a7a7a;
+  --color-text-on-brand: #ffffff;
+  --color-text-negative: #d92d20;
+  --color-border-negative: #d92d20;
+  /* color – components */
+  --text-field-bg: #ffffff;
+  --text-field-border: #e3e3e3;
+  --text-field-border-hover: #cfcfcf;
+  --text-field-border-focus: #5b2bb6;
+  --text-field-placeholder: #5c5c5c;
+  --checkbox-border: #cfcfcf;
+  --checkbox-checked-bg: #5b2bb6;
+  --btn-primary-bg: #5b2bb6;
+  --btn-primary-bg-hover: #4c2399;
+  --btn-primary-bg-pressed: #3f1d80;
+  --btn-primary-text: #ffffff;
+  --btn-tertiary-text: #5b2bb6;
+  --focus-ring: rgba(91, 43, 182, 0.24);
+  --toast-bg: #212121;
+  --toast-text: #ffffff;
+  /* type */
+  --font-primary: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  /* space & radius */
+  --radius-4: 4px; --radius-8: 8px; --radius-10: 10px; --radius-16: 16px;
+}
+html, body { height: 100%; }
+body {
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--text-field-border-focus); outline-offset: 2px; }
+
+/* type styles */
+.h32 { font-size: 32px; line-height: 40px; letter-spacing: -0.4px; font-weight: 700; }
+.h24 { font-size: 24px; line-height: 32px; letter-spacing: -0.4px; font-weight: 700; }
+.b16 { font-size: 16px; line-height: 24px; font-weight: 400; }
+.b14 { font-size: 14px; line-height: 20px; font-weight: 400; }
+.b12 { font-size: 12px; line-height: 16px; font-weight: 400; }
+.l12 { font-size: 12px; line-height: 16px; font-weight: 500; }
+.a14 { font-size: 14px; line-height: 20px; font-weight: 600; }
+.a12 { font-size: 12px; line-height: 16px; font-weight: 600; }
+
+.screen { min-height: 100%; }
+
+/* ---------- Login ---------- */
+.login { display: flex; min-height: 100%; }
+.login-left {
+  flex: 1 1 0; min-width: 0;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  padding-block: 32px;
+  padding-left: max(40px, env(safe-area-inset-left, 0px));
+  padding-right: 40px;
+}
+.logo { display: block; width: 129px; height: 40px; }
+.form-panel {
+  width: 100%; max-width: 504px; margin-inline: auto;
+  padding-inline: 0;
+  display: flex; flex-direction: column; gap: 32px;
+}
+.title-group { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+.title-group h1 { margin: 0; color: var(--color-text-primary); }
+.title-group p { margin: 0; color: var(--color-text-secondary); }
+
+.login-form { display: flex; flex-direction: column; gap: 16px; }
+.fields { display: flex; flex-direction: column; gap: 20px; }
+.tf { display: flex; flex-direction: column; gap: 6px; }
+.tf label { color: var(--color-text-primary); }
+.tf-field {
+  display: flex; align-items: center; gap: 8px;
+  height: 48px; padding: 0 16px;
+  background: var(--text-field-bg);
+  border: 1px solid var(--text-field-border);
+  border-radius: var(--radius-8);
+  transition: border-color .12s, box-shadow .12s;
+  cursor: text;
+}
+.tf-field:hover { border-color: var(--text-field-border-hover); }
+.tf-field:focus-within { border-color: var(--text-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+.tf.is-error .tf-field { border-color: var(--color-border-negative); }
+.tf.is-error .tf-field:focus-within { box-shadow: 0 0 0 3px rgba(217,45,32,.16); }
+.tf-field img { width: 20px; height: 20px; flex: none; }
+.tf-field input {
+  flex: 1 1 0; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0;
+  font-size: 16px; line-height: 24px; color: var(--color-text-primary);
+}
+.tf-field input::placeholder { color: var(--text-field-placeholder); opacity: 1; }
+.icon-btn {
+  flex: none; width: 20px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer;
+  position: relative; border-radius: var(--radius-4);
+}
+.icon-btn img { display: block; }
+.icon-btn .slash {
+  position: absolute; left: 1px; top: 9px; width: 18px; height: 1.5px; border-radius: 1px;
+  background: #5c5c5c; transform: rotate(45deg); box-shadow: 0 0 0 1px var(--text-field-bg);
+}
+.tf-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 16px; }
+.tf-msg { color: var(--color-text-negative); }
+.link-btn {
+  margin-left: auto; border: 0; background: none; padding: 0; cursor: pointer;
+  color: var(--btn-tertiary-text); border-radius: var(--radius-4);
+}
+.link-btn:hover { text-decoration: underline; }
+
+.checkbox { display: inline-flex; gap: 8px; align-items: flex-start; cursor: pointer; align-self: flex-start; user-select: none; }
+.checkbox input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cb-control { width: 16px; height: 20px; display: flex; align-items: center; justify-content: center; flex: none; }
+.cb-box {
+  width: 16px; height: 16px; border: 2px solid var(--checkbox-border); border-radius: var(--radius-4);
+  background: var(--color-surface-primary); display: flex; align-items: center; justify-content: center;
+  transition: background .12s, border-color .12s;
+}
+.cb-box svg { opacity: 0; }
+.checkbox input:checked + .cb-control .cb-box { background: var(--checkbox-checked-bg); border-color: var(--checkbox-checked-bg); }
+.checkbox input:checked + .cb-control .cb-box svg { opacity: 1; }
+.checkbox:hover .cb-box { border-color: var(--text-field-border-focus); }
+.checkbox input:focus-visible + .cb-control .cb-box { outline: 2px solid var(--text-field-border-focus); outline-offset: 2px; }
+.checkbox span.lbl { color: var(--color-text-primary); }
+
+.btn-primary {
+  height: 40px; width: 100%; border: 0; border-radius: var(--radius-8); padding: 0 16px;
+  background: var(--btn-primary-bg); color: var(--btn-primary-text); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background .12s;
+}
+.btn-primary:hover { background: var(--btn-primary-bg-hover); }
+.btn-primary:active { background: var(--btn-primary-bg-pressed); }
+.btn-primary[aria-busy="true"] { cursor: progress; }
+.spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.35); border-top-color: var(--btn-primary-text);
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.form-alert {
+  display: flex; gap: 8px; align-items: flex-start;
+  padding: 10px 12px; border-radius: var(--radius-8);
+  background: #fef3f2; border: 1px solid #fecdca; color: #b42318;
+}
+
+.login-footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--color-text-tertiary); }
+.login-footer a { color: inherit; text-decoration: none; }
+.login-footer a:hover { text-decoration: underline; }
+
+.brand-panel {
+  flex: 1 1 0; min-width: 0; position: relative; overflow: hidden;
+  background: var(--color-surface-brand); color: var(--color-text-on-brand);
+  padding: 88px 56px 0; display: flex; flex-direction: column; gap: 16px;
+}
+.brand-panel h2, .brand-panel p { margin: 0; max-width: 440px; }
+.brand-panel h2 { text-wrap: balance; }
+.preview {
+  position: absolute; top: 292px; left: 160px; right: -35px;
+  aspect-ratio: 1440 / 1331;
+  border: 8px solid rgba(255,255,255,.3); border-radius: var(--radius-10);
+  overflow: hidden; background-clip: padding-box;
+}
+.preview img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; max-width: none; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  background: var(--toast-bg); color: var(--toast-text); padding: 10px 16px; border-radius: var(--radius-8);
+  box-shadow: 0 8px 24px rgba(0,0,0,.18); z-index: 50; max-width: calc(100% - 32px);
+}
+
+@media (max-width: 1100px) {
+  .brand-panel { padding: 64px 40px 0; }
+  .preview { left: 80px; top: 280px; }
+}
+@media (max-width: 860px) {
+  .brand-panel { display: none; }
+  .login-left {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 24px;
+  }
+  .form-panel { padding-block: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation-duration: 0s !important; }
+}
+</style>
+
+<!-- ===== Screen: Login ===== -->
+<main class="screen" id="screen-login" data-route="login">
+  <div class="login">
+    <section class="login-left">
+      <img class="logo" src="assets/logo.png" alt="RupeeQ">
+
+      <div class="form-panel">
+        <div class="title-group">
+          <h1 class="h24">Welcome back</h1>
+          <p class="b14">Enter your username and password to access your account.</p>
+        </div>
+
+        <form class="login-form" id="login-form" novalidate>
+          <div class="form-alert b14" id="form-alert" role="alert" hidden></div>
+          <div class="fields">
+            <div class="tf" id="tf-username">
+              <label class="l12" for="username">Username</label>
+              <div class="tf-field">
+                <img src="assets/icon-user.svg" width="20" height="20" alt="">
+                <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username" aria-describedby="username-msg">
+              </div>
+              <div class="tf-footer" hidden id="username-foot"><span class="tf-msg b12" id="username-msg"></span></div>
+            </div>
+
+            <div class="tf" id="tf-password">
+              <label class="l12" for="password">Password</label>
+              <div class="tf-field">
+                <img src="assets/icon-lock.svg" width="20" height="20" alt="">
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="password-msg">
+                <button type="button" class="icon-btn" id="toggle-pw" aria-label="Show password" aria-pressed="false">
+                  <img src="assets/icon-eye.svg" width="20" height="20" alt="">
+                  <span class="slash" hidden></span>
+                </button>
+              </div>
+              <div class="tf-footer">
+                <span class="tf-msg b12" id="password-msg"></span>
+                <button type="button" class="link-btn a12" id="forgot">Forgot password?</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" id="remember">
+            <span class="cb-control"><span class="cb-box">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.6 2.5L9 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span></span>
+            <span class="lbl b14">Keep me signed in</span>
+          </label>
+
+          <button type="submit" class="btn-primary a14" id="continue">Continue</button>
+        </form>
+      </div>
+
+      <footer class="login-footer b12">
+        <span>© 2026 Intuino Business Consulting India Pvt. Ltd.</span>
+        <a href="https://www.rupeeq.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
+      </footer>
+    </section>
+
+    <aside class="brand-panel" aria-hidden="true">
+      <h2 class="h32">Manage every lead and loan, effortlessly.</h2>
+      <p class="b16">Log in to your LMS dashboard to pick up calls, follow-ups and disbursals.</p>
+      <div class="preview"><img src="assets/dashboard-preview.png" alt=""></div>
+    </aside>
+  </div>
+</main>
+
+<div class="toast b14" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const toastEl = $('#toast');
+  let toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => (toastEl.hidden = true), 2800);
+  }
+
+  // ---- Router (screens are added as designs arrive) ----
+  const routes = ['login'];
+  function route() {
+    const name = (location.hash || '#login').slice(1);
+    const target = routes.includes(name) ? name : 'login';
+    document.querySelectorAll('[data-route]').forEach((el) => (el.hidden = el.dataset.route !== target));
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  // ---- Login ----
+  const form = $('#login-form');
+  const user = $('#username'), pw = $('#password');
+  const alertEl = $('#form-alert');
+  const btn = $('#continue');
+
+  // clicking anywhere in the field focuses the input
+  document.querySelectorAll('.tf-field').forEach((f) =>
+    f.addEventListener('mousedown', (e) => { if (e.target === f || e.target.tagName === 'IMG' && !e.target.closest('button')) { e.preventDefault(); f.querySelector('input').focus(); } })
+  );
+
+  // password visibility
+  const toggle = $('#toggle-pw');
+  toggle.addEventListener('click', () => {
+    const show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    toggle.setAttribute('aria-pressed', String(show));
+    toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    toggle.querySelector('.slash').hidden = !show;
+  });
+
+  function setError(id, msg) {
+    const tf = $('#tf-' + id);
+    tf.classList.toggle('is-error', !!msg);
+    $('#' + id + '-msg').textContent = msg || '';
+    const foot = $('#' + id + '-foot'); if (foot) foot.hidden = !msg;
+    $('#' + id).setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+  [user, pw].forEach((inp) => inp.addEventListener('input', () => { setError(inp.id, ''); alertEl.hidden = true; }));
+
+  $('#forgot').addEventListener('click', () => toast('Password reset screen comes in a later step.'));
+
+  // demo credentials accepted: any username + password of 6+ chars
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alertEl.hidden = true;
+    let ok = true;
+    if (!user.value.trim()) { setError('username', 'Enter your username'); ok = false; }
+    if (!pw.value) { setError('password', 'Enter your password'); ok = false; }
+    else if (pw.value.length < 6) { setError('password', 'Password must be at least 6 characters'); ok = false; }
+    if (!ok) { (form.querySelector('.is-error input')).focus(); return; }
+
+    btn.setAttribute('aria-busy', 'true'); btn.disabled = true;
+    btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Signing in';
+    setTimeout(() => {
+      btn.removeAttribute('aria-busy'); btn.disabled = false; btn.textContent = 'Continue';
+      if (pw.value === 'wrong') {
+        alertEl.textContent = 'Incorrect username or password. Check both and try again.';
+        alertEl.hidden = false; return;
+      }
+      toast('Signed in as ' + user.value.trim() + '. The dashboard is the next screen to build.');
+    }, 900);
+  });
+})();
+</script>
+
+</body>
+</html>
