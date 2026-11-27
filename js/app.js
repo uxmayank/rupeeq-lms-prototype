@@ -41,6 +41,7 @@ export const routes = {
 const features = {
   'call-analysis':    () => import('./features/call-analysis.js'),
   'obligation-sheet': () => import('./features/obligation-sheet.js'),
+  'create-lead':      () => import('./features/create-lead.js'),
 };
 const DEFAULT_ROUTE = 'login';
 

@@ -46,14 +46,14 @@ deploy.sh                  Commit + push to GitHub Pages
 | `#faqs` | FAQs (5 tabs) | 117:28376, 117:28723, 117:28914, 117:29052, 117:29177 |
 | `#scripts` | Scripts (Flexi OD, ACE English / Hindi) | 117:29313, 117:29602, 117:29875 |
 
-Feature modals (from Lead Details): AI call analysis (134:34266, 134:34482), Obligation sheet with Add Loan / Add Card / Payment history (134:35360, 134:35314, 134:35340, 134:35554).
+Feature modals: Create Lead from My Team Leads (167:37106, errors 167:37177); from Lead Details: AI call analysis (134:34266, 134:34482), Obligation sheet with Add Loan / Add Card / Payment history (134:35360, 134:35314, 134:35340, 134:35554).
 
 ## Conventions
 
 - Icons: `<span class="icon" data-icon="bell"></span>` — inlined from `assets/icons/bell.svg`, coloured with CSS `color`.
 - Dropdowns: trigger `data-popover="panel-id"`, panel `<div class="popover" id="panel-id" hidden>`.
 - Modals: `data-modal-open="id"` / `data-modal-close`, or `openModal(id)`.
-- Feature modals: any element with `data-feature="call-analysis"` or `data-feature="obligation-sheet"`.
+- Feature modals: any element with `data-feature="create-lead"`, `"call-analysis"` or `"obligation-sheet"`.
 
 ## Adding a screen
 

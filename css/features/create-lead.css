@@ -1,0 +1,91 @@
+/* Feature: Create Lead modal · Figma 167:37106 (default), 167:37177 (validation errors) */
+:root {
+  --color-text-error: #821b13;
+  --color-border-error: #ae241a;
+  --color-text-disabled: #a3a3a3;
+  --button-primary-background-disabled: #e3e3e3;
+  --button-primary-text-disabled: #a3a3a3;
+  --shadow-elevation-high: 0 2px 6px rgba(33, 33, 33, 0.08), 0 8px 24px rgba(33, 33, 33, 0.12);
+}
+
+.create-lead__panel {
+  width: 480px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-8);
+  box-shadow: var(--shadow-elevation-high);
+}
+
+/* Header — 57px, grey, title + close */
+.create-lead__header {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  height: 57px; padding: 0 20px; flex: none;
+  background: var(--color-surface-secondary);
+  border-bottom: 1px solid var(--color-border-default);
+}
+.create-lead__title { margin: 0; color: var(--color-text-primary); }
+.create-lead__close {
+  display: inline-flex; padding: 4px; border: 0; border-radius: var(--radius-4);
+  background: none; cursor: pointer;
+}
+.create-lead__close:hover { background: var(--icon-button-ghost-background-hover); }
+
+/* Body — 24px padding, 24px between fields */
+.create-lead__body { display: flex; flex-direction: column; gap: 24px; padding: 24px; overflow-y: auto; }
+
+.cl-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cl-field__label { display: flex; align-items: center; gap: 4px; min-height: 18px; color: var(--color-text-secondary); }
+.cl-field__req { color: var(--color-text-error); }
+
+.cl-field__input {
+  width: 100%; height: 40px; padding: 0 12px;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-8);
+  color: var(--color-text-primary); outline: 0;
+  transition: border-color .12s, box-shadow .12s;
+}
+.cl-field__input::placeholder { color: var(--color-text-disabled); opacity: 1; }
+.cl-field__input:hover { border-color: var(--component-text-field-border-hover); }
+.cl-field__input:focus { border-color: var(--component-text-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+
+/* +91 prefix joined to the input; the group carries the border */
+.cl-field__group {
+  display: flex; overflow: hidden;
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-8);
+  transition: border-color .12s, box-shadow .12s;
+}
+.cl-field__prefix {
+  display: flex; align-items: center; flex: none; height: 38px; padding: 0 12px;
+  background: var(--color-surface-secondary); color: var(--color-text-primary);
+  border-right: 1px solid var(--color-border-default);
+}
+.cl-field__input--grouped { height: 38px; border: 0; border-radius: 0; }
+.cl-field__input--grouped:focus { box-shadow: none; }
+.cl-field__group:hover { border-color: var(--component-text-field-border-hover); }
+.cl-field__group:focus-within { border-color: var(--component-text-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+
+/* Error state */
+.cl-field__error { display: flex; align-items: flex-start; gap: 8px; margin: 0; color: var(--color-text-error); }
+.cl-field__error .icon { color: inherit; }
+.cl-field.is-error .cl-field__input:not(.cl-field__input--grouped),
+.cl-field.is-error .cl-field__group { border-color: var(--color-border-error); }
+.cl-field.is-error .cl-field__input:focus:not(.cl-field__input--grouped),
+.cl-field.is-error .cl-field__group:focus-within { box-shadow: 0 0 0 3px var(--focus-ring-negative); }
+
+/* Agent select — placeholder in the disabled grey, as in Figma */
+.cl-select { width: 100%; }
+.cl-select .select__value.is-placeholder { color: var(--color-text-disabled); }
+.cl-agent-list { z-index: 70; }
+
+/* Footer — grey, two equal buttons */
+.create-lead__footer {
+  display: flex; gap: 12px; flex: none;
+  padding: 12px 20px;
+  background: var(--color-surface-secondary);
+  border-top: 1px solid var(--color-border-default);
+}
+.create-lead__footer .btn { flex: 1 1 0; min-width: 0; }
+.create-lead__footer .btn--primary:disabled {
+  opacity: 1;
+  background: var(--button-primary-background-disabled);
+  color: var(--button-primary-text-disabled);
+}

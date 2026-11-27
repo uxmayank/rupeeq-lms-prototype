@@ -29,3 +29,7 @@
   .team-leads__kpis { grid-template-columns: 1fr; }
   .team-leads__toolbar .search-field { width: 100%; }
 }
+
+/* Row just created from the Create Lead modal — brief highlight */
+.team-leads .table tbody tr.is-new td { animation: tl-new-row 2.4s ease-out; }
+@keyframes tl-new-row { 0%, 40% { background: var(--component-menu-item-background-selected); } }

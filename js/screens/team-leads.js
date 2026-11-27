@@ -8,6 +8,7 @@ import { navigate } from '../app.js';
 import { initAccordions } from '../components/accordion.js';
 
 const AGENTS_PREVIEW = 4;
+let onLeadCreated = null;
 const PERIOD_TEXT = { Daily: 'Today', Weekly: 'This week', Monthly: 'This month' };
 const PRIORITY_TEXT = { high: 'High', medium: 'Medium', low: 'Low' };
 const APPOINTMENT_TEXT = { booked: 'Appointment booked', notBooked: 'Appointment not booked' };
@@ -172,14 +173,14 @@ export default function initTeamLeads(root) {
     $('#tl-rows').innerHTML = pageRows.map((l) => {
       const fb = TEAM_FEEDBACK[l.feedback];
       return `
-        <tr data-href="lead-details?id=${l.id}" data-id="${l.id}" data-name="${esc(l.name)}" tabindex="0">
+        <tr class="${l.id === state.highlight ? 'is-new' : ''}" data-href="lead-details?id=${l.id}" data-id="${l.id}" data-name="${esc(l.name)}" tabindex="0">
           <td><span class="cell-title cell-title--strong">${l.id}</span><span class="cell-subtitle">${l.ref}</span></td>
           <td><span class="cell-title">${esc(l.name)}</span></td>
           <td><span class="cell-title">${fmtDate(l.date)}</span><span class="cell-subtitle">${l.time}</span></td>
-          <td><span class="cell-title">${esc(l.city).replace(', ', ',<br>')}</span></td>
+          <td><span class="cell-title">${l.city ? esc(l.city).replace(', ', ',<br>') : '—'}</span></td>
           <td><span class="cell-title">${l.occupation}</span></td>
           <td><span class="cell-title">${l.mobile}</span></td>
-          <td><span class="cell-title">${rupees(l.income)}</span></td>
+          <td><span class="cell-title">${l.income ? rupees(l.income) : '—'}</span></td>
           <td><span class="chip chip--${fb.chip}">${fb.label}</span></td>
           <td>
             <div class="table__actions">
@@ -239,7 +240,6 @@ export default function initTeamLeads(root) {
   $('#tl-next').addEventListener('click', () => { state.page += 1; render(); });
 
   $('#tl-export').addEventListener('click', () => showToast(`Exporting ${$('#tl-total').textContent} leads to Excel…`));
-  $('#tl-create').addEventListener('click', () => showToast('Create lead isn’t designed yet.'));
   $('#tl-clear-all').addEventListener('click', () => { state.applied = defaultFilters(); update(); });
   $('#tl-empty-clear').addEventListener('click', resetAll);
 
@@ -431,6 +431,17 @@ export default function initTeamLeads(root) {
   };
   window.addEventListener('resize', onViewport);
   window.addEventListener('scroll', onViewport, true);
+
+  // New lead from the Create Lead modal: show it at the top of the first page and highlight it
+  if (onLeadCreated) document.removeEventListener('lead:created', onLeadCreated);
+  onLeadCreated = (e) => {
+    if (!root.isConnected || root.dataset.route !== 'team-leads') return;
+    state.highlight = e.detail.id;
+    state.sort = 'newest';
+    state.page = 1;
+    render();
+  };
+  document.addEventListener('lead:created', onLeadCreated);
 
   render();
 }

@@ -1,4 +1,6 @@
 // Sample data shared by screens. Example records only — not real customers.
+import { teamLeads } from './team-leads.js';
+
 export const FEEDBACK = {
   converted:    { label: 'Converted',    chip: 'positive' },
   notEligible:  { label: 'Not Eligible', chip: 'negative' },
@@ -16,6 +18,21 @@ export const leads = [
   { id: '43038571', ref: 'RQ10984798', name: 'Mohit Gupta',   date: '22 Nov 2026', time: '12:15 PM', city: 'Jaipur, Rajasthan',    occupation: 'Business owner', mobile: '98290*****', income: '₹85,000', feedback: 'followUp' },
 ];
 
+// Team-leads feedback keys → the keys used here
+const TEAM_TO_LEAD_FEEDBACK = { callDisconnect: 'disconnected', notInterested: 'notEligible', notContactable: 'notContacted', noFeedback: 'notContacted' };
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Find a lead by ID — the dashboard sample first, then My Team Leads (including leads created in this session). */
 export function findLead(id) {
-  return leads.find((l) => l.id === id) || leads[0];
+  const own = leads.find((l) => l.id === id);
+  if (own) return own;
+  const t = teamLeads.find((l) => l.id === id);
+  if (!t) return leads[0];
+  const [y, m, d] = t.date.split('-').map(Number);
+  return {
+    ...t,
+    date: `${d} ${MONTHS[m - 1]} ${y}`,
+    income: t.income ? `₹${t.income.toLocaleString('en-IN')}` : '',
+    feedback: TEAM_TO_LEAD_FEEDBACK[t.feedback] || t.feedback,
+  };
 }

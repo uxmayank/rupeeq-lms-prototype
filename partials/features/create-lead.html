@@ -1,0 +1,45 @@
+<!-- Feature: Create Lead modal · Figma: Final Screens › Prototype › Create Lead (167:37106, error state 167:37177) -->
+<div class="modal create-lead" id="create-lead-modal" role="dialog" aria-modal="true" aria-labelledby="create-lead-title" hidden>
+  <form class="modal__panel create-lead__panel" id="create-lead-form" novalidate>
+    <header class="create-lead__header">
+      <h2 class="h16 create-lead__title" id="create-lead-title">Create Lead</h2>
+      <button class="create-lead__close" type="button" data-modal-close aria-label="Close"><span class="icon" data-icon="close"></span></button>
+    </header>
+
+    <div class="create-lead__body">
+      <!-- Full name -->
+      <div class="cl-field" data-field="name">
+        <label class="cl-field__label l12" for="cl-name">Full name (as per PAN)<span class="cl-field__req" aria-hidden="true">*</span></label>
+        <input class="cl-field__input b14" id="cl-name" name="name" type="text" autocomplete="off" placeholder="Enter here" aria-required="true" aria-describedby="cl-name-error">
+        <p class="cl-field__error b12" id="cl-name-error" hidden><span class="icon icon--16" data-icon="info"></span><span class="cl-field__error-text"></span></p>
+      </div>
+
+      <!-- Mobile -->
+      <div class="cl-field" data-field="mobile">
+        <label class="cl-field__label l12" for="cl-mobile">Mobile No.</label>
+        <div class="cl-field__group">
+          <span class="cl-field__prefix b14">+91</span>
+          <input class="cl-field__input cl-field__input--grouped b14 tabular" id="cl-mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Enter 10-digit number" aria-describedby="cl-mobile-error">
+        </div>
+        <p class="cl-field__error b12" id="cl-mobile-error" hidden><span class="icon icon--16" data-icon="info"></span><span class="cl-field__error-text"></span></p>
+      </div>
+
+      <!-- Agent -->
+      <div class="cl-field" data-field="agent">
+        <span class="cl-field__label l12" id="cl-agent-label">Select Agent</span>
+        <div class="select cl-select" id="cl-agent" data-placeholder="Select">
+          <button class="select__field" type="button" data-popover="cl-agent-list" aria-expanded="false" aria-haspopup="menu" aria-labelledby="cl-agent-label">
+            <span class="select__value b14 is-placeholder">Select</span><span class="icon select__chevron" data-icon="chevron-down"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="create-lead__footer">
+      <button class="btn btn--secondary" type="button" data-modal-close>Cancel</button>
+      <button class="btn btn--primary" type="submit" id="cl-submit">Create Lead</button>
+    </footer>
+  </form>
+</div>
+
+<div class="popover menu menu--list select__list cl-agent-list" id="cl-agent-list" role="menu" hidden></div>
