@@ -1,18 +1,8 @@
-/* Feature: Create Lead modal · Figma 167:37106 (default), 167:37177 (validation errors) */
-:root {
-  --color-text-error: #821b13;
-  --color-border-error: #ae241a;
-  --color-text-disabled: #a3a3a3;
-  --button-primary-background-disabled: #e3e3e3;
-  --button-primary-text-disabled: #a3a3a3;
-  --shadow-elevation-high: 0 2px 6px rgba(33, 33, 33, 0.08), 0 8px 24px rgba(33, 33, 33, 0.12);
-}
-
 .create-lead__panel {
   width: 480px;
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-8);
-  box-shadow: var(--shadow-elevation-high);
+  box-shadow: var(--elevation-high);
 }
 
 /* Header — 57px, grey, title + close */
@@ -27,7 +17,7 @@
   display: inline-flex; padding: 4px; border: 0; border-radius: var(--radius-4);
   background: none; cursor: pointer;
 }
-.create-lead__close:hover { background: var(--icon-button-ghost-background-hover); }
+.create-lead__close:hover { background: var(--icon-button-tertiary-background-hover); }
 
 /* Body — 24px padding, 24px between fields */
 .create-lead__body { display: flex; flex-direction: column; gap: 24px; padding: 24px; overflow-y: auto; }
@@ -44,8 +34,8 @@
   transition: border-color .12s, box-shadow .12s;
 }
 .cl-field__input::placeholder { color: var(--color-text-disabled); opacity: 1; }
-.cl-field__input:hover { border-color: var(--component-text-field-border-hover); }
-.cl-field__input:focus { border-color: var(--component-text-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+.cl-field__input:hover { border-color: var(--component-text-field-field-border-hover); }
+.cl-field__input:focus { border-color: var(--component-text-field-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
 
 /* +91 prefix joined to the input; the group carries the border */
 .cl-field__group {
@@ -60,8 +50,8 @@
 }
 .cl-field__input--grouped { height: 38px; border: 0; border-radius: 0; }
 .cl-field__input--grouped:focus { box-shadow: none; }
-.cl-field__group:hover { border-color: var(--component-text-field-border-hover); }
-.cl-field__group:focus-within { border-color: var(--component-text-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+.cl-field__group:hover { border-color: var(--component-text-field-field-border-hover); }
+.cl-field__group:focus-within { border-color: var(--component-text-field-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
 
 /* Error state */
 .cl-field__error { display: flex; align-items: flex-start; gap: 8px; margin: 0; color: var(--color-text-error); }
@@ -86,6 +76,6 @@
 .create-lead__footer .btn { flex: 1 1 0; min-width: 0; }
 .create-lead__footer .btn--primary:disabled {
   opacity: 1;
-  background: var(--button-primary-background-disabled);
-  color: var(--button-primary-text-disabled);
+  background: var(--button-primary-primary-background-disabled);
+  color: var(--button-primary-primary-text-disabled);
 }

@@ -1,11 +1,3 @@
-/* Screen: FAQs · Figma 117:28376 (+ one frame per category tab) */
-
-:root {
-  --color-surface-brand-subtle: #ede8f7;
-  --color-surface-warning-subtle: #fef2e1;
-  --color-text-warning: #834c05;
-}
-
 /* Figma: 8px between header, toolbar, tabs and body */
 .faqs { display: flex; flex-direction: column; gap: 8px; }
 .faqs > .page-header { margin-bottom: 0; }
@@ -37,7 +29,7 @@
   scroll-margin-top: calc(var(--top-bar-height) + 16px);
   transition: border-color .12s, box-shadow .2s;
 }
-.faq:hover { border-color: var(--component-text-field-border-hover); }
+.faq:hover { border-color: var(--component-text-field-field-border-hover); }
 .faq.is-flash { box-shadow: 0 0 0 3px var(--focus-ring); }
 
 .faq__trigger {

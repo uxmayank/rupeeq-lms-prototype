@@ -37,7 +37,7 @@
 .login__preview {
   position: absolute; top: 292px; left: 160px; right: -35px;
   aspect-ratio: 1440 / 1331; overflow: hidden;
-  border: 8px solid rgba(255, 255, 255, .3); border-radius: var(--radius-10);
+  border: 8px solid var(--color-surface-on-brand-subtle); border-radius: var(--radius-10);
 }
 .login__preview img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 

@@ -1,0 +1,82 @@
+/* Prototype-only tokens — tier 3 tokens for LMS parts that DS - Foundations doesn't define yet.
+   Hand-written (not generated; tokens/build.mjs leaves this file alone).
+   Same rule as the generated files: alias tier 2 only, never raw values or tier 1.
+   When one of these lands in Figma's "3 - Components" collection, delete it here and use the generated one. */
+:root {
+  /* App layout */
+  --top-bar-height: 79px;
+  --side-nav-width: 236px;
+  --color-surface-page: var(--color-surface-secondary);
+
+  /* Focus halo around focused fields (Figma: 3px ring at 24% / 16% of the border colour) */
+  --focus-ring: color-mix(in srgb, var(--color-border-brand) 24%, transparent);
+  --focus-ring-negative: color-mix(in srgb, var(--color-border-error) 16%, transparent);
+
+  /* Top app bar */
+  --component-top-app-bar-background: var(--color-surface-primary);
+  --component-top-app-bar-border: var(--color-border-default);
+  --component-top-app-bar-divider: var(--color-border-default);
+  --component-top-app-bar-profile-menu-border: var(--color-border-subtle);
+
+  /* Card / KPI card */
+  --component-card-background: var(--color-surface-primary);
+  --component-card-border: var(--color-border-default);
+  --component-kpi-card-background: var(--color-surface-primary);
+  --component-kpi-card-border: var(--color-border-default);
+  --component-kpi-card-label-text: var(--color-text-primary);
+  --component-kpi-card-caption-text: var(--color-text-secondary);
+  --component-kpi-card-value-text: var(--color-text-primary);
+  --component-kpi-card-divider-background: var(--color-border-default);
+  --component-kpi-card-breakdown-row-label-text: var(--color-text-secondary);
+  --component-kpi-card-breakdown-row-value-text: var(--color-text-primary);
+  --component-kpi-card-breakdown-row-intense-track: var(--color-surface-tertiary);
+  --component-kpi-card-breakdown-row-intense-bar: var(--color-surface-brand);
+  --component-kpi-card-breakdown-row-subtle-track: var(--color-surface-tertiary);
+  --component-kpi-card-breakdown-row-subtle-bar: var(--color-surface-brand-light);
+
+  /* Bar chart */
+  --component-bar-chart-background: var(--color-surface-primary);
+  --component-bar-chart-border: var(--color-border-default);
+  --component-bar-chart-title-text: var(--color-text-primary);
+  --component-bar-chart-subtitle-text: var(--color-text-secondary);
+  --component-bar-chart-legend-text: var(--color-text-secondary);
+  --component-bar-chart-axis-text: var(--color-text-secondary);
+  --component-bar-chart-category-text: var(--color-text-secondary);
+  --component-bar-chart-value-text: var(--color-text-primary);
+  --component-bar-chart-series-1: var(--color-surface-brand);
+  --component-bar-chart-series-2: var(--color-surface-accent);
+  --component-bar-chart-gridline-baseline: var(--color-border-default);
+  --component-bar-chart-gridline-default: var(--color-border-subtle);
+
+  /* Accordion */
+  --component-accordion-background: var(--color-surface-primary);
+  --component-accordion-divider: var(--color-border-subtle);
+  --component-accordion-title-text: var(--color-text-primary);
+  --component-accordion-summary-text: var(--color-text-brand);
+
+  /* Filter popover */
+  --component-filter-popover-background: var(--color-surface-primary);
+  --component-filter-popover-border: var(--color-border-default);
+  --component-filter-popover-header-background: var(--color-surface-secondary);
+  --component-filter-popover-footer-background: var(--color-surface-secondary);
+
+  /* Pagination */
+  --component-pagination-label-text: var(--color-text-secondary);
+  --component-pagination-page-size-text: var(--color-text-primary);
+  --component-pagination-range-text: var(--color-text-secondary);
+
+  /* Range slider */
+  --component-range-slider-track: var(--color-surface-disabled);
+  --component-range-slider-range: var(--color-surface-brand);
+  --component-range-slider-handle-background: var(--color-surface-primary);
+  --component-range-slider-handle-border: var(--color-border-brand);
+
+  /* Date picker range (DS date picker has no range state yet) */
+  --component-date-picker-day-background-range: var(--color-surface-brand-subtle);
+
+  /* Form action bar (lead details) */
+  --component-form-action-bar-background: var(--color-surface-primary);
+  --component-form-action-bar-border: var(--color-border-subtle);
+  --component-form-action-bar-summary-indicator: var(--color-icons-brand);
+  --component-form-action-bar-summary-text: var(--color-text-secondary);
+}

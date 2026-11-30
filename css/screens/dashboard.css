@@ -1,45 +1,31 @@
-/* Screen: Performance Dashboard · Figma 111:8779 */
-
-:root {
-  --color-surface-inverse: rgba(33, 33, 33, 0.25);           /* scrim behind menus and the export modal */
-  --component-menu-option-background-hover: #f9f9f9;
-  --component-toast-positive-subtle-background: #e7f9e7;
-  --component-toast-positive-subtle-border: #c4efc3;
-  --component-toast-positive-subtle-text: #1e6b1c;
-  --component-toast-positive-subtle-text-body: #30aa2c;
-  --component-toast-positive-subtle-icon: #278b24;
-  --shadow-elevation-mid: 0 2px 4px rgba(33, 33, 33, 0.04), 0 4px 12px rgba(33, 33, 33, 0.08);
-  --shadow-elevation-high: 0 2px 6px rgba(33, 33, 33, 0.08), 0 8px 24px rgba(33, 33, 33, 0.12);
-}
-
 /* Header sits 4px above the content (Figma: header 80px tall, content starts 4px below) */
 .dashboard > .page-header { margin-bottom: -12px; }
 
 .dashboard__overview { display: grid; grid-template-columns: minmax(0, 598fr) minmax(0, 550fr); gap: 16px; align-items: stretch; }
 .dashboard__kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .dashboard__kpi-link { color: inherit; text-decoration: none; transition: border-color .12s, box-shadow .12s; }
-.dashboard__kpi-link:hover { border-color: var(--component-text-field-border-hover); box-shadow: 0 2px 8px rgba(33, 33, 33, .06); }
+.dashboard__kpi-link:hover { border-color: var(--component-text-field-field-border-hover); box-shadow: var(--elevation-mid); }
 .dashboard__chart { min-height: 408px; }
 
 /* ---------- Period menu (132:10497) ---------- */
 /* While open: page dims under a scrim; the trigger stays above it with a focus ring. */
-.dashboard__scrim { position: fixed; inset: 0; z-index: 39; background: var(--color-surface-inverse); }
+.dashboard__scrim { position: fixed; inset: 0; z-index: 39; background: var(--color-surface-overlay); }
 .dashboard__period { position: relative; }
 .dashboard__period[aria-expanded="true"] {
   z-index: 40;
-  background: var(--button-secondary-background-default);
+  background: var(--button-secondary-primary-background-default);
   outline: 2px solid var(--color-border-focus); outline-offset: 2px;
 }
-.period-menu { min-width: 200px; padding: 4px; gap: 2px; box-shadow: var(--shadow-elevation-mid); }
+.period-menu { min-width: 200px; padding: 4px; gap: 2px; box-shadow: var(--elevation-mid); }
 .period-menu .menu__item { gap: 8px; padding: 8px 12px; border-radius: var(--radius-4); }
 .period-menu .menu__item:hover { background: var(--component-menu-option-background-hover); }
 
 /* ---------- Export report modal (132:10850) ---------- */
-.export-modal { background: var(--color-surface-inverse); }
+.export-modal { background: var(--color-surface-overlay); }
 .export-modal__panel {
   width: 480px; margin: 0;
   border: 1px solid var(--color-border-default); border-radius: var(--radius-8);
-  box-shadow: var(--shadow-elevation-high);
+  box-shadow: var(--elevation-high);
 }
 .export-modal__header { height: 57px; padding: 0 20px; background: var(--color-surface-secondary); }
 .export-modal__title { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; }
@@ -47,7 +33,7 @@
 .export-modal__body { display: flex; flex-direction: column; gap: 20px; padding: 20px 20px 24px; }
 .export-modal__group { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
 .export-modal__label { margin: 0; color: var(--color-text-secondary); }
-.export-modal__error { margin: 0; color: var(--color-text-negative); }
+.export-modal__error { margin: 0; color: var(--component-text-field-help-text-text-error); }
 .export-modal__footer { padding: 12px 20px; background: var(--color-surface-secondary); }
 
 /* Select (Medium, 40px) — native <select> styled as the DS Select field */
@@ -55,20 +41,20 @@
 .export-select__input {
   appearance: none; -webkit-appearance: none;
   width: 100%; height: 40px; padding: 0 40px 0 16px;
-  background: var(--component-text-field-background);
-  border: 1px solid var(--component-text-field-border-default); border-radius: var(--radius-8);
+  background: var(--component-text-field-field-background-default);
+  border: 1px solid var(--component-text-field-field-border-default); border-radius: var(--radius-8);
   color: var(--color-text-primary); cursor: pointer;
   transition: border-color .12s, box-shadow .12s;
 }
-.export-select__input:hover { border-color: var(--component-text-field-border-hover); }
-.export-select__input:focus-visible { outline: 0; border-color: var(--component-text-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+.export-select__input:hover { border-color: var(--component-text-field-field-border-hover); }
+.export-select__input:focus-visible { outline: 0; border-color: var(--component-text-field-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
 .export-select__chevron { position: absolute; right: 16px; top: 12px; pointer-events: none; }
 
 /* Checkbox — Medium (20px box, B16 label) */
 .checkbox--md { align-self: flex-start; }
 .checkbox--md .checkbox__control { width: 20px; height: 24px; }
 .checkbox--md .checkbox__box { width: 20px; height: 20px; }
-.checkbox--md .checkbox__box .icon { color: #fff; }
+.checkbox--md .checkbox__box .icon { color: var(--color-text-on-brand); }
 .checkbox--md .checkbox__box svg { opacity: 0; }
 .checkbox--md .checkbox__input:checked + .checkbox__control .checkbox__box svg { opacity: 1; }
 
@@ -82,7 +68,7 @@
   background: var(--component-toast-positive-subtle-background);
   border: 1px solid var(--component-toast-positive-subtle-border);
   border-radius: var(--radius-8);
-  box-shadow: var(--shadow-elevation-high);
+  box-shadow: var(--elevation-high);
   animation: export-toast-in .2s ease;
 }
 .export-toast__icon { color: var(--component-toast-positive-subtle-icon); }
@@ -91,7 +77,7 @@
 .export-toast__message { margin: 0; color: var(--component-toast-positive-subtle-text-body); overflow-wrap: anywhere; }
 .export-toast__dismiss { position: absolute; top: 9px; right: 11px; }
 .export-toast__dismiss .icon { color: var(--component-toast-positive-subtle-icon); }
-.export-toast__dismiss:hover { background: rgba(39, 139, 36, .08); }
+.export-toast__dismiss:hover { background: var(--color-surface-pressed); }
 @keyframes export-toast-in { from { opacity: 0; transform: translateY(-8px); } }
 
 @media (max-width: 1100px) {

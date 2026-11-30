@@ -1,17 +1,3 @@
-/* Range slider — two handles over one track (min / max). Two native range inputs are stacked;
-   the screen sets --from / --to (fractions 0–1) on .range-slider to paint the selected range.
-   <div class="range-slider" style="--from:.4;--to:1">
-     <div class="range-slider__track"></div><div class="range-slider__range"></div>
-     <input class="range-slider__input" type="range" min="0" max="100" value="40" aria-label="Minimum">
-     <input class="range-slider__input" type="range" min="0" max="100" value="100" aria-label="Maximum">
-   </div> */
-:root {
-  --component-range-slider-track: #e3e3e3;
-  --component-range-slider-range: #5b2bb6;
-  --component-range-slider-handle-background: #ffffff;
-  --component-range-slider-handle-border: #5b2bb6;
-}
-
 .range-slider { position: relative; height: 20px; width: 100%; --from: 0; --to: 1; }
 .range-slider__track, .range-slider__range { position: absolute; top: 8px; height: 4px; border-radius: 2px; }
 .range-slider__track { left: 0; right: 0; background: var(--component-range-slider-track); }

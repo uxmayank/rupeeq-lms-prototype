@@ -1,0 +1,240 @@
+# DS - Foundations · collection "2 - Semantics" (mode: Value)
+# Format: figma variable name | @aliased variable | WEB code syntax
+Semantic/Color/Text/Primary|@base/color/grey/900|--color-text-primary
+Semantic/Color/Text/Secondary|@base/color/grey/600|--color-text-secondary
+Semantic/Color/Text/Tertiary|@base/color/grey/500|--color-text-tertiary
+Semantic/Color/Text/Disabled|@base/color/grey/400|--color-text-disabled
+Semantic/Color/Text/On brand|@base/color/neutrals/white|--color-text-on-brand
+Semantic/Color/Text/Inverse|@base/color/neutrals/white|--color-text-inverse
+Semantic/Color/Text/Brand|@base/color/purple/600|--color-text-brand
+Semantic/Color/Text/Brand Subtle|@base/color/purple/400|--color-text-brand-subtle
+Semantic/Color/Text/Brand pressed|@base/color/purple/500|--color-text-brand-pressed
+Semantic/Color/Text/Success|@base/color/green/800|--color-text-success
+Semantic/Color/Text/Success Subtle|@base/color/green/600|--color-text-success-subtle
+Semantic/Color/Text/Error|@base/color/red/800|--color-text-error
+Semantic/Color/Text/Error Subtle|@base/color/red/600|--color-text-error-subtle
+Semantic/Color/Text/Warning|@base/color/orange/800|--color-text-warning
+Semantic/Color/Text/Warning Subtle|@base/color/orange/600|--color-text-warning-subtle
+Semantic/Color/Text/Info|@base/color/blue/800|--color-text-info
+Semantic/Color/Text/Info Subtle|@base/color/blue/600|--color-text-info-subtle
+Semantic/Color/Surface/Primary|@base/color/neutrals/white|--color-surface-primary
+Semantic/Color/Surface/Secondary|@base/color/grey/50|--color-surface-secondary
+Semantic/Color/Surface/Tertiary|@base/color/grey/100|--color-surface-tertiary
+Semantic/Color/Surface/Disabled|@base/color/grey/200|--color-surface-disabled
+Semantic/Color/Surface/Inverse|@base/color/grey/900|--color-surface-inverse
+Semantic/Color/Surface/Brand|@base/color/purple/600|--color-surface-brand
+Semantic/Color/Surface/Brand hover|@base/color/purple/700|--color-surface-brand-hover
+Semantic/Color/Surface/Brand pressed|@base/color/purple/500|--color-surface-brand-pressed
+Semantic/Color/Surface/Brand Light|@base/color/purple/100|--color-surface-brand-light
+Semantic/Color/Surface/Brand subtle|@base/color/purple/50|--color-surface-brand-subtle
+Semantic/Color/Surface/Brand subtle pressed|@base/color/purple/200|--color-surface-brand-subtle-pressed
+Semantic/Color/Surface/Brand subtle hover|@base/color/purple/100|--color-surface-brand-subtle-hover
+Semantic/Color/Surface/On brand subtle|@base/color/alpha-white/25|--color-surface-on-brand-subtle
+Semantic/Color/Surface/Accent|@base/color/teal/600|--color-surface-accent
+Semantic/Color/Surface/Success|@base/color/green/600|--color-surface-success
+Semantic/Color/Surface/Success intense|@base/color/green/800|--color-surface-success-intense
+Semantic/Color/Surface/Success subtle|@base/color/green/50|--color-surface-success-subtle
+Semantic/Color/Surface/Error|@base/color/red/700|--color-surface-error
+Semantic/Color/Surface/Error hover|@base/color/red/600|--color-surface-error-hover
+Semantic/Color/Surface/Error pressed|@base/color/red/800|--color-surface-error-pressed
+Semantic/Color/Surface/Error subtle|@base/color/red/50|--color-surface-error-subtle
+Semantic/Color/Surface/Error subtle pressed|@base/color/red/100|--color-surface-error-subtle-pressed
+Semantic/Color/Surface/Warning|@base/color/orange/500|--color-surface-warning
+Semantic/Color/Surface/Warning subtle|@base/color/orange/50|--color-surface-warning-subtle
+Semantic/Color/Surface/Info|@base/color/blue/600|--color-surface-info
+Semantic/Color/Surface/Info subtle|@base/color/blue/50|--color-surface-info-subtle
+Semantic/Color/Surface/Info subtle hover|@base/color/blue/100|--color-surface-info-subtle-hover
+Semantic/Color/Surface/Info subtle pressed|@base/color/blue/200|--color-surface-info-subtle-pressed
+Semantic/Color/Surface/Overlay|@base/color/alpha-dark/50|--color-surface-overlay
+Semantic/Color/Surface/Pressed|@base/color/alpha-dark/8|--color-surface-pressed
+Semantic/Color/Border/Subtle|@base/color/grey/100|--color-border-subtle
+Semantic/Color/Border/Default|@base/color/grey/200|--color-border-default
+Semantic/Color/Border/Strong|@base/color/grey/300|--color-border-strong
+Semantic/Color/Border/Disabled|@base/color/grey/200|--color-border-disabled
+Semantic/Color/Border/Focus|@base/color/purple/700|--color-border-focus
+Semantic/Color/Border/Brand|@base/color/purple/600|--color-border-brand
+Semantic/Color/Border/Brand - Subtle|@base/color/purple/100|--color-border-brand-subtle
+Semantic/Color/Border/Success|@base/color/green/700|--color-border-success
+Semantic/Color/Border/Success - Subtle|@base/color/green/100|--color-border-success-subtle
+Semantic/Color/Border/Error|@base/color/red/700|--color-border-error
+Semantic/Color/Border/Error - Subtle|@base/color/red/100|--color-border-error-subtle
+Semantic/Color/Border/Warning|@base/color/orange/500|--color-border-warning
+Semantic/Color/Border/Warning - Subtle|@base/color/orange/100|--color-border-warning-subtle
+Semantic/Color/Border/Info|@base/color/blue/500|--color-border-info
+Semantic/Color/Border/Info pressed|@base/color/blue/700|--color-border-info-pressed
+Semantic/Color/Border/Info - Subtle|@base/color/blue/100|--color-border-info-subtle
+Semantic/Color/Border/Inverse|@base/color/neutrals/white|--color-border-inverse
+Semantic/Color/Icons/Primary|@base/color/grey/900|--color-icons-primary
+Semantic/Color/Icons/Secondary|@base/color/grey/600|--color-icons-secondary
+Semantic/Color/Icons/Tertiary|@base/color/grey/500|--color-icons-tertiary
+Semantic/Color/Icons/Disabled|@base/color/grey/400|--color-icons-disabled
+Semantic/Color/Icons/Inverse|@base/color/neutrals/white|--color-icons-inverse
+Semantic/Color/Icons/On brand|@base/color/neutrals/white|--color-icons-on-brand
+Semantic/Color/Icons/Brand|@base/color/purple/600|--color-icons-brand
+Semantic/Color/Icons/Success|@base/color/green/700|--color-icons-success
+Semantic/Color/Icons/Error|@base/color/red/700|--color-icons-error
+Semantic/Color/Icons/Warning|@base/color/orange/700|--color-icons-warning
+Semantic/Color/Icons/Info|@base/color/blue/700|--color-icons-info
+Semantic/Color/Shadow/Subtle|@base/color/alpha-dark/4|--color-shadow-subtle
+Semantic/Color/Shadow/Default|@base/color/alpha-dark/8|--color-shadow-default
+Semantic/Color/Shadow/Strong|@base/color/alpha-dark/12|--color-shadow-strong
+Semantic/Font/Weight/Regular|@base/font/weight/regular|--font-weight-regular
+Semantic/Font/Weight/Medium|@base/font/weight/medium|--font-weight-medium
+Semantic/Font/Weight/SemiBold|@base/font/weight/semibold|--font-weight-semibold
+Semantic/Font/Weight/Bold|@base/font/weight/bold|--font-weight-bold
+Semantic/Font/Weight/ExtraBold|@base/font/weight/extrabold|--font-weight-extrabold
+Semantic/Font/Heading/H32/Size|@base/numbers/32|--font-heading-h32-size
+Semantic/Font/Heading/H32/Line height|@base/numbers/40|--font-heading-h32-line-height
+Semantic/Font/Heading/H32/Letter spacing|@base/numbers/negative-point-4|--font-heading-h32-letter-spacing
+Semantic/Font/Heading/H28/Size|@base/numbers/28|--font-heading-h28-size
+Semantic/Font/Heading/H28/Line height|@base/numbers/36|--font-heading-h28-line-height
+Semantic/Font/Heading/H28/Letter spacing|@base/numbers/negative-point-4|--font-heading-h28-letter-spacing
+Semantic/Font/Heading/H24/Size|@base/numbers/24|--font-heading-h24-size
+Semantic/Font/Heading/H24/Line height|@base/numbers/32|--font-heading-h24-line-height
+Semantic/Font/Heading/H24/Letter spacing|@base/numbers/negative-point-4|--font-heading-h24-letter-spacing
+Semantic/Font/Heading/H20/Size|@base/numbers/20|--font-heading-h20-size
+Semantic/Font/Heading/H20/Line height|@base/numbers/28|--font-heading-h20-line-height
+Semantic/Font/Heading/H20/Letter spacing|@base/numbers/0|--font-heading-h20-letter-spacing
+Semantic/Font/Heading/H18/Size|@base/numbers/18|--font-heading-h18-size
+Semantic/Font/Heading/H18/Line height|@base/numbers/24|--font-heading-h18-line-height
+Semantic/Font/Heading/H18/Letter spacing|@base/numbers/0|--font-heading-h18-letter-spacing
+Semantic/Font/Heading/H16/Size|@base/numbers/16|--font-heading-h16-size
+Semantic/Font/Heading/H16/Line height|@base/numbers/24|--font-heading-h16-line-height
+Semantic/Font/Heading/H16/Letter spacing|@base/numbers/0|--font-heading-h16-letter-spacing
+Semantic/Font/Body/B16/Size|@base/numbers/16|--font-body-b16-size
+Semantic/Font/Body/B16/Line height|@base/numbers/24|--font-body-b16-line-height
+Semantic/Font/Body/B16/Letter spacing|@base/numbers/0|--font-body-b16-letter-spacing
+Semantic/Font/Body/B14/Size|@base/numbers/14|--font-body-b14-size
+Semantic/Font/Body/B14/Line height|@base/numbers/20|--font-body-b14-line-height
+Semantic/Font/Body/B14/Letter spacing|@base/numbers/0|--font-body-b14-letter-spacing
+Semantic/Font/Body/B12/Size|@base/numbers/12|--font-body-b12-size
+Semantic/Font/Body/B12/Line height|@base/numbers/16|--font-body-b12-line-height
+Semantic/Font/Body/B12/Letter spacing|@base/numbers/0|--font-body-b12-letter-spacing
+Semantic/Font/Body/B10/Size|@base/numbers/10|--font-body-b10-size
+Semantic/Font/Body/B10/Line height|@base/numbers/14|--font-body-b10-line-height
+Semantic/Font/Body/B10/Letter spacing|@base/numbers/0|--font-body-b10-letter-spacing
+Semantic/Font/Label/L14/Size|@base/numbers/14|--font-label-l14-size
+Semantic/Font/Label/L14/Line height|@base/numbers/20|--font-label-l14-line-height
+Semantic/Font/Label/L14/Letter spacing|@base/numbers/0|--font-label-l14-letter-spacing
+Semantic/Font/Label/L12/Size|@base/numbers/12|--font-label-l12-size
+Semantic/Font/Label/L12/Line height|@base/numbers/16|--font-label-l12-line-height
+Semantic/Font/Label/L12/Letter spacing|@base/numbers/0|--font-label-l12-letter-spacing
+Semantic/Font/Label/L10/Size|@base/numbers/10|--font-label-l10-size
+Semantic/Font/Label/L10/Line height|@base/numbers/14|--font-label-l10-line-height
+Semantic/Font/Label/L10/Letter spacing|@base/numbers/0|--font-label-l10-letter-spacing
+Semantic/Font/Action/A16/Size|@base/numbers/16|--font-action-a16-size
+Semantic/Font/Action/A16/Line height|@base/numbers/24|--font-action-a16-line-height
+Semantic/Font/Action/A16/Letter spacing|@base/numbers/0|--font-action-a16-letter-spacing
+Semantic/Font/Action/A14/Size|@base/numbers/14|--font-action-a14-size
+Semantic/Font/Action/A14/Line height|@base/numbers/20|--font-action-a14-line-height
+Semantic/Font/Action/A14/Letter spacing|@base/numbers/0|--font-action-a14-letter-spacing
+Semantic/Font/Action/A12/Size|@base/numbers/12|--font-action-a12-size
+Semantic/Font/Action/A12/Line height|@base/numbers/16|--font-action-a12-line-height
+Semantic/Font/Action/A12/Letter spacing|@base/numbers/0|--font-action-a12-letter-spacing
+Semantic/Font/Overline/O12/Size|@base/numbers/12|--font-overline-o12-size
+Semantic/Font/Overline/O12/Line height|@base/numbers/16|--font-overline-o12-line-height
+Semantic/Font/Overline/O12/Letter spacing|@base/numbers/point-5|--font-overline-o12-letter-spacing
+Semantic/Space/-12|@base/numbers/negative-12|--space-neg-12
+Semantic/Space/-8|@base/numbers/negative-8|--space-neg-8
+Semantic/Space/-6|@base/numbers/negative-6|--space-neg-6
+Semantic/Space/-4|@base/numbers/negative-4|--space-neg-4
+Semantic/Space/-2|@base/numbers/negative-2|--space-neg-2
+Semantic/Space/neg-point-4|@base/numbers/negative-point-4|--space-neg-point-4
+Semantic/Space/neg-point-2|@base/numbers/negative-point-2|--space-neg-point-2
+Semantic/Space/point-2|@base/numbers/point-2|--space-point-2
+Semantic/Space/point-5|@base/numbers/point-5|--space-point-5
+Semantic/Space/0|@base/numbers/0|--space-0
+Semantic/Space/2|@base/numbers/2|--space-2
+Semantic/Space/4|@base/numbers/4|--space-4
+Semantic/Space/6|@base/numbers/6|--space-6
+Semantic/Space/8|@base/numbers/8|--space-8
+Semantic/Space/10|@base/numbers/10|--space-10
+Semantic/Space/12|@base/numbers/12|--space-12
+Semantic/Space/14|@base/numbers/14|--space-14
+Semantic/Space/16|@base/numbers/16|--space-16
+Semantic/Space/20|@base/numbers/20|--space-20
+Semantic/Space/24|@base/numbers/24|--space-24
+Semantic/Space/28|@base/numbers/28|--space-28
+Semantic/Space/32|@base/numbers/32|--space-32
+Semantic/Space/36|@base/numbers/36|--space-36
+Semantic/Space/40|@base/numbers/40|--space-40
+Semantic/Space/44|@base/numbers/44|--space-44
+Semantic/Space/48|@base/numbers/48|--space-48
+Semantic/Space/52|@base/numbers/52|--space-52
+Semantic/Space/56|@base/numbers/56|--space-56
+Semantic/Space/64|@base/numbers/64|--space-64
+Semantic/Space/72|@base/numbers/72|--space-72
+Semantic/Space/80|@base/numbers/80|--space-80
+Semantic/Space/88|@base/numbers/88|--space-88
+Semantic/Space/96|@base/numbers/96|--space-96
+Semantic/Space/128|@base/numbers/128|--space-128
+Semantic/Size/0|@base/numbers/0|--size-0
+Semantic/Size/2|@base/numbers/2|--size-2
+Semantic/Size/4|@base/numbers/4|--size-4
+Semantic/Size/6|@base/numbers/6|--size-6
+Semantic/Size/8|@base/numbers/8|--size-8
+Semantic/Size/10|@base/numbers/10|--size-10
+Semantic/Size/12|@base/numbers/12|--size-12
+Semantic/Size/14|@base/numbers/14|--size-14
+Semantic/Size/16|@base/numbers/16|--size-16
+Semantic/Size/18|@base/numbers/18|--size-18
+Semantic/Size/20|@base/numbers/20|--size-20
+Semantic/Size/24|@base/numbers/24|--size-24
+Semantic/Size/28|@base/numbers/28|--size-28
+Semantic/Size/32|@base/numbers/32|--size-32
+Semantic/Size/36|@base/numbers/36|--size-36
+Semantic/Size/40|@base/numbers/40|--size-40
+Semantic/Size/44|@base/numbers/44|--size-44
+Semantic/Size/48|@base/numbers/48|--size-48
+Semantic/Size/52|@base/numbers/52|--size-52
+Semantic/Size/56|@base/numbers/56|--size-56
+Semantic/Size/64|@base/numbers/64|--size-64
+Semantic/Size/72|@base/numbers/72|--size-72
+Semantic/Size/80|@base/numbers/80|--size-80
+Semantic/Size/88|@base/numbers/88|--size-88
+Semantic/Size/96|@base/numbers/96|--size-96
+Semantic/Size/128|@base/numbers/128|--size-128
+Semantic/Corner - Radius/0|@base/numbers/0|--radius-0
+Semantic/Corner - Radius/2|@base/numbers/2|--radius-2
+Semantic/Corner - Radius/4|@base/numbers/4|--radius-4
+Semantic/Corner - Radius/6|@base/numbers/6|--radius-6
+Semantic/Corner - Radius/8|@base/numbers/8|--radius-8
+Semantic/Corner - Radius/10|@base/numbers/10|--radius-10
+Semantic/Corner - Radius/12|@base/numbers/12|--radius-12
+Semantic/Corner - Radius/16|@base/numbers/16|--radius-16
+Semantic/Corner - Radius/20|@base/numbers/20|--radius-20
+Semantic/Corner - Radius/24|@base/numbers/24|--radius-24
+Semantic/Corner - Radius/Rounded|@base/numbers/9999|--radius-rounded
+Semantic/Stroke/1|@base/numbers/1|--stroke-1
+Semantic/Stroke/2|@base/numbers/2|--stroke-2
+Semantic/Shadow/Offset/0|@base/numbers/0|--shadow-offset-0
+Semantic/Shadow/Offset/1|@base/numbers/1|--shadow-offset-1
+Semantic/Shadow/Offset/2|@base/numbers/2|--shadow-offset-2
+Semantic/Shadow/Offset/4|@base/numbers/4|--shadow-offset-4
+Semantic/Shadow/Offset/8|@base/numbers/8|--shadow-offset-8
+Semantic/Shadow/Blur/2|@base/numbers/2|--shadow-blur-2
+Semantic/Shadow/Blur/4|@base/numbers/4|--shadow-blur-4
+Semantic/Shadow/Blur/6|@base/numbers/6|--shadow-blur-6
+Semantic/Shadow/Blur/12|@base/numbers/12|--shadow-blur-12
+Semantic/Shadow/Blur/24|@base/numbers/24|--shadow-blur-24
+Semantic/Layout/Mobile/Breakpoint|@base/numbers/0|--layout-mobile-breakpoint
+Semantic/Layout/Mobile/Width|@base/numbers/360|--layout-mobile-width
+Semantic/Layout/Mobile/Columns|@base/numbers/4|--layout-mobile-columns
+Semantic/Layout/Mobile/Gutter|@base/numbers/16|--layout-mobile-gutter
+Semantic/Layout/Mobile/Margin|@base/numbers/16|--layout-mobile-margin
+Semantic/Layout/Tablet/Breakpoint|@base/numbers/768|--layout-tablet-breakpoint
+Semantic/Layout/Tablet/Width|@base/numbers/768|--layout-tablet-width
+Semantic/Layout/Tablet/Columns|@base/numbers/8|--layout-tablet-columns
+Semantic/Layout/Tablet/Gutter|@base/numbers/16|--layout-tablet-gutter
+Semantic/Layout/Tablet/Margin|@base/numbers/24|--layout-tablet-margin
+Semantic/Layout/Laptop/Breakpoint|@base/numbers/1280|--layout-laptop-breakpoint
+Semantic/Layout/Laptop/Width|@base/numbers/1280|--layout-laptop-width
+Semantic/Layout/Laptop/Columns|@base/numbers/12|--layout-laptop-columns
+Semantic/Layout/Laptop/Gutter|@base/numbers/24|--layout-laptop-gutter
+Semantic/Layout/Laptop/Margin|@base/numbers/32|--layout-laptop-margin
+Semantic/Layout/Desktop/Breakpoint|@base/numbers/1440|--layout-desktop-breakpoint
+Semantic/Layout/Desktop/Width|@base/numbers/1440|--layout-desktop-width
+Semantic/Layout/Desktop/Columns|@base/numbers/12|--layout-desktop-columns
+Semantic/Layout/Desktop/Gutter|@base/numbers/24|--layout-desktop-gutter
+Semantic/Layout/Desktop/Margin|@base/numbers/40|--layout-desktop-margin
+Semantic/Layout/Baseline|@base/numbers/4|--layout-baseline

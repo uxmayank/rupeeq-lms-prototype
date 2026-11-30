@@ -1,15 +1,3 @@
-/* Pagination — sits below a table: rows-per-page select · range text · previous / next. Figma: Pagination (107:5127).
-   <nav class="pagination" aria-label="Pagination">
-     <div class="pagination__size"><span class="b14">Show</span><button class="pagination__select b14" data-popover="…">10 <span class="icon icon--16" data-icon="chevron-down"></span></button></div>
-     <div class="pagination__pager"><span class="pagination__range b14">1–10 of 22 leads</span>
-       <div class="pagination__nav"><button class="icon-btn icon-btn--sm" data-page="prev">…</button><button class="icon-btn icon-btn--sm" data-page="next">…</button></div></div>
-   </nav> */
-:root {
-  --component-pagination-label-text: #5c5c5c;
-  --component-pagination-page-size-text: #212121;
-  --component-pagination-range-text: #5c5c5c;
-}
-
 .pagination { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 16px; flex-wrap: wrap; }
 .pagination__size { display: flex; align-items: center; gap: 8px; color: var(--component-pagination-label-text); }
 .pagination__select {
@@ -17,7 +5,7 @@
   border: 0; border-radius: var(--radius-8); background: none; cursor: pointer;
   color: var(--component-pagination-page-size-text);
 }
-.pagination__select:hover, .pagination__select[aria-expanded="true"] { background: var(--icon-button-ghost-background-hover); }
+.pagination__select:hover, .pagination__select[aria-expanded="true"] { background: var(--icon-button-tertiary-background-hover); }
 .pagination__pager { display: flex; align-items: center; gap: 16px; }
 .pagination__range { color: var(--component-pagination-range-text); font-variant-numeric: tabular-nums; }
 .pagination__nav { display: flex; align-items: center; gap: 4px; }

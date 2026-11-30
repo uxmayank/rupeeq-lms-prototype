@@ -1,21 +1,4 @@
-/* AI call analysis modal — Figma 134:34266 (880px). Markup: partials/features/call-analysis.html. */
-:root {
-  --color-surface-brand-subtle: #ede8f7;
-  --color-surface-tertiary: #f1f1f1;
-  --color-surface-error-subtle: #fbe8e7;
-  --color-surface-success: #30aa2c;
-  --color-surface-warning: #f79009;
-  --color-surface-error: #ae241a;
-  --color-text-error: #821b13;
-  --color-text-success: #1e6b1c;
-  --color-text-warning: #834c05;
-  --color-icons-disabled: #a3a3a3;
-  --button-primary-negative-background-default: #ae241a;
-  --button-primary-negative-background-hover: #8f1d15;
-  --shadow-elevation-high: 0 2px 6px rgba(33, 33, 33, 0.08), 0 8px 24px rgba(33, 33, 33, 0.12);
-}
-
-.ca__panel { width: 880px; border-radius: var(--radius-8); box-shadow: var(--shadow-elevation-high); }
+.ca__panel { width: 880px; border-radius: var(--radius-8); box-shadow: var(--elevation-high); }
 
 /* Header */
 .ca__header { gap: 12px; padding: 16px 20px; background: var(--color-surface-secondary); }
@@ -23,7 +6,7 @@
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   width: 40px; height: 40px; border-radius: var(--radius-8); background: var(--color-surface-brand-subtle);
 }
-.ca__header-icon .icon { color: var(--color-icon-brand); }
+.ca__header-icon .icon { color: var(--color-icons-brand); }
 .ca__heading { display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0; }
 .ca__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--color-text-secondary); }
 .ca__chip { height: 24px; padding: 0 8px; }
@@ -42,7 +25,7 @@
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   width: 36px; height: 36px; border-radius: var(--radius-8); background: var(--color-surface-brand-subtle);
 }
-.ca__action-icon .icon { color: var(--color-icon-brand); }
+.ca__action-icon .icon { color: var(--color-icons-brand); }
 .ca__action-icon--negative { background: var(--color-surface-error-subtle); }
 .ca__action-icon--negative .icon { color: var(--color-surface-error); }
 .ca__action-text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0; }
@@ -95,7 +78,7 @@
 .ca__sw--good { background: var(--color-surface-success); }
 .ca__sw--mid { background: var(--color-surface-warning); }
 .ca__sw--low { background: var(--color-surface-error); }
-.ca__sw--target { width: 2px; height: 10px; border-radius: 0; background: var(--color-icon-secondary); }
+.ca__sw--target { width: 2px; height: 10px; border-radius: 0; background: var(--color-icons-secondary); }
 
 .ca__chart { border: 1px solid var(--color-border-default); border-radius: var(--radius-8); overflow: hidden; }
 .ca__cat + .ca__cat { border-top: 1px solid var(--color-border-default); }
@@ -112,7 +95,7 @@
 .ca__pct .b12 { color: var(--color-text-secondary); }
 .ca__missed { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; flex: 1 1 0; min-width: 0; }
 .ca__miss { display: inline-flex; align-items: center; gap: 2px; color: var(--color-text-tertiary); white-space: nowrap; }
-.ca__miss .icon { color: var(--color-icon-secondary); }
+.ca__miss .icon { color: var(--color-icons-secondary); }
 .ca__cat-chevron { flex: none; transition: transform .15s; }
 .ca__cat-row[aria-expanded="true"] .ca__cat-chevron { transform: rotate(180deg); }
 .is-good { --tone: var(--color-surface-success); color: var(--color-text-success); }
@@ -180,7 +163,7 @@
 .ca__footer { align-items: center; justify-content: space-between; padding: 12px 20px; background: var(--color-surface-secondary); }
 .ca__toggle {
   display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none;
-  color: var(--button-tertiary-text); cursor: pointer; border-radius: var(--radius-4);
+  color: var(--button-tertiary-primary-text-default); cursor: pointer; border-radius: var(--radius-4);
 }
 .ca__toggle .icon { color: inherit; transition: transform .15s; }
 .ca__toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }

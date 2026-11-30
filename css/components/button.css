@@ -12,32 +12,32 @@
 .btn--block { width: 100%; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 
-.btn--primary { background: var(--button-primary-background-default); color: var(--button-primary-text); }
-.btn--primary:hover:not(:disabled) { background: var(--button-primary-background-hover); }
-.btn--primary:active:not(:disabled) { background: var(--button-primary-background-pressed); }
+.btn--primary { background: var(--button-primary-primary-background-default); color: var(--button-primary-primary-text-default); }
+.btn--primary:hover:not(:disabled) { background: var(--button-primary-primary-background-hover); }
+.btn--primary:active:not(:disabled) { background: var(--button-primary-primary-background-pressed); }
 
 .btn--secondary {
-  background: var(--button-secondary-background-default);
-  border-color: var(--button-secondary-border-default);
-  color: var(--button-secondary-text-default);
+  background: var(--button-secondary-primary-background-default);
+  border-color: var(--button-secondary-primary-border-default);
+  color: var(--button-secondary-primary-text-default);
 }
-.btn--secondary .icon { color: var(--color-icon-secondary); }
-.btn--secondary:hover:not(:disabled), .btn--secondary[aria-expanded="true"] { background: var(--button-secondary-background-hover); }
+.btn--secondary .icon { color: var(--color-icons-secondary); }
+.btn--secondary:hover:not(:disabled), .btn--secondary[aria-expanded="true"] { background: var(--button-secondary-primary-background-hover); }
 
 .btn--tertiary {
   height: auto; padding: 0; gap: 6px; border: 0; background: none;
-  color: var(--button-tertiary-text); border-radius: var(--radius-4);
+  color: var(--button-tertiary-primary-text-default); border-radius: var(--radius-4);
   font-size: 12px; line-height: 16px;
 }
 .btn--tertiary:hover { text-decoration: underline; }
 
-.btn--negative { background: var(--button-negative-background-default); color: #fff; }
-.btn--negative:hover:not(:disabled) { background: var(--button-negative-background-hover); }
+.btn--negative { background: var(--button-primary-negative-background-default); color: var(--color-text-on-brand); }
+.btn--negative:hover:not(:disabled) { background: var(--button-primary-negative-background-hover); }
 
 .btn[aria-busy="true"] { cursor: progress; }
 .btn__spinner {
   width: 16px; height: 16px; border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, .35); border-top-color: currentColor;
+  border: 2px solid var(--color-surface-on-brand-subtle); border-top-color: currentColor;
   animation: btn-spin .7s linear infinite;
 }
 @keyframes btn-spin { to { transform: rotate(360deg); } }
@@ -49,6 +49,6 @@
   border: 1px solid transparent; border-radius: var(--radius-8);
   background: transparent; cursor: pointer; transition: background .12s;
 }
-.icon-btn:hover { background: var(--icon-button-ghost-background-hover); }
+.icon-btn:hover { background: var(--icon-button-tertiary-background-hover); }
 .icon-btn--secondary { background: var(--icon-button-secondary-background-default); border-color: var(--icon-button-secondary-border-default); }
 .icon-btn--sm { width: 32px; height: 32px; }

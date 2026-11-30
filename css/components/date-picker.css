@@ -1,23 +1,7 @@
-/* Date picker popover — presets list · month calendar · footer (selected date + Cancel / Apply).
-   Figma: Popover / Date (128:5817), _Date picker/ Calendar (128:5954), _Date picker/ Day (128:5946).
-   Markup is rendered by js/components/date-picker.js into <div class="popover date-popover" id="…" hidden></div>. */
-:root {
-  --component-date-picker-calendar-background: #ffffff;
-  --component-date-picker-calendar-border: #e3e3e3;
-  --component-date-picker-title-text: #212121;
-  --component-date-picker-weekday-text: #5c5c5c;
-  --component-date-picker-day-text-default: #212121;
-  --component-date-picker-day-text-outside: #5c5c5c;
-  --component-date-picker-day-text-selected: #ffffff;
-  --component-date-picker-day-background-selected: #5b2bb6;
-  --component-date-picker-day-background-hover: #f6f6f6;
-  --component-date-picker-day-background-range: #ede8f7;
-}
-
 .date-popover.popover {
   display: flex; flex-direction: column; max-width: calc(100vw - 16px);
   border-radius: var(--radius-12); overflow: hidden !important;
-  box-shadow: 0 2px 4px rgba(33, 33, 33, 0.04), 0 4px 12px rgba(33, 33, 33, 0.08);
+  box-shadow: 0 2px 4px var(--color-shadow-subtle), 0 4px 12px var(--color-shadow-default);
 }
 .date-popover[hidden] { display: none; }
 .date-popover__body { display: flex; align-items: flex-start; }
@@ -28,7 +12,7 @@
   border-right: 1px solid var(--color-border-default);
 }
 .date-popover__presets .menu__item { padding: 8px 12px; border-radius: var(--radius-4); gap: 8px; }
-.date-popover__presets .menu__item:hover { background: var(--component-menu-option-background-hover, #f9f9f9); }
+.date-popover__presets .menu__item:hover { background: var(--component-menu-option-background-hover); }
 
 /* Calendar */
 .calendar {
@@ -36,7 +20,7 @@
   background: var(--component-date-picker-calendar-background);
   border: 1px solid var(--component-date-picker-calendar-border);
   border-radius: var(--radius-8);
-  box-shadow: 0 2px 2px rgba(33, 33, 33, 0.04), 0 4px 6px rgba(33, 33, 33, 0.08);
+  box-shadow: 0 2px 2px var(--color-shadow-subtle), 0 4px 6px var(--color-shadow-default);
 }
 .calendar__header { display: flex; align-items: center; }
 .calendar__title { flex: 1 1 0; margin: 0; text-align: center; color: var(--component-date-picker-title-text); }

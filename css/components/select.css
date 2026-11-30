@@ -1,35 +1,14 @@
-/* Select — Medium (40px) field that opens a list of options. Figma: Select (120:2928), _Menu/ List (120:2925),
-   _Menu/ Option (120:2911). Behaviour: js/components/select.js (+ the shared popover).
-   <div class="select" data-select="agent">
-     <button class="select__field" type="button" data-popover="agent-list" aria-expanded="false" aria-haspopup="menu">
-       <span class="select__value b14 is-placeholder">Select agent</span><span class="icon icon--16 select__chevron" data-icon="chevron-down"></span>
-     </button>
-   </div>
-   <div class="popover menu menu--list select__list" id="agent-list" role="menu" hidden>
-     <button class="menu__item" role="menuitemradio" aria-checked="false" data-value="x">X<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-   </div> */
-:root {
-  --component-text-field-field-border-focus: #5b2bb6;
-  --component-text-field-value-text-default: #212121;
-  --component-text-field-placeholder-text-default: #5c5c5c;
-  --component-menu-option-background-hover: #f9f9f9;
-  --component-menu-option-background-selected: #ede8f7;
-  --component-menu-option-text-selected: #5b2bb6;
-  --focus-ring-border: #5528a9;
-  --shadow-elevation-mid: 0 2px 4px rgba(33, 33, 33, 0.04), 0 4px 12px rgba(33, 33, 33, 0.08);
-}
-
 .select { position: relative; display: flex; flex-direction: column; gap: 6px; width: 220px; max-width: 100%; }
 .select__field {
   display: flex; align-items: center; gap: 8px; width: 100%;
   height: 40px; padding: 0 16px;
-  background: var(--component-text-field-background);
-  border: 1px solid var(--component-text-field-border-default);
+  background: var(--component-text-field-field-background-default);
+  border: 1px solid var(--component-text-field-field-border-default);
   border-radius: var(--radius-8);
   text-align: left; cursor: pointer;
   transition: border-color .12s;
 }
-.select__field:hover:not(:disabled) { border-color: var(--component-text-field-border-hover); }
+.select__field:hover:not(:disabled) { border-color: var(--component-text-field-field-border-hover); }
 .select__field[aria-expanded="true"] {
   border-color: var(--component-text-field-field-border-focus);
   outline: 2px solid var(--focus-ring-border); outline-offset: 3px;
@@ -44,7 +23,7 @@
 .select__field[aria-expanded="true"] .select__chevron { transform: rotate(180deg); }
 
 /* _Menu/ List — 4px padding, 2px gap, 8/12 options with 4px radius, Elevation/Mid */
-.menu--list { gap: 2px; padding: 4px; box-shadow: var(--shadow-elevation-mid); }
+.menu--list { gap: 2px; padding: 4px; box-shadow: var(--elevation-mid); }
 .menu--list .menu__item { gap: 8px; padding: 8px 12px; border-radius: var(--radius-4); }
 .menu--list .menu__item:hover { background: var(--component-menu-option-background-hover); }
 .select__list { width: 320px; max-width: calc(100vw - 16px); }

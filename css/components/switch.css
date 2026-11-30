@@ -1,28 +1,18 @@
-/* Switch (toggle) — 32×18. Native checkbox with role="switch".
-   <label class="switch-row"><span class="b14">Fatal calls only</span>
-     <span class="switch"><input class="switch__input" type="checkbox" role="switch"><span class="switch__track"></span></span>
-   </label> */
-:root {
-  --component-switch-track-off: #e3e3e3;
-  --component-switch-track-on: #5b2bb6;
-  --component-switch-knob: #ffffff;
-}
-
 .switch { position: relative; display: inline-flex; flex: none; width: 32px; height: 18px; }
 .switch__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
 .switch__track {
   position: relative; width: 100%; height: 100%;
-  border-radius: var(--radius-rounded); background: var(--component-switch-track-off);
+  border-radius: var(--radius-rounded); background: var(--component-toggle-off-track-default);
   transition: background .15s;
 }
 .switch__track::after {
   content: ''; position: absolute; top: 2px; left: 2px;
   width: 14px; height: 14px; border-radius: 50%;
-  background: var(--component-switch-knob);
-  box-shadow: 0 1px 2px rgba(33, 33, 33, .2);
+  background: var(--component-toggle-knob-background);
+  box-shadow: var(--elevation-low);
   transition: transform .15s;
 }
-.switch__input:checked + .switch__track { background: var(--component-switch-track-on); }
+.switch__input:checked + .switch__track { background: var(--component-toggle-on-track-default); }
 .switch__input:checked + .switch__track::after { transform: translateX(14px); }
 .switch__input:focus-visible + .switch__track { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
 

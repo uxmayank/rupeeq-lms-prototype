@@ -1,26 +1,10 @@
-/* STB / DND list parts — toolbar search, filter chips, filter panel, pagination and
-   leads table. Used by Team STB (129:7262) and Team DND (130:7742). */
-:root {
-  --filter-chip-background-default: #e6effb;
-  --filter-chip-border-default: #c5daf6;
-  --filter-chip-text-default: #114383;
-  --filter-chip-icon-default: #1759af;
-  --filter-chip-background-hover: #d6e5f8;
-  --color-icon-primary: #212121;
-  --color-icon-disabled: #a3a3a3;
-  --component-pagination-label-text: #5c5c5c;
-  --component-pagination-range-text: #5c5c5c;
-  --component-pagination-page-size-text: #212121;
-  --component-text-field-value-text-default: #212121;
-}
-
 /* Page body — Figma Content stack: 4px between header, toolbar, chips, KPIs, card */
 .stb-page { display: flex; flex-direction: column; gap: 4px; }
 
 /* Toolbar: search left, view controls right */
 .stb-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; flex-wrap: wrap; }
 .stb-toolbar__controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.stb-toolbar .btn--secondary .icon { color: var(--color-icon-primary); }
+.stb-toolbar .btn--secondary .icon { color: var(--color-icons-primary); }
 
 .stb-search {
   display: flex; align-items: center; gap: 8px;
@@ -29,8 +13,8 @@
   border: 1px solid var(--color-border-default); border-radius: var(--radius-8);
   cursor: text; transition: border-color .12s, box-shadow .12s;
 }
-.stb-search:hover { border-color: var(--component-text-field-border-hover); }
-.stb-search:focus-within { border-color: var(--component-text-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+.stb-search:hover { border-color: var(--component-text-field-field-border-hover); }
+.stb-search:focus-within { border-color: var(--component-text-field-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
 .stb-search .icon { width: 18px; height: 18px; }
 .stb-search__input {
   flex: 1 1 0; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent;
@@ -73,12 +57,12 @@
 .stb-native-select { position: relative; display: flex; }
 .stb-native-select select {
   width: 100%; height: 40px; padding: 0 40px 0 16px; appearance: none;
-  background: var(--component-text-field-background);
-  border: 1px solid var(--component-text-field-border-default); border-radius: var(--radius-8);
+  background: var(--component-text-field-field-background-default);
+  border: 1px solid var(--component-text-field-field-border-default); border-radius: var(--radius-8);
   font-size: 14px; line-height: 20px; cursor: pointer;
 }
-.stb-native-select select:hover { border-color: var(--component-text-field-border-hover); }
-.stb-native-select select:focus { outline: 0; border-color: var(--component-text-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+.stb-native-select select:hover { border-color: var(--component-text-field-field-border-hover); }
+.stb-native-select select:focus { outline: 0; border-color: var(--component-text-field-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
 .stb-native-select .icon { position: absolute; right: 16px; top: 12px; pointer-events: none; }
 
 /* Filter panel (popover, stays open until Apply) */
@@ -95,7 +79,7 @@
 .stb-table { table-layout: fixed; min-width: 1080px; }
 .stb-table th, .stb-table td { overflow-wrap: anywhere; }
 .stb-table .stb-col-actions { width: 157px; }
-.stb-table .table__actions .icon-btn .icon { color: var(--color-icon-secondary); }
+.stb-table .table__actions .icon-btn .icon { color: var(--color-icons-secondary); }
 .stb-empty { padding: 48px 16px !important; text-align: center; color: var(--color-text-secondary); }
 .stb-empty p { margin: 0 0 8px; }
 
@@ -111,13 +95,13 @@
   height: 32px; padding: 0 8px; border: 0; border-radius: var(--radius-8);
   background: none; color: var(--component-pagination-page-size-text); cursor: pointer;
 }
-.stb-pagination__select:hover, .stb-pagination__select[aria-expanded="true"] { background: var(--icon-button-ghost-background-hover); }
+.stb-pagination__select:hover, .stb-pagination__select[aria-expanded="true"] { background: var(--icon-button-tertiary-background-hover); }
 .stb-pagination__pager { display: flex; align-items: center; gap: 16px; }
 .stb-pagination__range { color: var(--component-pagination-range-text); }
 .stb-pagination__nav { display: flex; align-items: center; gap: 4px; }
-.stb-pagination__nav .icon-btn .icon { color: var(--color-icon-secondary); }
+.stb-pagination__nav .icon-btn .icon { color: var(--color-icons-secondary); }
 .stb-pagination__nav .icon-btn:disabled { cursor: not-allowed; background: none; }
-.stb-pagination__nav .icon-btn:disabled .icon { color: var(--color-icon-disabled); }
+.stb-pagination__nav .icon-btn:disabled .icon { color: var(--color-icons-disabled); }
 .stb-size-menu { min-width: 96px; }
 
 /* Modals: date range + note */
@@ -125,13 +109,13 @@
 .stb-date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .stb-date-input, .stb-textarea {
   width: 100%; padding: 0 16px; height: 40px;
-  background: var(--component-text-field-background);
-  border: 1px solid var(--component-text-field-border-default); border-radius: var(--radius-8);
+  background: var(--component-text-field-field-background-default);
+  border: 1px solid var(--component-text-field-field-border-default); border-radius: var(--radius-8);
   font-size: 14px; line-height: 20px;
 }
 .stb-textarea { height: auto; min-height: 112px; padding: 10px 16px; resize: vertical; }
-.stb-date-input:focus, .stb-textarea:focus { outline: 0; border-color: var(--component-text-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
-.stb-error { margin: 0; color: var(--color-text-negative); }
+.stb-date-input:focus, .stb-textarea:focus { outline: 0; border-color: var(--component-text-field-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+.stb-error { margin: 0; color: var(--component-text-field-help-text-text-error); }
 
 @media (max-width: 1100px) {
   .stb-kpis { grid-template-columns: 1fr; gap: 8px; }

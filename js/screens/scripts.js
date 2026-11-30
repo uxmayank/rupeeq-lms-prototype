@@ -8,7 +8,7 @@ const pad = (n) => String(n).padStart(2, '0');
 // [Customer name] → purple blank
 const blanks = (s) => esc(s).replace(/\[[^\]]+\]/g, (m) => `<span class="script-blank">${m}</span>`);
 
-const CHECK_SVG = '<svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true"><path d="M1 4l2.6 2.5L9 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHECK_SVG = '<svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true"><path d="M1 4l2.6 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 export default function initScripts(root, params = {}) {
   const tabList = root.querySelector('#script-tabs');

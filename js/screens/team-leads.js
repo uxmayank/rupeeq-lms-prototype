@@ -286,7 +286,7 @@ export default function initTeamLeads(root) {
       <label class="checkbox${extra ? ' filter-popover__agent' : ''}">
         <input class="checkbox__input" type="checkbox" data-filter="${name}" value="${esc(value)}">
         <span class="checkbox__control"><span class="checkbox__box">
-          <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true"><path d="M1 4l2.6 2.5L9 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true"><path d="M1 4l2.6 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span></span>
         <span class="checkbox__label ${extra ? 'b12' : 'b14'}">${esc(label)}</span>${extra}
       </label>`;

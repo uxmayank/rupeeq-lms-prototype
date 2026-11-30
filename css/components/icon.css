@@ -3,12 +3,12 @@
 .icon {
   display: inline-flex; flex: none;
   width: 20px; height: 20px;
-  color: var(--color-icon-secondary);
+  color: var(--color-icons-secondary);
 }
 .icon svg { display: block; width: 100%; height: 100%; }
 .icon--14 { width: 14px; height: 14px; }
 .icon--16 { width: 16px; height: 16px; }
 .icon--24 { width: 24px; height: 24px; }
 .icon--32 { width: 32px; height: 32px; }
-.icon--brand { color: var(--color-icon-brand); }
+.icon--brand { color: var(--color-icons-brand); }
 .icon--inherit { color: inherit; }

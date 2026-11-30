@@ -1,0 +1,389 @@
+# DS - Foundations · collection "3 - Components" (mode: Default)
+# Format: figma variable name | @aliased variable | WEB code syntax
+# The 2nd path segment (Button, Table, Toast…) decides the output file: css/tokens/3-components/<component>.css
+Component/Button/Primary/Primary/background/default|@Semantic/Color/Surface/Brand|--button-primary-primary-background-default
+Component/Button/Primary/Primary/background/hover|@Semantic/Color/Surface/Brand hover|--button-primary-primary-background-hover
+Component/Button/Primary/Primary/background/pressed|@Semantic/Color/Surface/Brand pressed|--button-primary-primary-background-pressed
+Component/Button/Primary/Primary/background/disabled|@Semantic/Color/Surface/Disabled|--button-primary-primary-background-disabled
+Component/Button/Primary/Primary/text/default|@Semantic/Color/Text/On brand|--button-primary-primary-text-default
+Component/Button/Primary/Primary/text/disabled|@Semantic/Color/Text/Disabled|--button-primary-primary-text-disabled
+Component/Button/Primary/Primary/icon/default|@Semantic/Color/Icons/On brand|--button-primary-primary-icon-default
+Component/Button/Primary/Primary/icon/disabled|@Semantic/Color/Icons/Disabled|--button-primary-primary-icon-disabled
+Component/Button/Primary/Primary/count/default|@Semantic/Color/Text/On brand|--button-primary-primary-count-default
+Component/Button/Primary/Primary/count/disabled|@Semantic/Color/Text/Disabled|--button-primary-primary-count-disabled
+Component/Button/Primary/Negative/background/default|@Semantic/Color/Surface/Error|--button-primary-negative-background-default
+Component/Button/Primary/Negative/background/hover|@Semantic/Color/Surface/Error hover|--button-primary-negative-background-hover
+Component/Button/Primary/Negative/background/pressed|@Semantic/Color/Surface/Error pressed|--button-primary-negative-background-pressed
+Component/Button/Primary/Negative/background/disabled|@Semantic/Color/Surface/Disabled|--button-primary-negative-background-disabled
+Component/Button/Primary/Negative/text/default|@Semantic/Color/Text/On brand|--button-primary-negative-text-default
+Component/Button/Primary/Negative/text/disabled|@Semantic/Color/Text/Disabled|--button-primary-negative-text-disabled
+Component/Button/Primary/Negative/icon/default|@Semantic/Color/Icons/On brand|--button-primary-negative-icon-default
+Component/Button/Primary/Negative/icon/disabled|@Semantic/Color/Icons/Disabled|--button-primary-negative-icon-disabled
+Component/Button/Primary/Negative/count/default|@Semantic/Color/Text/On brand|--button-primary-negative-count-default
+Component/Button/Primary/Negative/count/disabled|@Semantic/Color/Text/Disabled|--button-primary-negative-count-disabled
+Component/Button/Secondary/Primary/background/default|@Semantic/Color/Surface/Primary|--button-secondary-primary-background-default
+Component/Button/Secondary/Primary/background/hover|@Semantic/Color/Surface/Secondary|--button-secondary-primary-background-hover
+Component/Button/Secondary/Primary/background/pressed|@Semantic/Color/Surface/Tertiary|--button-secondary-primary-background-pressed
+Component/Button/Secondary/Primary/background/disabled|@Semantic/Color/Surface/Disabled|--button-secondary-primary-background-disabled
+Component/Button/Secondary/Primary/border/default|@Semantic/Color/Border/Default|--button-secondary-primary-border-default
+Component/Button/Secondary/Primary/border/disabled|@Semantic/Color/Border/Disabled|--button-secondary-primary-border-disabled
+Component/Button/Secondary/Primary/text/default|@Semantic/Color/Text/Primary|--button-secondary-primary-text-default
+Component/Button/Secondary/Primary/text/disabled|@Semantic/Color/Text/Disabled|--button-secondary-primary-text-disabled
+Component/Button/Secondary/Primary/icon/default|@Semantic/Color/Icons/Primary|--button-secondary-primary-icon-default
+Component/Button/Secondary/Primary/icon/disabled|@Semantic/Color/Icons/Disabled|--button-secondary-primary-icon-disabled
+Component/Button/Secondary/Primary/count/default|@Semantic/Color/Text/Brand|--button-secondary-primary-count-default
+Component/Button/Secondary/Primary/count/disabled|@Semantic/Color/Text/Disabled|--button-secondary-primary-count-disabled
+Component/Button/Secondary/Negative/background/default|@Semantic/Color/Surface/Primary|--button-secondary-negative-background-default
+Component/Button/Secondary/Negative/background/hover|@Semantic/Color/Surface/Error subtle|--button-secondary-negative-background-hover
+Component/Button/Secondary/Negative/background/pressed|@Semantic/Color/Surface/Error subtle pressed|--button-secondary-negative-background-pressed
+Component/Button/Secondary/Negative/background/disabled|@Semantic/Color/Surface/Disabled|--button-secondary-negative-background-disabled
+Component/Button/Secondary/Negative/border/default|@Semantic/Color/Border/Error|--button-secondary-negative-border-default
+Component/Button/Secondary/Negative/border/disabled|@Semantic/Color/Border/Disabled|--button-secondary-negative-border-disabled
+Component/Button/Secondary/Negative/text/default|@Semantic/Color/Text/Error|--button-secondary-negative-text-default
+Component/Button/Secondary/Negative/text/disabled|@Semantic/Color/Text/Disabled|--button-secondary-negative-text-disabled
+Component/Button/Secondary/Negative/icon/default|@Semantic/Color/Icons/Error|--button-secondary-negative-icon-default
+Component/Button/Secondary/Negative/icon/disabled|@Semantic/Color/Icons/Disabled|--button-secondary-negative-icon-disabled
+Component/Button/Secondary/Negative/count/default|@Semantic/Color/Text/Brand|--button-secondary-negative-count-default
+Component/Button/Secondary/Negative/count/disabled|@Semantic/Color/Text/Disabled|--button-secondary-negative-count-disabled
+Component/Button/Tertiary/Primary/background/hover|@Semantic/Color/Surface/Brand subtle|--button-tertiary-primary-background-hover
+Component/Button/Tertiary/Primary/background/pressed|@Semantic/Color/Surface/Brand Light|--button-tertiary-primary-background-pressed
+Component/Button/Tertiary/Primary/text/default|@Semantic/Color/Text/Brand|--button-tertiary-primary-text-default
+Component/Button/Tertiary/Primary/text/pressed|@Semantic/Color/Text/Brand pressed|--component-button-tertiary-primary-text-pressed
+Component/Button/Tertiary/Primary/text/disabled|@Semantic/Color/Text/Disabled|--button-tertiary-primary-text-disabled
+Component/Button/Tertiary/Primary/icon/default|@Semantic/Color/Icons/Brand|--button-tertiary-primary-icon-default
+Component/Button/Tertiary/Primary/icon/disabled|@Semantic/Color/Icons/Disabled|--button-tertiary-primary-icon-disabled
+Component/Button/Tertiary/Primary/count/default|@Semantic/Color/Text/Brand|--button-tertiary-primary-count-default
+Component/Button/Tertiary/Primary/count/disabled|@Semantic/Color/Text/Disabled|--button-tertiary-primary-count-disabled
+Component/Button/AI/Primary/background/default|@Semantic/Color/Surface/Primary|--component-button-ai-primary-background-default
+Component/Button/AI/Primary/background/hover|@Semantic/Color/Surface/Brand subtle|--component-button-ai-primary-background-hover
+Component/Button/AI/Primary/background/pressed|@Semantic/Color/Surface/Brand subtle pressed|--component-button-ai-primary-background-pressed
+Component/Button/AI/Primary/border/start|@Semantic/Color/Border/Brand|--component-button-ai-primary-border-start
+Component/Button/AI/Primary/border/end|@Semantic/Color/Surface/Accent|--component-button-ai-primary-border-end
+Component/Button/AI/Primary/text/default|@Semantic/Color/Text/Brand|--component-button-ai-primary-text-default
+Component/Button/AI/Primary/icon/default|@Semantic/Color/Icons/Brand|--component-button-ai-primary-icon-default
+Component/Button/AI/Primary/count/default|@Semantic/Color/Text/Brand|--component-button-ai-primary-count-default
+Component/Icon Button/Secondary/background/default|@Semantic/Color/Surface/Primary|--icon-button-secondary-background-default
+Component/Icon Button/Secondary/background/hover|@Semantic/Color/Surface/Secondary|--icon-button-secondary-background-hover
+Component/Icon Button/Secondary/background/pressed|@Semantic/Color/Surface/Tertiary|--icon-button-secondary-background-pressed
+Component/Icon Button/Secondary/background/disabled|@Semantic/Color/Surface/Disabled|--icon-button-secondary-background-disabled
+Component/Icon Button/Secondary/border/default|@Semantic/Color/Border/Default|--icon-button-secondary-border-default
+Component/Icon Button/Secondary/border/disabled|@Semantic/Color/Border/Disabled|--icon-button-secondary-border-disabled
+Component/Icon Button/Secondary/icon/default|@Semantic/Color/Icons/Primary|--icon-button-secondary-icon-default
+Component/Icon Button/Secondary/icon/disabled|@Semantic/Color/Icons/Disabled|--icon-button-secondary-icon-disabled
+Component/Icon Button/Tertiary/background/hover|@Semantic/Color/Surface/Secondary|--icon-button-tertiary-background-hover
+Component/Icon Button/Tertiary/background/pressed|@Semantic/Color/Surface/Tertiary|--icon-button-tertiary-background-pressed
+Component/Icon Button/Tertiary/icon/default|@Semantic/Color/Icons/Secondary|--icon-button-tertiary-icon-default
+Component/Icon Button/Tertiary/icon/disabled|@Semantic/Color/Icons/Disabled|--icon-button-tertiary-icon-disabled
+Component/Count badge/Primary/Intense/background|@Semantic/Color/Surface/Brand|--count-badge-primary-intense-background
+Component/Count badge/Primary/Intense/text|@Semantic/Color/Text/On brand|--count-badge-primary-intense-text
+Component/Count badge/Neutral/Intense/background|@Semantic/Color/Surface/Inverse|--count-badge-neutral-intense-background
+Component/Count badge/Neutral/Intense/text|@Semantic/Color/Text/Inverse|--count-badge-neutral-intense-text
+Component/Count badge/Negative/Intense/background|@Semantic/Color/Surface/Error|--count-badge-negative-intense-background
+Component/Count badge/Negative/Intense/text|@Semantic/Color/Text/Inverse|--count-badge-negative-intense-text
+Component/Count badge/Primary/Subtle/background|@Semantic/Color/Surface/Brand subtle|--count-badge-primary-subtle-background
+Component/Count badge/Primary/Subtle/text|@Semantic/Color/Text/Brand|--count-badge-primary-subtle-text
+Component/Count badge/Neutral/Subtle/background|@Semantic/Color/Surface/Tertiary|--count-badge-neutral-subtle-background
+Component/Count badge/Neutral/Subtle/text|@Semantic/Color/Text/Secondary|--count-badge-neutral-subtle-text
+Component/Count badge/Negative/Subtle/background|@Semantic/Color/Surface/Error subtle|--count-badge-negative-subtle-background
+Component/Count badge/Negative/Subtle/text|@Semantic/Color/Text/Error|--count-badge-negative-subtle-text
+Component/Status chip/Positive/Subtle/background|@Semantic/Color/Surface/Success subtle|--status-chip-positive-subtle-background
+Component/Status chip/Positive/Subtle/text|@Semantic/Color/Text/Success|--status-chip-positive-subtle-text
+Component/Status chip/Positive/Subtle/icon|@Semantic/Color/Icons/Success|--status-chip-positive-subtle-icon
+Component/Status chip/Positive/Subtle/border|@Semantic/Color/Border/Success - Subtle|--status-chip-positive-subtle-border
+Component/Status chip/Negative/Subtle/background|@Semantic/Color/Surface/Error subtle|--status-chip-negative-subtle-background
+Component/Status chip/Negative/Subtle/text|@Semantic/Color/Text/Error|--status-chip-negative-subtle-text
+Component/Status chip/Negative/Subtle/icon|@Semantic/Color/Icons/Error|--status-chip-negative-subtle-icon
+Component/Status chip/Negative/Subtle/border|@Semantic/Color/Border/Error - Subtle|--status-chip-negative-subtle-border
+Component/Status chip/Notice/Subtle/background|@Semantic/Color/Surface/Warning subtle|--status-chip-notice-subtle-background
+Component/Status chip/Notice/Subtle/text|@Semantic/Color/Text/Warning|--status-chip-notice-subtle-text
+Component/Status chip/Notice/Subtle/icon|@Semantic/Color/Icons/Warning|--status-chip-notice-subtle-icon
+Component/Status chip/Notice/Subtle/border|@Semantic/Color/Border/Warning - Subtle|--status-chip-notice-subtle-border
+Component/Status chip/Information/Subtle/background|@Semantic/Color/Surface/Info subtle|--status-chip-information-subtle-background
+Component/Status chip/Information/Subtle/text|@Semantic/Color/Text/Info|--status-chip-information-subtle-text
+Component/Status chip/Information/Subtle/icon|@Semantic/Color/Icons/Info|--status-chip-information-subtle-icon
+Component/Status chip/Information/Subtle/border|@Semantic/Color/Border/Info - Subtle|--status-chip-information-subtle-border
+Component/Status chip/Neutral/Subtle/background|@Semantic/Color/Surface/Tertiary|--status-chip-neutral-subtle-background
+Component/Status chip/Neutral/Subtle/text|@Semantic/Color/Text/Secondary|--status-chip-neutral-subtle-text
+Component/Status chip/Neutral/Subtle/icon|@Semantic/Color/Icons/Secondary|--status-chip-neutral-subtle-icon
+Component/Status chip/Neutral/Subtle/border|@Semantic/Color/Border/Disabled|--status-chip-neutral-subtle-border
+Component/Status chip/Primary/Subtle/background|@Semantic/Color/Surface/Brand subtle|--status-chip-primary-subtle-background
+Component/Status chip/Primary/Subtle/text|@Semantic/Color/Text/Brand|--status-chip-primary-subtle-text
+Component/Status chip/Primary/Subtle/icon|@Semantic/Color/Icons/Brand|--status-chip-primary-subtle-icon
+Component/Status chip/Primary/Subtle/border|@Semantic/Color/Border/Brand - Subtle|--status-chip-primary-subtle-border
+Component/Status chip/Positive/Intense/background|@Semantic/Color/Surface/Success intense|--status-chip-positive-intense-background
+Component/Status chip/Positive/Intense/text|@Semantic/Color/Text/Inverse|--status-chip-positive-intense-text
+Component/Status chip/Positive/Intense/icon|@Semantic/Color/Icons/Inverse|--status-chip-positive-intense-icon
+Component/Status chip/Negative/Intense/background|@Semantic/Color/Surface/Error|--status-chip-negative-intense-background
+Component/Status chip/Negative/Intense/text|@Semantic/Color/Text/Inverse|--status-chip-negative-intense-text
+Component/Status chip/Negative/Intense/icon|@Semantic/Color/Icons/Inverse|--status-chip-negative-intense-icon
+Component/Status chip/Notice/Intense/background|@Semantic/Color/Surface/Warning|--status-chip-notice-intense-background
+Component/Status chip/Notice/Intense/text|@Semantic/Color/Text/On brand|--status-chip-notice-intense-text
+Component/Status chip/Notice/Intense/icon|@Semantic/Color/Icons/On brand|--status-chip-notice-intense-icon
+Component/Status chip/Information/Intense/background|@Semantic/Color/Surface/Info|--status-chip-information-intense-background
+Component/Status chip/Information/Intense/text|@Semantic/Color/Text/Inverse|--status-chip-information-intense-text
+Component/Status chip/Information/Intense/icon|@Semantic/Color/Icons/Inverse|--status-chip-information-intense-icon
+Component/Status chip/Neutral/Intense/background|@Semantic/Color/Surface/Inverse|--status-chip-neutral-intense-background
+Component/Status chip/Neutral/Intense/text|@Semantic/Color/Text/Inverse|--status-chip-neutral-intense-text
+Component/Status chip/Neutral/Intense/icon|@Semantic/Color/Icons/Inverse|--status-chip-neutral-intense-icon
+Component/Status chip/Primary/Intense/background|@Semantic/Color/Surface/Brand|--status-chip-primary-intense-background
+Component/Status chip/Primary/Intense/text|@Semantic/Color/Text/On brand|--status-chip-primary-intense-text
+Component/Status chip/Primary/Intense/icon|@Semantic/Color/Icons/On brand|--status-chip-primary-intense-icon
+Component/Filter chip/background/default|@Semantic/Color/Surface/Info subtle|--filter-chip-background-default
+Component/Filter chip/background/hover|@Semantic/Color/Surface/Info subtle hover|--filter-chip-background-hover
+Component/Filter chip/background/pressed|@Semantic/Color/Surface/Info subtle pressed|--filter-chip-background-pressed
+Component/Filter chip/background/disabled|@Semantic/Color/Surface/Disabled|--filter-chip-background-disabled
+Component/Filter chip/border/default|@Semantic/Color/Border/Info - Subtle|--filter-chip-border-default
+Component/Filter chip/border/hover|@Semantic/Color/Border/Info|--filter-chip-border-hover
+Component/Filter chip/border/pressed|@Semantic/Color/Border/Info pressed|--filter-chip-border-pressed
+Component/Filter chip/border/disabled|@Semantic/Color/Border/Disabled|--filter-chip-border-disabled
+Component/Filter chip/text/default|@Semantic/Color/Text/Info|--filter-chip-text-default
+Component/Filter chip/text/disabled|@Semantic/Color/Text/Disabled|--filter-chip-text-disabled
+Component/Filter chip/icon/default|@Semantic/Color/Icons/Info|--filter-chip-icon-default
+Component/Filter chip/icon/disabled|@Semantic/Color/Icons/Disabled|--filter-chip-icon-disabled
+Component/Table/Header/background|@Semantic/Color/Surface/Secondary|--table-header-background
+Component/Table/Header/border|@Semantic/Color/Border/Default|--table-header-border
+Component/Table/Header/text|@Semantic/Color/Text/Secondary|--table-header-text
+Component/Table/Header/icon|@Semantic/Color/Icons/Secondary|--table-header-icon
+Component/Table/Row/background/default|@Semantic/Color/Surface/Primary|--table-row-background-default
+Component/Table/Row/background/hover|@Semantic/Color/Surface/Secondary|--table-row-background-hover
+Component/Table/Row/border|@Semantic/Color/Border/Default|--table-row-border
+Component/Table/Cell/title|@Semantic/Color/Text/Primary|--table-cell-title
+Component/Table/Cell/subtitle|@Semantic/Color/Text/Secondary|--table-cell-subtitle
+Component/Table/Cell/icon|@Semantic/Color/Icons/Secondary|--table-cell-icon
+Component/Focus ring/border|@Semantic/Color/Border/Focus|--focus-ring-border
+Component/Spinner/track|@Semantic/Color/Border/Default|--spinner-track
+Component/Spinner/indicator|@Semantic/Color/Icons/Brand|--spinner-indicator
+Component/Side Nav/background|@Semantic/Color/Surface/Primary|--side-nav-background
+Component/Side Nav/border|@Semantic/Color/Border/Default|--side-nav-border
+Component/Side Nav/Item/background/hover|@Semantic/Color/Surface/Secondary|--side-nav-item-background-hover
+Component/Side Nav/Item/background/pressed|@Semantic/Color/Surface/Tertiary|--side-nav-item-background-pressed
+Component/Side Nav/Item/background/active|@Semantic/Color/Surface/Brand subtle|--side-nav-item-background-active
+Component/Side Nav/Item/background/active-hover|@Semantic/Color/Surface/Brand subtle hover|--side-nav-item-background-active-hover
+Component/Side Nav/Item/background/active-pressed|@Semantic/Color/Surface/Brand subtle pressed|--side-nav-item-background-active-pressed
+Component/Side Nav/Item/text/default|@Semantic/Color/Text/Secondary|--side-nav-item-text-default
+Component/Side Nav/Item/text/hover|@Semantic/Color/Text/Primary|--side-nav-item-text-hover
+Component/Side Nav/Item/text/active|@Semantic/Color/Text/Brand|--side-nav-item-text-active
+Component/Side Nav/Item/icon/default|@Semantic/Color/Icons/Secondary|--side-nav-item-icon-default
+Component/Side Nav/Item/icon/hover|@Semantic/Color/Icons/Primary|--side-nav-item-icon-hover
+Component/Side Nav/Item/icon/active|@Semantic/Color/Icons/Brand|--side-nav-item-icon-active
+Component/Side Nav/Item/indicator|@Semantic/Color/Surface/Brand|--side-nav-item-indicator
+Component/Side Nav/Section/text|@Semantic/Color/Text/Secondary|--side-nav-section-text
+Component/Side Nav/Section/divider|@Semantic/Color/Border/Default|--side-nav-section-divider
+Component/Side Nav/Highlight Item/gradient-start|@Semantic/Color/Surface/Brand|--side-nav-highlight-item-gradient-start
+Component/Side Nav/Highlight Item/gradient-end|@Semantic/Color/Surface/Accent|--side-nav-highlight-item-gradient-end
+Component/Side Nav/Highlight Item/background/hover|@Semantic/Color/Surface/Brand subtle|--side-nav-highlight-item-background-hover
+Component/Side Nav/Highlight Item/background/pressed|@Semantic/Color/Surface/Brand subtle hover|--side-nav-highlight-item-background-pressed
+Component/Icon badge/Primary/Subtle/background|@Semantic/Color/Surface/Brand subtle|--component-icon-badge-primary-subtle-background
+Component/Icon badge/Primary/Subtle/icon|@Semantic/Color/Icons/Brand|--component-icon-badge-primary-subtle-icon
+Component/Icon badge/Primary/Intense/background|@Semantic/Color/Surface/Brand|--component-icon-badge-primary-intense-background
+Component/Icon badge/Primary/Intense/icon|@Semantic/Color/Icons/On brand|--component-icon-badge-primary-intense-icon
+Component/Icon badge/Positive/Subtle/background|@Semantic/Color/Surface/Success subtle|--component-icon-badge-positive-subtle-background
+Component/Icon badge/Positive/Subtle/icon|@Semantic/Color/Icons/Success|--component-icon-badge-positive-subtle-icon
+Component/Icon badge/Positive/Intense/background|@Semantic/Color/Surface/Success intense|--component-icon-badge-positive-intense-background
+Component/Icon badge/Positive/Intense/icon|@Semantic/Color/Icons/Inverse|--component-icon-badge-positive-intense-icon
+Component/Icon badge/Negative/Subtle/background|@Semantic/Color/Surface/Error subtle|--component-icon-badge-negative-subtle-background
+Component/Icon badge/Negative/Subtle/icon|@Semantic/Color/Icons/Error|--component-icon-badge-negative-subtle-icon
+Component/Icon badge/Negative/Intense/background|@Semantic/Color/Surface/Error|--component-icon-badge-negative-intense-background
+Component/Icon badge/Negative/Intense/icon|@Semantic/Color/Icons/Inverse|--component-icon-badge-negative-intense-icon
+Component/Icon badge/Notice/Subtle/background|@Semantic/Color/Surface/Warning subtle|--component-icon-badge-notice-subtle-background
+Component/Icon badge/Notice/Subtle/icon|@Semantic/Color/Icons/Warning|--component-icon-badge-notice-subtle-icon
+Component/Icon badge/Notice/Intense/background|@Semantic/Color/Surface/Warning|--component-icon-badge-notice-intense-background
+Component/Icon badge/Notice/Intense/icon|@Semantic/Color/Icons/Primary|--component-icon-badge-notice-intense-icon
+Component/Icon badge/Information/Subtle/background|@Semantic/Color/Surface/Info subtle|--component-icon-badge-information-subtle-background
+Component/Icon badge/Information/Subtle/icon|@Semantic/Color/Icons/Info|--component-icon-badge-information-subtle-icon
+Component/Icon badge/Information/Intense/background|@Semantic/Color/Surface/Info|--component-icon-badge-information-intense-background
+Component/Icon badge/Information/Intense/icon|@Semantic/Color/Icons/Inverse|--component-icon-badge-information-intense-icon
+Component/Icon badge/Neutral/Subtle/background|@Semantic/Color/Surface/Tertiary|--component-icon-badge-neutral-subtle-background
+Component/Icon badge/Neutral/Subtle/icon|@Semantic/Color/Icons/Secondary|--component-icon-badge-neutral-subtle-icon
+Component/Icon badge/Neutral/Intense/background|@Semantic/Color/Surface/Inverse|--component-icon-badge-neutral-intense-background
+Component/Icon badge/Neutral/Intense/icon|@Semantic/Color/Icons/Inverse|--component-icon-badge-neutral-intense-icon
+Component/Icon badge/White/Subtle/background|@Semantic/Color/Surface/Primary|--component-icon-badge-white-subtle-background
+Component/Icon badge/White/Subtle/icon|@Semantic/Color/Icons/Brand|--component-icon-badge-white-subtle-icon
+Component/Toast/Positive/Subtle/background|@Semantic/Color/Surface/Success subtle|--component-toast-positive-subtle-background
+Component/Toast/Positive/Subtle/border|@Semantic/Color/Border/Success - Subtle|--component-toast-positive-subtle-border
+Component/Toast/Positive/Subtle/text|@Semantic/Color/Text/Success|--component-toast-positive-subtle-text
+Component/Toast/Positive/Subtle/text - body|@Semantic/Color/Text/Success Subtle|--component-toast-positive-subtle-text-body
+Component/Toast/Positive/Subtle/icon|@Semantic/Color/Icons/Success|--component-toast-positive-subtle-icon
+Component/Toast/Positive/Intense/background|@Semantic/Color/Surface/Success intense|--component-toast-positive-intense-background
+Component/Toast/Positive/Intense/text|@Semantic/Color/Text/Inverse|--component-toast-positive-intense-text
+Component/Toast/Positive/Intense/icon|@Semantic/Color/Icons/Inverse|--component-toast-positive-intense-icon
+Component/Toast/Positive/Intense/action|@Semantic/Color/Text/Inverse|--component-toast-positive-intense-action
+Component/Toast/Negative/Subtle/background|@Semantic/Color/Surface/Error subtle|--component-toast-negative-subtle-background
+Component/Toast/Negative/Subtle/border|@Semantic/Color/Border/Error - Subtle|--component-toast-negative-subtle-border
+Component/Toast/Negative/Subtle/text|@Semantic/Color/Text/Error|--component-toast-negative-subtle-text
+Component/Toast/Negative/Subtle/text - body|@Semantic/Color/Text/Error Subtle|--component-toast-negative-subtle-text-body
+Component/Toast/Negative/Subtle/icon|@Semantic/Color/Icons/Error|--component-toast-negative-subtle-icon
+Component/Toast/Negative/Intense/background|@Semantic/Color/Surface/Error|--component-toast-negative-intense-background
+Component/Toast/Negative/Intense/text|@Semantic/Color/Text/Inverse|--component-toast-negative-intense-text
+Component/Toast/Negative/Intense/icon|@Semantic/Color/Icons/Inverse|--component-toast-negative-intense-icon
+Component/Toast/Negative/Intense/action|@Semantic/Color/Text/Inverse|--component-toast-negative-intense-action
+Component/Toast/Notice/Subtle/background|@Semantic/Color/Surface/Warning subtle|--component-toast-notice-subtle-background
+Component/Toast/Notice/Subtle/border|@Semantic/Color/Border/Warning - Subtle|--component-toast-notice-subtle-border
+Component/Toast/Notice/Subtle/text|@Semantic/Color/Text/Warning|--component-toast-notice-subtle-text
+Component/Toast/Notice/Subtle/text - body|@Semantic/Color/Text/Warning Subtle|--component-toast-notice-subtle-text-body
+Component/Toast/Notice/Subtle/icon|@Semantic/Color/Icons/Warning|--component-toast-notice-subtle-icon
+Component/Toast/Notice/Intense/background|@Semantic/Color/Surface/Warning|--component-toast-notice-intense-background
+Component/Toast/Notice/Intense/text|@Semantic/Color/Text/Primary|--component-toast-notice-intense-text
+Component/Toast/Notice/Intense/icon|@Semantic/Color/Icons/Primary|--component-toast-notice-intense-icon
+Component/Toast/Notice/Intense/action|@Semantic/Color/Text/Primary|--component-toast-notice-intense-action
+Component/Toast/Information/Subtle/background|@Semantic/Color/Surface/Info subtle|--component-toast-information-subtle-background
+Component/Toast/Information/Subtle/border|@Semantic/Color/Border/Info - Subtle|--component-toast-information-subtle-border
+Component/Toast/Information/Subtle/text|@Semantic/Color/Text/Info|--component-toast-information-subtle-text
+Component/Toast/Information/Subtle/text - body|@Semantic/Color/Text/Info Subtle|--component-toast-information-subtle-text-body
+Component/Toast/Information/Subtle/icon|@Semantic/Color/Icons/Info|--component-toast-information-subtle-icon
+Component/Toast/Information/Intense/background|@Semantic/Color/Surface/Info|--component-toast-information-intense-background
+Component/Toast/Information/Intense/text|@Semantic/Color/Text/Inverse|--component-toast-information-intense-text
+Component/Toast/Information/Intense/icon|@Semantic/Color/Icons/Inverse|--component-toast-information-intense-icon
+Component/Toast/Information/Intense/action|@Semantic/Color/Text/Inverse|--component-toast-information-intense-action
+Component/Toast/Neutral/Subtle/background|@Semantic/Color/Surface/Primary|--component-toast-neutral-subtle-background
+Component/Toast/Neutral/Subtle/border|@Semantic/Color/Border/Default|--component-toast-neutral-subtle-border
+Component/Toast/Neutral/Subtle/text|@Semantic/Color/Text/Primary|--component-toast-neutral-subtle-text
+Component/Toast/Neutral/Subtle/text - subtle|@Semantic/Color/Text/Tertiary|--component-toast-neutral-subtle-text-subtle
+Component/Toast/Neutral/Subtle/icon|@Semantic/Color/Icons/Secondary|--component-toast-neutral-subtle-icon
+Component/Toast/Neutral/Intense/background|@Semantic/Color/Surface/Inverse|--component-toast-neutral-intense-background
+Component/Toast/Neutral/Intense/text|@Semantic/Color/Text/Inverse|--component-toast-neutral-intense-text
+Component/Toast/Neutral/Intense/icon|@Semantic/Color/Icons/Inverse|--component-toast-neutral-intense-icon
+Component/Toast/Neutral/Intense/action|@Semantic/Color/Text/Inverse|--component-toast-neutral-intense-action
+Component/Toast/Primary/Subtle/background|@Semantic/Color/Surface/Brand subtle|--component-toast-primary-subtle-background
+Component/Toast/Primary/Subtle/border|@Semantic/Color/Border/Brand - Subtle|--component-toast-primary-subtle-border
+Component/Toast/Primary/Subtle/text|@Semantic/Color/Text/Brand|--component-toast-primary-subtle-text
+Component/Toast/Primary/Subtle/text - body|@Semantic/Color/Text/Brand Subtle|--component-toast-primary-subtle-text-body
+Component/Toast/Primary/Subtle/icon|@Semantic/Color/Icons/Brand|--component-toast-primary-subtle-icon
+Component/Toast/Primary/Intense/background|@Semantic/Color/Surface/Brand|--component-toast-primary-intense-background
+Component/Toast/Primary/Intense/text|@Semantic/Color/Text/On brand|--component-toast-primary-intense-text
+Component/Toast/Primary/Intense/icon|@Semantic/Color/Icons/On brand|--component-toast-primary-intense-icon
+Component/Toast/Primary/Intense/action|@Semantic/Color/Text/On brand|--component-toast-primary-intense-action
+Component/Segmented control/container/background|@Semantic/Color/Surface/Primary|--component-segmented-control-container-background
+Component/Segmented control/container/border|@Semantic/Color/Border/Default|--component-segmented-control-container-border
+Component/Segmented control/item/background/hover|@Semantic/Color/Surface/Secondary|--component-segmented-control-item-background-hover
+Component/Segmented control/item/background/selected|@Semantic/Color/Surface/Brand subtle|--component-segmented-control-item-background-selected
+Component/Segmented control/item/background/disabled|@Semantic/Color/Surface/Disabled|--component-segmented-control-item-background-disabled
+Component/Segmented control/item/border/selected|@Semantic/Color/Border/Brand - Subtle|--component-segmented-control-item-border-selected
+Component/Segmented control/item/text/default|@Semantic/Color/Text/Secondary|--component-segmented-control-item-text-default
+Component/Segmented control/item/text/hover|@Semantic/Color/Text/Primary|--component-segmented-control-item-text-hover
+Component/Segmented control/item/text/selected|@Semantic/Color/Text/Brand|--component-segmented-control-item-text-selected
+Component/Segmented control/item/text/disabled|@Semantic/Color/Text/Disabled|--component-segmented-control-item-text-disabled
+Component/Text field/field/background/default|@Semantic/Color/Surface/Primary|--component-text-field-field-background-default
+Component/Text field/field/background/read-only|@Semantic/Color/Surface/Secondary|--component-text-field-field-background-read-only
+Component/Text field/field/background/disabled|@Semantic/Color/Surface/Disabled|--component-text-field-field-background-disabled
+Component/Text field/field/border/default|@Semantic/Color/Border/Default|--component-text-field-field-border-default
+Component/Text field/field/border/hover|@Semantic/Color/Border/Strong|--component-text-field-field-border-hover
+Component/Text field/field/border/focus|@Semantic/Color/Border/Brand|--component-text-field-field-border-focus
+Component/Text field/field/border/edited|@Semantic/Color/Border/Brand|--component-text-field-field-border-edited
+Component/Text field/field/border/error|@Semantic/Color/Border/Error|--component-text-field-field-border-error
+Component/Text field/field/border/disabled|@Semantic/Color/Border/Disabled|--component-text-field-field-border-disabled
+Component/Text field/field/icon/default|@Semantic/Color/Icons/Secondary|--component-text-field-field-icon-default
+Component/Text field/field/icon/disabled|@Semantic/Color/Icons/Disabled|--component-text-field-field-icon-disabled
+Component/Text field/value/text/default|@Semantic/Color/Text/Primary|--component-text-field-value-text-default
+Component/Text field/value/text/disabled|@Semantic/Color/Text/Disabled|--component-text-field-value-text-disabled
+Component/Text field/placeholder/text/default|@Semantic/Color/Text/Secondary|--component-text-field-placeholder-text-default
+Component/Text field/placeholder/text/disabled|@Semantic/Color/Text/Disabled|--component-text-field-placeholder-text-disabled
+Component/Text field/affix/text/default|@Semantic/Color/Text/Secondary|--component-text-field-affix-text-default
+Component/Text field/affix/text/disabled|@Semantic/Color/Text/Disabled|--component-text-field-affix-text-disabled
+Component/Text field/label/text|@Semantic/Color/Text/Primary|--component-text-field-label-text
+Component/Text field/necessity indicator/required/text|@Semantic/Color/Text/Error|--component-text-field-necessity-indicator-required-text
+Component/Text field/necessity indicator/optional/text|@Semantic/Color/Text/Secondary|--component-text-field-necessity-indicator-optional-text
+Component/Text field/help text/text/default|@Semantic/Color/Text/Secondary|--component-text-field-help-text-text-default
+Component/Text field/help text/text/error|@Semantic/Color/Text/Error|--component-text-field-help-text-text-error
+Component/Text field/help text/icon/error|@Semantic/Color/Icons/Error|--component-text-field-help-text-icon-error
+Component/Text field/counter/text|@Semantic/Color/Text/Secondary|--component-text-field-counter-text
+Component/Text field/edited indicator/background|@Semantic/Color/Surface/Brand|--component-text-field-edited-indicator-background
+Component/Text area/field/background/default|@Semantic/Color/Surface/Primary|--component-text-area-field-background-default
+Component/Text area/field/background/disabled|@Semantic/Color/Surface/Disabled|--component-text-area-field-background-disabled
+Component/Text area/field/border/default|@Semantic/Color/Border/Default|--component-text-area-field-border-default
+Component/Text area/field/border/hover|@Semantic/Color/Border/Strong|--component-text-area-field-border-hover
+Component/Text area/field/border/focus|@Semantic/Color/Border/Brand|--component-text-area-field-border-focus
+Component/Text area/field/border/error|@Semantic/Color/Border/Error|--component-text-area-field-border-error
+Component/Text area/field/border/disabled|@Semantic/Color/Border/Disabled|--component-text-area-field-border-disabled
+Component/Text area/value/text/default|@Semantic/Color/Text/Primary|--component-text-area-value-text-default
+Component/Text area/value/text/disabled|@Semantic/Color/Text/Disabled|--component-text-area-value-text-disabled
+Component/Text area/placeholder/text/default|@Semantic/Color/Text/Secondary|--component-text-area-placeholder-text-default
+Component/Text area/placeholder/text/disabled|@Semantic/Color/Text/Disabled|--component-text-area-placeholder-text-disabled
+Component/Date picker/calendar/background|@Semantic/Color/Surface/Primary|--component-date-picker-calendar-background
+Component/Date picker/calendar/border|@Semantic/Color/Border/Default|--component-date-picker-calendar-border
+Component/Date picker/title/text|@Semantic/Color/Text/Primary|--component-date-picker-title-text
+Component/Date picker/weekday/text|@Semantic/Color/Text/Secondary|--component-date-picker-weekday-text
+Component/Date picker/day/text/default|@Semantic/Color/Text/Primary|--component-date-picker-day-text-default
+Component/Date picker/day/text/outside|@Semantic/Color/Text/Secondary|--component-date-picker-day-text-outside
+Component/Date picker/day/text/disabled|@Semantic/Color/Text/Disabled|--component-date-picker-day-text-disabled
+Component/Date picker/day/text/selected|@Semantic/Color/Text/On brand|--component-date-picker-day-text-selected
+Component/Date picker/day/text/today|@Semantic/Color/Text/Brand|--component-date-picker-day-text-today
+Component/Date picker/day/background/hover|@Semantic/Color/Surface/Secondary|--component-date-picker-day-background-hover
+Component/Date picker/day/background/selected|@Semantic/Color/Surface/Brand|--component-date-picker-day-background-selected
+Component/Date picker/day/border/today|@Semantic/Color/Border/Brand|--component-date-picker-day-border-today
+Component/Menu/list/background|@Semantic/Color/Surface/Primary|--component-menu-list-background
+Component/Menu/list/border|@Semantic/Color/Border/Default|--component-menu-list-border
+Component/Menu/option/background/hover|@Semantic/Color/Surface/Secondary|--component-menu-option-background-hover
+Component/Menu/option/background/selected|@Semantic/Color/Surface/Brand subtle|--component-menu-option-background-selected
+Component/Menu/option/text/default|@Semantic/Color/Text/Primary|--component-menu-option-text-default
+Component/Menu/option/text/selected|@Semantic/Color/Text/Brand|--component-menu-option-text-selected
+Component/Menu/option/text/disabled|@Semantic/Color/Text/Disabled|--component-menu-option-text-disabled
+Component/Menu/option/icon/selected|@Semantic/Color/Icons/Brand|--component-menu-option-icon-selected
+Component/Menu/empty/text|@Semantic/Color/Text/Secondary|--component-menu-empty-text
+Component/Avatar/initials/background|@Semantic/Color/Surface/Brand subtle|--component-avatar-initials-background
+Component/Avatar/initials/text|@Semantic/Color/Text/Brand|--component-avatar-initials-text
+Component/Avatar/icon/background|@Semantic/Color/Surface/Tertiary|--component-avatar-icon-background
+Component/Avatar/icon/icon|@Semantic/Color/Icons/Secondary|--component-avatar-icon-icon
+Component/Avatar/image/background|@Semantic/Color/Surface/Tertiary|--component-avatar-image-background
+Component/Divider/subtle/line|@Semantic/Color/Border/Subtle|--component-divider-subtle-line
+Component/Divider/default/line|@Semantic/Color/Border/Default|--component-divider-default-line
+Component/Page header/title/text|@Semantic/Color/Text/Primary|--component-page-header-title-text
+Component/Page header/subtitle/text|@Semantic/Color/Text/Secondary|--component-page-header-subtitle-text
+Component/Tabs/item/text/default|@Semantic/Color/Text/Secondary|--component-tabs-item-text-default
+Component/Tabs/item/text/hover|@Semantic/Color/Text/Primary|--component-tabs-item-text-hover
+Component/Tabs/item/text/selected|@Semantic/Color/Text/Brand|--component-tabs-item-text-selected
+Component/Tabs/item/text/disabled|@Semantic/Color/Text/Disabled|--component-tabs-item-text-disabled
+Component/Tabs/indicator/selected|@Semantic/Color/Surface/Brand|--component-tabs-indicator-selected
+Component/Tabs/indicator/hover|@Semantic/Color/Border/Strong|--component-tabs-indicator-hover
+Component/Tabs/container/border|@Semantic/Color/Border/Subtle|--component-tabs-container-border
+Component/Progress bar/Primary/track|@Semantic/Color/Surface/Brand subtle|--component-progress-bar-primary-track
+Component/Progress bar/Primary/indicator|@Semantic/Color/Surface/Brand|--component-progress-bar-primary-indicator
+Component/Progress bar/Primary/label|@Semantic/Color/Text/Secondary|--component-progress-bar-primary-label
+Component/Progress bar/Primary/value|@Semantic/Color/Text/Primary|--component-progress-bar-primary-value
+Component/Progress bar/Positive/track|@Semantic/Color/Surface/Success subtle|--component-progress-bar-positive-track
+Component/Progress bar/Positive/indicator|@Semantic/Color/Surface/Success intense|--component-progress-bar-positive-indicator
+Component/Progress bar/Positive/label|@Semantic/Color/Text/Secondary|--component-progress-bar-positive-label
+Component/Progress bar/Positive/value|@Semantic/Color/Text/Primary|--component-progress-bar-positive-value
+Component/Progress bar/Inverse/track|@Semantic/Color/Surface/On brand subtle|--component-progress-bar-inverse-track
+Component/Progress bar/Inverse/indicator|@Semantic/Color/Surface/Primary|--component-progress-bar-inverse-indicator
+Component/Progress bar/Inverse/label|@Semantic/Color/Text/On brand|--component-progress-bar-inverse-label
+Component/Progress bar/Inverse/value|@Semantic/Color/Text/On brand|--component-progress-bar-inverse-value
+Component/Modal/background|@Semantic/Color/Surface/Primary|--component-modal-background
+Component/Modal/border|@Semantic/Color/Border/Subtle|--component-modal-border
+Component/Modal/title/text|@Semantic/Color/Text/Primary|--component-modal-title-text
+Component/Modal/subtitle/text|@Semantic/Color/Text/Secondary|--component-modal-subtitle-text
+Component/Modal/slot/background|@Semantic/Color/Surface/Secondary|--component-modal-slot-background
+Component/Modal/slot/border|@Semantic/Color/Border/Default|--component-modal-slot-border
+Component/Modal/slot/text|@Semantic/Color/Text/Tertiary|--component-modal-slot-text
+Component/Card header/Filled/background|@Semantic/Color/Surface/Secondary|--component-card-header-filled-background
+Component/Card header/border|@Semantic/Color/Border/Default|--component-card-header-border
+Component/Card header/title/text|@Semantic/Color/Text/Primary|--component-card-header-title-text
+Component/Card header/subtitle/text|@Semantic/Color/Text/Secondary|--component-card-header-subtitle-text
+Component/Card header/icon|@Semantic/Color/Icons/Secondary|--component-card-header-icon
+Component/Checkbox/Unchecked/background/default|@Semantic/Color/Surface/Primary|--component-checkbox-unchecked-background-default
+Component/Checkbox/Unchecked/background/hover|@Semantic/Color/Surface/Secondary|--component-checkbox-unchecked-background-hover
+Component/Checkbox/Unchecked/background/disabled|@Semantic/Color/Surface/Disabled|--component-checkbox-unchecked-background-disabled
+Component/Checkbox/Unchecked/border/default|@Semantic/Color/Border/Strong|--component-checkbox-unchecked-border-default
+Component/Checkbox/Unchecked/border/hover|@Semantic/Color/Border/Brand|--component-checkbox-unchecked-border-hover
+Component/Checkbox/Unchecked/border/disabled|@Semantic/Color/Border/Disabled|--component-checkbox-unchecked-border-disabled
+Component/Checkbox/Unchecked/border/error|@Semantic/Color/Border/Error|--component-checkbox-unchecked-border-error
+Component/Checkbox/Checked/background/default|@Semantic/Color/Surface/Brand|--component-checkbox-checked-background-default
+Component/Checkbox/Checked/background/hover|@Semantic/Color/Surface/Brand hover|--component-checkbox-checked-background-hover
+Component/Checkbox/Checked/background/disabled|@Semantic/Color/Surface/Disabled|--component-checkbox-checked-background-disabled
+Component/Checkbox/Checked/background/error|@Semantic/Color/Surface/Error|--component-checkbox-checked-background-error
+Component/Checkbox/Checked/icon/default|@Semantic/Color/Icons/On brand|--component-checkbox-checked-icon-default
+Component/Checkbox/Checked/icon/disabled|@Semantic/Color/Icons/Disabled|--component-checkbox-checked-icon-disabled
+Component/Checkbox/label/text/default|@Semantic/Color/Text/Primary|--component-checkbox-label-text-default
+Component/Checkbox/label/text/disabled|@Semantic/Color/Text/Disabled|--component-checkbox-label-text-disabled
+Component/Checkbox/help text/text/default|@Semantic/Color/Text/Secondary|--component-checkbox-help-text-text-default
+Component/Checkbox/help text/text/error|@Semantic/Color/Text/Error|--component-checkbox-help-text-text-error
+Component/Toggle/Off/track/default|@Semantic/Color/Icons/Tertiary|--component-toggle-off-track-default
+Component/Toggle/Off/track/hover|@Semantic/Color/Icons/Secondary|--component-toggle-off-track-hover
+Component/Toggle/Off/track/disabled|@Semantic/Color/Surface/Disabled|--component-toggle-off-track-disabled
+Component/Toggle/On/track/default|@Semantic/Color/Surface/Brand|--component-toggle-on-track-default
+Component/Toggle/On/track/hover|@Semantic/Color/Surface/Brand hover|--component-toggle-on-track-hover
+Component/Toggle/On/track/disabled|@Semantic/Color/Surface/Brand Light|--component-toggle-on-track-disabled
+Component/Toggle/knob/background|@Semantic/Color/Surface/Primary|--component-toggle-knob-background
+Component/Toggle/label/text/default|@Semantic/Color/Text/Primary|--component-toggle-label-text-default
+Component/Toggle/label/text/disabled|@Semantic/Color/Text/Disabled|--component-toggle-label-text-disabled
+Component/Toggle/help text/text|@Semantic/Color/Text/Secondary|--component-toggle-help-text-text

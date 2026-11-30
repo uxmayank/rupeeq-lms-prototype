@@ -1,21 +1,3 @@
-/* Accordion — stacked sections; each trigger expands its panel. Behaviour: js/components/accordion.js.
-   <div class="accordion" data-accordion="single">
-     <section class="accordion__item">
-       <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="p1">
-         <span class="accordion__text"><span class="accordion__title b14">Feedback</span><span class="accordion__summary b12"></span></span>
-         <span class="accordion__count" hidden>2</span>
-         <span class="icon accordion__chevron" data-icon="chevron-down"></span>
-       </button>
-       <div class="accordion__panel" id="p1" hidden>…</div>
-     </section>
-   </div> */
-:root {
-  --component-accordion-background: #ffffff;
-  --component-accordion-divider: #f1f1f1;
-  --component-accordion-title-text: #212121;
-  --component-accordion-summary-text: #5b2bb6;
-}
-
 .accordion { display: flex; flex-direction: column; background: var(--component-accordion-background); }
 .accordion__item { border-bottom: 1px solid var(--component-accordion-divider); }
 .accordion__item:last-child { border-bottom: 0; }

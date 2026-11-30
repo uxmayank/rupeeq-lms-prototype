@@ -14,5 +14,5 @@
 .chip--neutral { background: var(--status-chip-neutral-subtle-background); border-color: var(--status-chip-neutral-subtle-border); color: var(--status-chip-neutral-subtle-text); }
 .chip--primary { background: var(--status-chip-primary-subtle-background); border-color: var(--status-chip-primary-subtle-border); color: var(--status-chip-primary-subtle-text); }
 /* Dot icons in the top bar chips use the stronger tone */
-.chip--positive .icon { color: #278b24; }
-.chip--information .icon { color: #1f6fd1; }
+.chip--positive .icon { color: var(--status-chip-positive-subtle-icon); }
+.chip--information .icon { color: var(--status-chip-information-subtle-icon); }

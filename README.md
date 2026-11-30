@@ -13,8 +13,13 @@ index.html                 App shell: fonts, every stylesheet, #app container
 partials/                  Top bar, side nav, and feature modals (partials/features/)
 screens/                   Screen markup, loaded into the shell by the router
 css/
-  tokens.css               Design tokens (mirror DS - Foundations variables)
-  base.css                 Reset + text styles (h24, b14, l12, a14 …)
+  tokens/                  Design tokens in 3 tiers (see below)
+    1-base.css             Tier 1 · raw palette, numbers, font
+    2-semantic/            Tier 2 · colour, typography, spacing, shape, elevation, layout
+    3-components/          Tier 3 · one file per DS component (button, table, toast …)
+    prototype.css          Tier 3 tokens for LMS parts the DS doesn't cover yet (hand-written)
+  base.css                 Reset + page defaults
+  text-styles.css          DS text styles as classes (.h24, .b14, .l12, .a14 …)
   components/              One file per component (button, table, chip, modal, date-picker …)
   layout/                  App shell, top bar, side nav
   screens/                 One file per screen
@@ -28,6 +33,9 @@ js/
 assets/
   images/                  Logo, avatar, illustrations
   icons/                   SVG icons from Figma, painted with currentColor
+tokens/
+  figma/                   DS - Foundations export (variables + text/effect styles)
+  build.mjs                Builds css/tokens/ and css/text-styles.css from the export
 deploy.sh                  Commit + push to GitHub Pages
 ```
 
@@ -47,6 +55,23 @@ deploy.sh                  Commit + push to GitHub Pages
 | `#scripts` | Scripts (Flexi OD, ACE English / Hindi) | 117:29313, 117:29602, 117:29875 |
 
 Feature modals: Create Lead from My Team Leads (167:37106, errors 167:37177); from Lead Details: AI call analysis (134:34266, 134:34482), Obligation sheet with Add Loan / Add Card / Payment history (134:35360, 134:35314, 134:35340, 134:35554).
+
+## Design tokens
+
+Tokens come from the Figma file **DS - Foundations** and keep its three collections:
+
+| Tier | Figma collection | CSS | Points to |
+| --- | --- | --- | --- |
+| 1 | 1 - Base (149) | `css/tokens/1-base.css` — `--color-purple-600`, `--number-16` | raw values |
+| 2 | 2 - Semantics (238) | `css/tokens/2-semantic/*.css` — `--color-surface-brand`, `--space-16`, `--elevation-high` | tier 1 |
+| 3 | 3 - Components (386) | `css/tokens/3-components/*.css` — `--button-primary-primary-background-default` | tier 2 |
+
+Rules:
+
+- Component and screen CSS use tier 3 tokens when one exists, otherwise tier 2. Never tier 1, never raw colours.
+- Variable names are the WEB code syntax set on each Figma variable, so Figma Dev Mode shows the same name.
+- Generated files are not edited by hand. To re-sync: paste a fresh export into `tokens/figma/*.txt`, run `node tokens/build.mjs`, then deploy.
+- A token the DS doesn't have yet goes in `css/tokens/prototype.css`, pointing at a tier 2 token. Remove it once it's added to Figma.
 
 ## Conventions
 

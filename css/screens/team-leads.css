@@ -5,7 +5,7 @@
 .team-leads__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
 .team-leads__controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .team-leads__filter-btn.is-active { border-color: var(--color-surface-brand); color: var(--color-text-brand); }
-.team-leads__filter-btn.is-active .icon { color: var(--color-icon-brand); }
+.team-leads__filter-btn.is-active .icon { color: var(--color-icons-brand); }
 
 .team-leads__active { display: flex; align-items: center; gap: 8px; padding: 0 0 12px; flex-wrap: wrap; }
 .team-leads__chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }

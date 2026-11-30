@@ -1,24 +1,10 @@
-/* Filter popover (Accordion) — 480px panel: header (title + live count + close), accordion of filter
-   sections, footer (Reset all · Cancel · Apply Filters). Figma: Filter popover (Accordion) 111:10195.
-   Opened with the shared popover (js/components/popover.js); content scrolls between header and footer. */
-:root {
-  --component-filter-popover-background: #ffffff;
-  --component-filter-popover-border: #e3e3e3;
-  --component-filter-popover-header-background: #f9f9f9;
-  --component-filter-popover-footer-background: #f9f9f9;
-  --color-border-strong: #cfcfcf;
-  --color-shadow-default: rgba(33, 33, 33, 0.08);
-  --color-shadow-strong: rgba(33, 33, 33, 0.12);
-  --shadow-elevation-high: 0 2px 6px 0 var(--color-shadow-default), 0 8px 24px 0 var(--color-shadow-strong);
-}
-
 .filter-popover.popover {
   display: flex; flex-direction: column;
   width: 480px; max-width: calc(100vw - 16px);
   overflow: hidden !important; /* the body scrolls, not the panel */
   background: var(--component-filter-popover-background);
   border-color: var(--component-filter-popover-border);
-  box-shadow: var(--shadow-elevation-high);
+  box-shadow: var(--elevation-high);
 }
 .filter-popover[hidden] { display: none; }
 
@@ -76,7 +62,7 @@
   height: 100%; margin-right: -16px; padding-right: 44px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.tf__select.is-placeholder { color: var(--component-text-field-placeholder); }
+.tf__select.is-placeholder { color: var(--component-text-field-placeholder-text-default); }
 .tf__select option { color: var(--color-text-primary); }
 .tf__select-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; }
 

@@ -1,0 +1,33 @@
+{
+  "_about": "DS - Foundations text styles and effect styles. Values reference WEB code-syntax names of the variables they are bound to in Figma.",
+  "textStyles": [
+    { "name": "Heading/H32",  "class": "h32", "group": "heading", "weight": "bold" },
+    { "name": "Heading/H28",  "class": "h28", "group": "heading", "weight": "bold" },
+    { "name": "Heading/H24",  "class": "h24", "group": "heading", "weight": "bold" },
+    { "name": "Heading/H20",  "class": "h20", "group": "heading", "weight": "bold" },
+    { "name": "Heading/H18",  "class": "h18", "group": "heading", "weight": "bold" },
+    { "name": "Heading/H16",  "class": "h16", "group": "heading", "weight": "bold" },
+    { "name": "Body/B16",     "class": "b16", "group": "body",    "weight": "regular" },
+    { "name": "Body/B14",     "class": "b14", "group": "body",    "weight": "regular" },
+    { "name": "Body/B12",     "class": "b12", "group": "body",    "weight": "regular" },
+    { "name": "Body/B10",     "class": "b10", "group": "body",    "weight": "regular" },
+    { "name": "Label/L14",    "class": "l14", "group": "label",   "weight": "medium" },
+    { "name": "Label/L12",    "class": "l12", "group": "label",   "weight": "medium" },
+    { "name": "Label/L10",    "class": "l10", "group": "label",   "weight": "medium" },
+    { "name": "Action/A16",   "class": "a16", "group": "action",  "weight": "semibold" },
+    { "name": "Action/A14",   "class": "a14", "group": "action",  "weight": "semibold" },
+    { "name": "Action/A12",   "class": "a12", "group": "action",  "weight": "semibold" },
+    { "name": "Overline/O12", "class": "o12", "group": "overline","weight": "semibold" }
+  ],
+  "effectStyles": [
+    { "name": "Elevation/Low",  "web": "--elevation-low",  "shadows": [
+      { "x": "--shadow-offset-0", "y": "--shadow-offset-1", "blur": "--shadow-blur-2",  "color": "--color-shadow-default" },
+      { "x": "--shadow-offset-0", "y": "--shadow-offset-1", "blur": "--shadow-blur-4",  "color": "--color-shadow-subtle" } ] },
+    { "name": "Elevation/Mid",  "web": "--elevation-mid",  "shadows": [
+      { "x": "--shadow-offset-0", "y": "--shadow-offset-4", "blur": "--shadow-blur-12", "color": "--color-shadow-default" },
+      { "x": "--shadow-offset-0", "y": "--shadow-offset-2", "blur": "--shadow-blur-4",  "color": "--color-shadow-subtle" } ] },
+    { "name": "Elevation/High", "web": "--elevation-high", "shadows": [
+      { "x": "--shadow-offset-0", "y": "--shadow-offset-8", "blur": "--shadow-blur-24", "color": "--color-shadow-strong" },
+      { "x": "--shadow-offset-0", "y": "--shadow-offset-2", "blur": "--shadow-blur-6",  "color": "--color-shadow-default" } ] }
+  ]
+}
