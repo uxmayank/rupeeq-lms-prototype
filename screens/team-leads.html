@@ -11,7 +11,7 @@
     </div>
   </header>
 
-  <!-- Toolbar: search · sort · filter · period -->
+  <!-- Toolbar: search · sort · filter · date range -->
   <div class="team-leads__toolbar">
     <label class="search-field">
       <span class="icon search-field__icon" data-icon="search"></span>
@@ -25,8 +25,8 @@
       <button class="btn btn--secondary team-leads__filter-btn" type="button" id="tl-filter-btn" data-popover="tl-filter" aria-expanded="false" aria-haspopup="dialog">
         <span class="icon" data-icon="filter"></span>Filter<span class="accordion__count" id="tl-filter-count" hidden></span>
       </button>
-      <button class="btn btn--secondary" type="button" data-popover="tl-period-menu" aria-expanded="false" aria-haspopup="menu">
-        <span id="tl-period-label">Weekly</span><span class="icon" data-icon="chevron-down"></span>
+      <button class="btn btn--secondary" type="button" data-popover="tl-date" aria-expanded="false" aria-haspopup="dialog">
+        <span id="tl-date-label">All dates</span><span class="icon" data-icon="chevron-down"></span>
       </button>
     </div>
   </div>
@@ -40,11 +40,8 @@
     <button class="menu__item" role="menuitemradio" aria-checked="false" data-sort="name">Customer name (A–Z)<span class="icon icon--16 menu__check" data-icon="check"></span></button>
   </div>
 
-  <div class="popover menu" id="tl-period-menu" role="menu" data-align="end" hidden>
-    <button class="menu__item" role="menuitemradio" aria-checked="false" data-period="Daily">Daily<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-    <button class="menu__item" role="menuitemradio" aria-checked="true" data-period="Weekly">Weekly<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-    <button class="menu__item" role="menuitemradio" aria-checked="false" data-period="Monthly">Monthly<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-  </div>
+  <!-- Date range (lead date) — same calendar as Appointments, filled in by js/components/date-picker.js -->
+  <div class="popover date-popover" id="tl-date" role="dialog" aria-label="Lead date" data-align="end" hidden></div>
 
   <!-- Active filters (shown once filters are applied) -->
   <div class="team-leads__active" id="tl-active" hidden>

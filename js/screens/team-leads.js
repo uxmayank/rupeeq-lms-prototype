@@ -1,15 +1,15 @@
-// Screen: My Team Leads — search, sort, period, filter popover (accordion), active-filter chips,
+// Screen: My Team Leads — search, sort, date range, filter popover (accordion), active-filter chips,
 // KPI cards, leads table with pagination.
 import {
-  teamLeads, TEAM_FEEDBACK, SUB_FEEDBACK, OCCUPATIONS, INCOME_BANDS, PROCESSES, ALLOCATION_TYPES, AGENTS, TODAY,
+  teamLeads, TEAM_FEEDBACK, SUB_FEEDBACK, OCCUPATIONS, INCOME_BANDS, PROCESSES, ALLOCATION_TYPES, AGENTS,
 } from '../data/team-leads.js';
 import { showToast } from '../components/toast.js';
 import { navigate } from '../app.js';
 import { initAccordions } from '../components/accordion.js';
+import { createDatePicker, formatValue, inRange, parseDate } from '../components/date-picker.js';
 
 const AGENTS_PREVIEW = 4;
 let onLeadCreated = null;
-const PERIOD_TEXT = { Daily: 'Today', Weekly: 'This week', Monthly: 'This month' };
 const PRIORITY_TEXT = { high: 'High', medium: 'Medium', low: 'Low' };
 const APPOINTMENT_TEXT = { booked: 'Appointment booked', notBooked: 'Appointment not booked' };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -27,16 +27,9 @@ const clone = (f) => ({ ...f, feedback: [...f.feedback], agents: [...f.agents] }
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rupees = (n) => `₹${n.toLocaleString('en-IN')}`;
 const fmtDate = (iso) => { const [y, m, d] = iso.split('-'); return `${d} ${MONTHS[+m - 1]} ${y}`; };
-const shiftDate = (iso, days) => { const d = new Date(`${iso}T00:00:00`); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); };
 const listText = (arr, max = 2) => (arr.length > max ? `${arr.slice(0, max).join(', ')} +${arr.length - max}` : arr.join(', '));
 
 // ---------- Filter logic ----------
-
-function inPeriod(lead, period) {
-  if (period === 'Daily') return lead.date === TODAY;
-  if (period === 'Weekly') return lead.date >= shiftDate(TODAY, -6) && lead.date <= TODAY;
-  return lead.date.slice(0, 7) === TODAY.slice(0, 7);
-}
 
 function matchesFilters(l, f) {
   if (f.rqId && l.ref.toUpperCase() !== f.rqId.trim().toUpperCase()) return false;
@@ -66,10 +59,10 @@ function matchesSearch(l, q) {
     || (digits.length >= 2 && l.mobile.replace(/\D/g, '').includes(digits));
 }
 
-// Lead identifiers are an exact match "across all dates", so they bypass the period.
-function query(f, period, search = '') {
+// Lead identifiers are an exact match "across all dates", so they bypass the date range.
+function query(f, dateValue, search = '') {
   const byId = Boolean(f.rqId || f.pan);
-  return teamLeads.filter((l) => (byId || inPeriod(l, period)) && matchesFilters(l, f) && matchesSearch(l, search));
+  return teamLeads.filter((l) => (byId || inRange(parseDate(l.date), dateValue)) && matchesFilters(l, f) && matchesSearch(l, search));
 }
 
 const SORTS = {
@@ -131,14 +124,14 @@ function chips(f) {
 
 export default function initTeamLeads(root) {
   const $ = (sel) => root.querySelector(sel);
-  const state = { applied: defaultFilters(), draft: defaultFilters(), search: '', sort: 'newest', period: 'Weekly', page: 1, size: 10, agentsExpanded: false };
+  const state = { applied: defaultFilters(), draft: defaultFilters(), search: '', sort: 'newest', dateValue: null, page: 1, size: 10, agentsExpanded: false };
 
   const panel = $('#tl-filter');
   const filterBtn = $('#tl-filter-btn');
 
   // ----- Table, KPIs, chips -----
   function render() {
-    const base = query(state.applied, state.period);
+    const base = query(state.applied, state.dateValue);
     const rows = base.filter((l) => matchesSearch(l, state.search)).sort(SORTS[state.sort]);
     renderKpis(base);
     renderRows(rows);
@@ -150,7 +143,7 @@ export default function initTeamLeads(root) {
     const disbursed = list.filter((l) => l.disbursed);
     const upcoming = list.filter((l) => l.followUpDue).length;
     const missed = list.filter((l) => l.missedFollowUp).length;
-    const when = PERIOD_TEXT[state.period];
+    const when = state.dateValue ? formatValue(state.dateValue) : 'All dates';
     const set = (k, v) => { const el = root.querySelector(`[data-kpi="${k}"]`); if (el) el.textContent = v; };
     const leadsText = (n) => `${n} lead${n === 1 ? '' : 's'} · ${when}`;
     set('approved', rupees(approved.reduce((s, l) => s + l.approved, 0)));
@@ -216,7 +209,11 @@ export default function initTeamLeads(root) {
   }
 
   const update = () => { state.page = 1; render(); };
-  const resetAll = () => { state.applied = defaultFilters(); state.search = ''; $('#tl-search').value = ''; update(); };
+  const resetAll = () => {
+    state.applied = defaultFilters(); state.search = ''; $('#tl-search').value = '';
+    state.dateValue = null; picker.setValue(null); dateLabel.textContent = 'All dates';
+    update();
+  };
 
   // ----- Toolbar -----
   let searchTimer;
@@ -233,7 +230,13 @@ export default function initTeamLeads(root) {
     });
   });
   pickMenu('sort', (v) => { state.sort = v; });
-  pickMenu('period', (v) => { state.period = v; $('#tl-period-label').textContent = v; });
+  // Date range — the same calendar picker as Appointments. Starts on All dates (nothing filtered).
+  const dateLabel = $('#tl-date-label');
+  const picker = createDatePicker($('#tl-date'), {
+    presets: ['today', 'yesterday', 'last7', 'thisWeek', 'thisMonth', 'custom'],
+    value: state.dateValue,
+    onApply: (value) => { state.dateValue = value; dateLabel.textContent = formatValue(value); state.page = 1; update(); },
+  });
   pickMenu('size', (v) => { state.size = Number(v); $('#tl-size-label').textContent = v; });
 
   $('#tl-prev').addEventListener('click', () => { state.page -= 1; render(); });
@@ -296,7 +299,7 @@ export default function initTeamLeads(root) {
     const d = state.draft;
     const q = $('#tl-agent-search').value.trim().toLowerCase();
     const counts = Object.fromEntries(AGENTS.map((a) => [a, 0]));
-    query(defaultFilters(), state.period).forEach((l) => { counts[l.agent] += 1; });
+    query(defaultFilters(), state.dateValue).forEach((l) => { counts[l.agent] += 1; });
     const matched = AGENTS.filter((a) => a.toLowerCase().includes(q));
     const shown = q || state.agentsExpanded ? matched : matched.slice(0, AGENTS_PREVIEW);
     $('#tl-agents').innerHTML = shown.length
@@ -348,7 +351,7 @@ export default function initTeamLeads(root) {
     slider.style.setProperty('--to', d.qaMax / 100);
     $('#tl-qa-min').style.zIndex = d.qaMin > 90 ? '2' : ''; // keep the low handle grabbable at the far right
     $('#tl-qa-value').textContent = `${d.qaMin} – ${d.qaMax}`;
-    const n = query(d, state.period, state.search).length;
+    const n = query(d, state.dateValue, state.search).length;
     $('#tl-filter-match').textContent = `(${n.toLocaleString('en-IN')} lead${n === 1 ? '' : 's'})`;
     panel.querySelector('[data-filter-action="reset"]').disabled = Object.values(info).every((s) => s.count === 0);
   }
