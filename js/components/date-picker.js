@@ -69,7 +69,7 @@ export function inRange(date, value) {
 }
 
 export function createDatePicker(panel, { presets = Object.keys(PRESETS), value, onApply } = {}) {
-  let committed = resolveValue(value);
+  let committed = value ? resolveValue(value) : { preset: 'custom', from: null, to: null }; // null = all dates
   let draft = { ...committed };
   let view = new Date((committed.to || committed.from || TODAY).getFullYear(), (committed.to || committed.from || TODAY).getMonth(), 1);
   let picking = 'start';

@@ -28,9 +28,8 @@ const EMPTY = { feedback: [], subFeedback: '', occupation: [], income: [], alloc
 
 export default function initFollowUps(root) {
   const rows = followUps.map((f) => ({ ...f }));
-  let filters = { ...EMPTY, feedback: ['Follow Up'] };
-  let dateValue = { preset: 'today' };
-  const dismissed = new Set();
+  let filters = { ...EMPTY };
+  let dateValue = null; // all dates — nothing filtered when the page opens
   const agents = [...new Set(['Tushar', ...AGENTS, ...rows.map((r) => r.agent)])];
 
   const matches = (r, f = filters, date = dateValue) => {
@@ -78,12 +77,10 @@ export default function initFollowUps(root) {
     },
     chips: () => {
       const chips = [];
-      if (!dismissed.has('product')) chips.push({ key: 'product', label: 'Product: Personal loan' });
       if (dateValue) chips.push({ key: 'date', label: `Follow-up date: ${['today', 'tomorrow', 'yesterday', 'overdue'].includes(dateValue.preset) ? formatValue(dateValue).split(',')[0] : formatValue(dateValue)}` });
       if (filters.feedback.length) chips.push({ key: 'feedback', label: `Feedback: ${filters.feedback.join(', ').replace('Follow Up', 'Follow up')}` });
       if (filters.subFeedback) chips.push({ key: 'subFeedback', label: `Sub-feedback: ${SUB_FEEDBACK[filters.subFeedback].label}` });
       if (filters.agent.length) chips.push({ key: 'agent', label: `Allocation: ${filters.agent.join(', ')}` });
-      else if (!dismissed.has('agent')) chips.push({ key: 'agent', label: 'Allocation: All agents' });
       if (filters.occupation.length) chips.push({ key: 'occupation', label: `Occupation: ${filters.occupation.join(', ')}` });
       if (filters.income.length) chips.push({ key: 'income', label: `Income: ${labelsOf(filters.income, INCOME)}` });
       if (filters.allocation.length) chips.push({ key: 'allocation', label: `Allocated: ${labelsOf(filters.allocation, ALLOCATION)}` });
@@ -93,13 +90,11 @@ export default function initFollowUps(root) {
     },
     onChipRemove: (key) => {
       if (key === 'date') { dateValue = null; picker.setValue(null); dateLabel.textContent = 'All dates'; return; }
-      if (key in filters && countActive({ [key]: filters[key] })) { filters = { ...filters, [key]: EMPTY[key] }; updateFilterBadge(); return; }
-      dismissed.add(key);
+      if (key in filters) { filters = { ...filters, [key]: EMPTY[key] }; updateFilterBadge(); }
     },
     onClearAll: () => {
       filters = { ...EMPTY };
       dateValue = null; picker.setValue(null); dateLabel.textContent = 'All dates';
-      dismissed.add('product'); dismissed.add('agent');
       updateFilterBadge();
     },
   });

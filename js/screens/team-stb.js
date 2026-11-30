@@ -24,10 +24,10 @@ export default function init(root) {
       { id: 'name', label: 'Customer name: A to Z', compare: (a, b) => a.name.localeCompare(b.name) },
     ],
     filters: [
-      { key: 'product', label: 'Product', defaultValue: 'all', initial: 'personal',
+      { key: 'product', label: 'Product', defaultValue: 'all',
         options: [all('All products'), ...STB_PRODUCTS.map((p) => ({ value: p.value, label: p.label }))],
         match: (r, v) => r.product === v },
-      { key: 'dateBy', label: 'Date by', defaultValue: 'sent', initial: 'disbursal',
+      { key: 'dateBy', label: 'Date by', defaultValue: 'sent',
         options: [{ value: 'sent', label: 'Sent to bank date' }, { value: 'disbursal', label: 'Disbursal date' }] },
       { key: 'bank', label: 'Bank', defaultValue: 'all',
         options: [all('All banks'), ...STB_BANKS.map((b) => ({ value: b, label: b }))],

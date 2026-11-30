@@ -21,17 +21,10 @@ function dayBucket(r) {
   return d > TODAY ? 'later' : 'past';
 }
 
-const STATIC_CHIPS = [
-  { key: 'product', label: 'Product: Personal loan' },
-  { key: 'feedback', label: 'Feedback: Follow up' },
-  { key: 'sub-feedback', label: 'Sub-feedback: Appointment fixed' },
-];
-
 export default function initAppointments(root) {
   const rows = appointments.map((a) => ({ ...a }));
   let filters = { status: [], agent: [], occupation: [], day: [] };
-  let dateValue = { preset: 'custom', from: new Date(2026, 10, 24), to: TODAY };
-  const dismissed = new Set();
+  let dateValue = null; // all dates — nothing filtered when the page opens
   const statusOptions = Object.entries(APPOINTMENT_STATUS).map(([value, s]) => ({ value, label: s.label }));
 
   const matchesFilters = (r, f = filters, date = dateValue) =>
@@ -69,22 +62,20 @@ export default function initAppointments(root) {
         </tr>`;
     },
     chips: () => {
-      const chips = STATIC_CHIPS.filter((c) => !dismissed.has(c.key));
+      const chips = [];
       const label = (key, opts) => filters[key].map((v) => opts.find((o) => o.value === v)?.label || v).join(', ');
       if (filters.status.length) chips.push({ key: 'status', label: `Status: ${label('status', statusOptions)}` });
       if (filters.agent.length) chips.push({ key: 'agent', label: `Allocation: ${filters.agent.join(', ')}` });
-      else if (!dismissed.has('agent')) chips.push({ key: 'agent', label: 'Allocation: All agents' });
       if (filters.occupation.length) chips.push({ key: 'occupation', label: `Occupation: ${filters.occupation.join(', ')}` });
       if (filters.day.length) chips.push({ key: 'day', label: `Appointment: ${label('day', DAY_OPTIONS)}` });
       return chips;
     },
     onChipRemove: (key) => {
-      if (filters[key]?.length) filters[key] = []; else dismissed.add(key);
+      if (filters[key]?.length) filters[key] = [];
       updateFilterBadge();
     },
     onClearAll: () => {
       filters = { status: [], agent: [], occupation: [], day: [] };
-      [...STATIC_CHIPS.map((c) => c.key), 'agent'].forEach((k) => dismissed.add(k));
       updateFilterBadge();
     },
   });

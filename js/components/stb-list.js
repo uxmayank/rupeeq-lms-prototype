@@ -24,6 +24,7 @@ const fromIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function rangeLabel(from, to) {
+  if (!from || !to) return 'All dates';
   if (from.getTime() === to.getTime()) return fmtDay(to);
   if (from.getFullYear() !== to.getFullYear()) return `${fmtDay(from)} – ${fmtDay(to)}`;
   if (from.getMonth() !== to.getMonth()) return `${fmtShort(from)} – ${fmtDay(to)}`;
@@ -31,6 +32,7 @@ export function rangeLabel(from, to) {
 }
 
 export const DATE_PRESETS = [
+  { id: 'all', label: 'All dates', from: null, to: null },
   { id: 'today', label: 'Today', from: TODAY, to: TODAY },
   { id: '2d', label: 'Yesterday and today', from: addDays(TODAY, -1), to: TODAY },
   { id: '7d', label: 'Last 7 days', from: addDays(TODAY, -6), to: TODAY },
@@ -57,13 +59,14 @@ const markChecked = (menu, value) => menu.querySelectorAll('[data-value]').forEa
 export function createListView(root, cfg) {
   const p = cfg.prefix;
   const $ = (s) => root.querySelector(s);
-  const preset = DATE_PRESETS.find((d) => d.id === (cfg.defaultPreset || '2d'));
-  const initialFilters = () => Object.fromEntries(cfg.filters.map((f) => [f.key, f.initial ?? f.defaultValue]));
+  const preset = DATE_PRESETS.find((d) => d.id === (cfg.defaultPreset || 'all'));
+  // Lists open with nothing filtered: every filter starts at its default ("All …").
+  const initialFilters = () => Object.fromEntries(cfg.filters.map((f) => [f.key, f.defaultValue]));
   const state = {
     query: '', sort: cfg.sorts[0].id,
     preset: preset.id, from: preset.from, to: preset.to,
     filters: initialFilters(),
-    shown: new Set(cfg.filters.map((f) => f.key)),
+    shown: new Set(),
     page: 1, size: 10,
   };
   const view = { state, update, clearAll, openNote, root };
@@ -87,7 +90,7 @@ export function createListView(root, cfg) {
   // ---------- Date range ----------
   const dateMenu = $(`#${p}-date-menu`);
   const dateLabel = $('[data-list="date-label"]');
-  dateMenu.innerHTML = `${DATE_PRESETS.map((d) => menuItem(d.id, d.label, d.id === state.preset, rangeLabel(d.from, d.to))).join('')}
+  dateMenu.innerHTML = `${DATE_PRESETS.map((d) => menuItem(d.id, d.label, d.id === state.preset, d.from ? rangeLabel(d.from, d.to) : '')).join('')}
     <div class="menu__divider"></div>
     ${menuItem('custom', 'Custom range…', false)}`;
   dateMenu.addEventListener('click', (e) => {
@@ -131,7 +134,7 @@ export function createListView(root, cfg) {
   const rErr = rangeModal.querySelector('[data-range="error"]');
   function openRangeModal() {
     [rFrom, rTo].forEach((i) => { i.max = toIso(TODAY); i.min = '2025-01-01'; });
-    rFrom.value = toIso(state.from); rTo.value = toIso(state.to); rErr.hidden = true;
+    rFrom.value = state.from ? toIso(state.from) : ''; rTo.value = state.to ? toIso(state.to) : ''; rErr.hidden = true;
     openModal(`${p}-range-modal`);
   }
   rangeModal.querySelector('[data-range="apply"]').addEventListener('click', () => {
@@ -169,7 +172,7 @@ export function createListView(root, cfg) {
   });
   panel.querySelector('[data-filter="apply"]').addEventListener('click', () => {
     selects().forEach((s) => { state.filters[s.dataset.filterKey] = s.value; });
-    state.shown = new Set(cfg.filters.map((f) => f.key));
+    state.shown = new Set(cfg.filters.filter((f) => state.filters[f.key] !== f.defaultValue).map((f) => f.key));
     state.page = 1;
     update();
   });
@@ -274,11 +277,11 @@ export function createListView(root, cfg) {
   // ---------- Pipeline ----------
   function getFiltered() {
     const { query, from, to } = state;
-    const toEnd = addDays(to, 1);
+    const toEnd = to && addDays(to, 1);
     const sort = cfg.sorts.find((s) => s.id === state.sort);
     return cfg.getData()
       .filter((r) => !query || cfg.searchText(r).toLowerCase().includes(query))
-      .filter((r) => { const d = cfg.dateOf(r, state); return d >= from && d < toEnd; })
+      .filter((r) => { if (!from) return true; const d = cfg.dateOf(r, state); return d >= from && d < toEnd; })
       .filter((r) => cfg.filters.every((f) => !f.match || state.filters[f.key] === f.defaultValue || f.match(r, state.filters[f.key])))
       .sort(sort.compare);
   }
