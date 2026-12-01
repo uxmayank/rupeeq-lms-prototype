@@ -2,7 +2,7 @@
 
 Clickable prototype of the RupeeQ LMS web app, built screen by screen from the Figma file **Final Screens**.
 
-**Live:** https://uxmayank.github.io/rupeeq-lms-prototype/ — sign in with any work email and any password (e.g. name@rupeeq.com / anything).
+**Live:** https://uxmayank.github.io/rupeeq-lms-prototype/ — type anything in both fields to sign in.
 
 Inner pages redirect to the login page until you sign in. "Keep me logged in" remembers the session across browser restarts; otherwise it lasts until the tab closes. This is a front-end prototype with no real accounts; nothing you type is sent anywhere.
 
