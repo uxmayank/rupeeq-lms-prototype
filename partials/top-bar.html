@@ -9,8 +9,8 @@
       <span class="chip chip--information"><span class="icon icon--14" data-icon="circle-small"></span>LMS ID: rpq_tl_3</span>
     </div>
     <span class="top-bar__divider" aria-hidden="true"></span>
-    <button class="icon-btn icon-btn--secondary" type="button" aria-label="Notifications" data-action="notifications">
-      <span class="icon" data-icon="bell"></span>
+    <button class="icon-btn icon-btn--secondary notif-trigger" type="button" aria-label="Notifications" data-notif-trigger data-popover="notifications-panel" aria-expanded="false" aria-haspopup="dialog">
+      <span class="icon" data-icon="bell"></span><span class="notif-trigger__dot" data-notif-dot hidden></span>
     </button>
     <button class="profile-menu" type="button" data-popover="profile-menu" aria-expanded="false" aria-haspopup="menu">
       <span class="avatar"><img src="assets/images/avatar-anurag.jpg" alt=""></span>
@@ -22,6 +22,26 @@
     </button>
   </div>
 </header>
+
+<!-- Notifications · Figma: Notifications panel (199:56313). Filled by js/components/notifications.js -->
+<div class="popover notif" id="notifications-panel" role="dialog" aria-labelledby="notif-title" data-align="end" hidden>
+  <header class="notif__header">
+    <h2 class="notif__title h16" id="notif-title">Notifications</h2>
+    <span class="count-badge notif__badge l12" data-notif-badge>4 new</span>
+    <span class="notif__spacer"></span>
+    <button class="btn btn--tertiary notif__mark a12" type="button" data-notif-mark-all>Mark all as read</button>
+  </header>
+  <div class="notif__filter">
+    <div class="segmented" role="radiogroup" aria-label="Show">
+      <label class="segmented__item"><input class="segmented__input" type="radio" name="notif-filter" value="all" checked><span class="segmented__label">All</span></label>
+      <label class="segmented__item"><input class="segmented__input" type="radio" name="notif-filter" value="unread"><span class="segmented__label">Unread</span></label>
+    </div>
+  </div>
+  <div class="notif__list" data-notif-list></div>
+  <footer class="notif__footer">
+    <button class="btn btn--tertiary a12" type="button" data-notif-all>View all notifications<span class="icon icon--16" data-icon="chevron-right"></span></button>
+  </footer>
+</div>
 
 <div class="popover menu" id="profile-menu" role="menu" data-align="end" hidden>
   <a class="menu__item" role="menuitem" href="#login"><span class="icon" data-icon="logout"></span>Logout</a>

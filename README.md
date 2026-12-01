@@ -55,6 +55,8 @@ deploy.sh                  Commit + push to GitHub Pages
 | `#scripts` | Scripts (Flexi OD, ACE English / Hindi) | 196:54394, 196:54685, 196:54960 |
 | `#team-performance` | Team performance (agent spotlight, funnel, AI call analysis, lead feedback, live floor, today's rhythm) | 281:21219 |
 
+Top bar: Notifications panel from the bell (199:56313) — All / Unread, Mark all as read, each notification opens its page.
+
 Feature modals: Create Lead from My Team Leads (167:37106, errors 167:37177); from Lead Details: AI call analysis (134:34266, 134:34482), Obligation sheet with Add Loan / Add Card / Payment history (134:35360, 134:35314, 134:35340, 134:35554).
 
 ## Design tokens

@@ -11,6 +11,7 @@ import './components/icons.js';
 import './components/popover.js';
 import './components/modal.js';
 import { showToast } from './components/toast.js';
+import { initNotifications } from './components/notifications.js';
 import initLogin from './screens/login.js';
 import initDashboard from './screens/dashboard.js';
 import initTeamLeads from './screens/team-leads.js';
@@ -70,6 +71,7 @@ async function mountShell() {
       </div>
     </div>`;
   delete app.dataset.route;
+  initNotifications(app);
   shellMounted = true;
 }
 
@@ -163,7 +165,6 @@ document.addEventListener('click', async (e) => {
     return;
   }
   const action = e.target.closest('[data-action]')?.dataset.action;
-  if (action === 'notifications') showToast('You have no new notifications.');
   if (action === 'whats-new') showToast('What’s New isn’t designed yet.');
 });
 
