@@ -179,7 +179,6 @@ export default function initTeamLeads(root) {
             <div class="table__actions">
               <button class="icon-btn" type="button" aria-label="Call ${esc(l.name)}" data-row-action="call"><span class="icon" data-icon="phone"></span></button>
               <button class="icon-btn" type="button" aria-label="Add note for ${esc(l.name)}" data-row-action="note"><span class="icon" data-icon="comment-note"></span></button>
-              <button class="icon-btn" type="button" aria-label="Open details for ${esc(l.name)}" data-row-action="details"><span class="icon" data-icon="file-text"></span></button>
             </div>
           </td>
         </tr>`;
@@ -242,7 +241,6 @@ export default function initTeamLeads(root) {
   $('#tl-prev').addEventListener('click', () => { state.page -= 1; render(); });
   $('#tl-next').addEventListener('click', () => { state.page += 1; render(); });
 
-  $('#tl-export').addEventListener('click', () => showToast(`Exporting ${$('#tl-total').textContent} leads to Excel…`));
   $('#tl-clear-all').addEventListener('click', () => { state.applied = defaultFilters(); update(); });
   $('#tl-empty-clear').addEventListener('click', resetAll);
 

@@ -44,15 +44,16 @@ deploy.sh                  Commit + push to GitHub Pages
 | Route | Screen | Figma node |
 | --- | --- | --- |
 | `#login` | Login | 134:36959 |
-| `#dashboard` | Performance Dashboard (+ period menu, export, exported) | 111:8779, 132:10497, 132:10850, 132:11355 |
+| `#dashboard` | Performance Dashboard (+ period menu) | 192:37427, 132:10497 |
 | `#team-leads` | My Team Leads (+ filter popover) | 111:9519, 111:10195 … 111:10510 |
 | `#lead-details?id=…` | Lead Details (+ bank application, add bank, delete, toast) | 117:20623, 134:36213, 134:36182, 134:36498, 117:20809 |
 | `#appointments` | Appointments (+ action / agent menus) | 117:21112, 124:2947, 124:3492 |
 | `#follow-ups` | Follow ups (+ sort, filter, date) | 126:4270, 128:4929, 128:5249, 128:5591 |
-| `#team-stb` | Team STB | 129:7262 |
+| `#team-stb` | Bank Added (was Team STB) | 129:7262 |
 | `#team-dnd` | Team DND | 130:7742 |
 | `#faqs` | FAQs (5 tabs) | 117:28376, 117:28723, 117:28914, 117:29052, 117:29177 |
-| `#scripts` | Scripts (Flexi OD, ACE English / Hindi) | 117:29313, 117:29602, 117:29875 |
+| `#scripts` | Scripts (Flexi OD, ACE English / Hindi) | 196:54394, 196:54685, 196:54960 |
+| `#team-performance` | Team performance (agent spotlight, funnel, AI call analysis, lead feedback, live floor, today's rhythm) | 281:21219 |
 
 Feature modals: Create Lead from My Team Leads (167:37106, errors 167:37177); from Lead Details: AI call analysis (134:34266, 134:34482), Obligation sheet with Add Loan / Add Card / Payment history (134:35360, 134:35314, 134:35340, 134:35554).
 

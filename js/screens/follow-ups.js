@@ -68,7 +68,6 @@ export default function initFollowUps(root) {
           <td><span class="cell-title cell-title--strong">${r.id}</span><span class="cell-subtitle">${r.ref}</span></td>
           <td><span class="cell-title">${r.name}</span><span class="cell-subtitle">${r.city || 'City not added'}</span></td>
           <td><span class="cell-title">${formatDate(parseDate(r.date))}</span><span class="cell-subtitle">${r.time}</span></td>
-          <td><span class="cell-title">${r.comment.text}</span><span class="cell-subtitle">${r.comment.by} · ${formatDate(parseDate(r.comment.on), false)}</span></td>
           <td><span class="cell-title">${r.agent}</span><span class="cell-subtitle">Since ${formatDate(parseDate(r.since))}</span></td>
           <td><span class="cell-title">${formatINR(r.income)}</span><span class="cell-subtitle">${r.occupation}</span></td>
           <td><span class="chip chip--${sf.chip}">${sf.label}</span></td>
@@ -142,5 +141,4 @@ export default function initFollowUps(root) {
     },
   });
 
-  root.querySelector('#fu-export').addEventListener('click', () => showToast(`Exporting ${list.visible().length} follow-ups…`));
 }

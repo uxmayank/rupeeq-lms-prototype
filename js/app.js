@@ -21,6 +21,7 @@ import initTeamStb from './screens/team-stb.js';
 import initTeamDnd from './screens/team-dnd.js';
 import initFaqs from './screens/faqs.js';
 import initScripts from './screens/scripts.js';
+import initTeamPerformance from './screens/team-performance.js';
 
 export const routes = {
   login:          { title: 'Login',            template: 'screens/login.html',        init: initLogin,        layout: 'blank' },
@@ -29,11 +30,11 @@ export const routes = {
   'lead-details': { title: 'Lead Details',     template: 'screens/lead-details.html', init: initLeadDetails,  layout: 'app', nav: 'team-leads' },
   appointments:   { title: 'Appointments',     template: 'screens/appointments.html', init: initAppointments, layout: 'app', nav: 'appointments' },
   'follow-ups':   { title: 'Follow ups',       template: 'screens/follow-ups.html',   init: initFollowUps,    layout: 'app', nav: 'follow-ups' },
-  'team-stb':     { title: 'Team STB',         template: 'screens/team-stb.html',     init: initTeamStb,      layout: 'app', nav: 'team-stb' },
+  'team-stb':     { title: 'Bank Added',       template: 'screens/team-stb.html',     init: initTeamStb,      layout: 'app', nav: 'team-stb' },
   'team-dnd':     { title: 'Team DND',         template: 'screens/team-dnd.html',     init: initTeamDnd,      layout: 'app', nav: 'team-dnd' },
   faqs:           { title: 'FAQs',             template: 'screens/faqs.html',         init: initFaqs,         layout: 'app', nav: 'faqs' },
   scripts:        { title: 'Script',           template: 'screens/scripts.html',      init: initScripts,      layout: 'app', nav: 'scripts' },
-  'team-performance': { title: 'Team Performance', template: 'screens/coming-soon.html', layout: 'app', nav: 'team-performance' },
+  'team-performance': { title: 'Team Performance', template: 'screens/team-performance.html', init: initTeamPerformance, layout: 'app', nav: 'team-performance' },
 };
 
 // Features: modals opened from any screen by an element with data-feature="<name>".

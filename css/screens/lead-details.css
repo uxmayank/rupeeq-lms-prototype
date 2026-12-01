@@ -25,10 +25,8 @@
 .ld-card__header--tall { min-height: 65px; }
 
 /* ---------- Lead details form ---------- */
-.ld-sections { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 24px; }
+.ld-sections { display: flex; flex-direction: column; gap: 32px; padding: 20px 24px 24px; }
 .ld-section { display: flex; flex-direction: column; gap: 14px; }
-.ld-section__title { margin: 0; color: var(--color-text-primary); }
-.ld-divider { width: 100%; height: 1px; margin: 0; border: 0; background: var(--color-border-subtle); }
 
 .ld-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 16px; align-items: start; }
 .ld-grid--employment { grid-template-columns: 360px repeat(3, minmax(0, 1fr)); }
@@ -122,7 +120,7 @@
 .ld-action-bar__count { font-variant-numeric: tabular-nums; }
 
 /* ---------- Feedback ---------- */
-.ld-feedback { display: grid; grid-template-columns: 1fr 1fr 2fr auto; gap: 16px; align-items: end; padding: 20px 24px; }
+.ld-feedback { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 141px minmax(0, 2fr) auto; gap: 16px; align-items: end; padding: 20px 24px; }
 .ld-feedback .ld-label { height: auto; }
 .btn.ld-feedback__submit:disabled {
   opacity: 1; background: var(--button-secondary-primary-background-disabled);

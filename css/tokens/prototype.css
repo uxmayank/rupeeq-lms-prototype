@@ -74,6 +74,17 @@
   /* Date picker range (DS date picker has no range state yet) */
   --component-date-picker-day-background-range: var(--color-surface-brand-subtle);
 
+  /* Data series colours (Team performance breakdowns, stacked bars, timeline) */
+  --component-data-series-brand: var(--color-surface-brand);
+  --component-data-series-positive: var(--color-surface-success);
+  --component-data-series-negative: var(--color-surface-error-hover);
+  --component-data-series-warning: var(--color-surface-warning);
+  --component-data-series-info: var(--color-icons-info);
+  --component-data-series-neutral: var(--color-icons-disabled);
+  --component-data-series-dark: var(--color-icons-secondary);
+  --component-data-series-track: var(--color-surface-disabled);
+  --component-data-series-short: var(--color-text-brand-subtle);
+
   /* Form action bar (lead details) */
   --component-form-action-bar-background: var(--color-surface-primary);
   --component-form-action-bar-border: var(--color-border-subtle);

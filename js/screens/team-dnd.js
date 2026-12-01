@@ -85,9 +85,6 @@ export default function init(root) {
     location.hash = `lead-details?id=${lead.id}`;
   });
 
-  root.querySelector('[data-action-export]').addEventListener('click', () => {
-    showToast(`Exporting ${root.querySelector('[data-list="count"]').textContent} DND leads as CSV…`);
-  });
 }
 
 function rowHtml(l) {
@@ -98,7 +95,6 @@ function rowHtml(l) {
       <td><span class="cell-title cell-title--strong">${l.id}</span><span class="cell-subtitle">${l.rq}</span></td>
       <td><span class="cell-title">${esc(l.name)}</span><span class="cell-subtitle">${esc(where)}</span></td>
       <td><span class="cell-title">${l.markedOn}</span><span class="cell-subtitle">${l.markedTime}</span></td>
-      <td><span class="cell-title">${esc(l.comment)}</span><span class="cell-subtitle">${esc(l.commentBy)} · ${l.commentOn}</span></td>
       <td><span class="cell-title">${esc(l.agent)}</span><span class="cell-subtitle">Since ${l.since}</span></td>
       <td><span class="cell-title">${l.income ? inr(l.income) : 'Not added'}</span><span class="cell-subtitle">${l.occupation || '—'}</span></td>
       <td><span class="chip chip--${sf.chip}">${sf.label}</span></td>
@@ -106,7 +102,6 @@ function rowHtml(l) {
         <div class="table__actions">
           <button class="icon-btn" type="button" aria-label="Call ${esc(l.name)}" data-row-action="call"><span class="icon" data-icon="phone"></span></button>
           <button class="icon-btn" type="button" aria-label="Add comment for ${esc(l.name)}" data-row-action="note"><span class="icon" data-icon="comment-note"></span></button>
-          <button class="icon-btn" type="button" aria-label="Open details for ${esc(l.name)}" data-row-action="details"><span class="icon" data-icon="file-text"></span></button>
         </div>
       </td>
     </tr>`;

@@ -120,7 +120,6 @@ export function rowActions(name) {
   return `<td><div class="table__actions">
     <button class="icon-btn" type="button" aria-label="Call ${name}" data-row-action="call"><span class="icon" data-icon="phone"></span></button>
     <button class="icon-btn" type="button" aria-label="Add note for ${name}" data-row-action="note"><span class="icon" data-icon="comment-note"></span></button>
-    <button class="icon-btn" type="button" aria-label="Open details for ${name}" data-row-action="details"><span class="icon" data-icon="file-text"></span></button>
   </div></td>`;
 }
 

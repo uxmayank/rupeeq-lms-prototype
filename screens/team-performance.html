@@ -1,0 +1,109 @@
+<!-- Screen: Team performance · Figma: Final Screens › Prototype › Team performance – DS Foundations (281:21219) -->
+<div class="team-perf page-stack">
+  <header class="page-header">
+    <div class="page-header__text">
+      <h1 class="page-header__title h24">Team performance</h1>
+      <p class="page-header__subtitle b12">Live · 4:30 PM <span aria-hidden="true">·</span> 6 agents <span aria-hidden="true">·</span> Shift 10 AM – 7 PM</p>
+    </div>
+    <div class="page-header__actions">
+      <button class="btn btn--secondary" type="button" data-popover="tp-period-menu" aria-expanded="false" aria-haspopup="menu">
+        <span id="tp-period-label">Weekly</span><span class="icon" data-icon="chevron-down"></span>
+      </button>
+    </div>
+  </header>
+  <div class="popover menu period-menu" id="tp-period-menu" role="menu" aria-label="Period" data-align="end" hidden>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-period="Daily">Daily</button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="true" data-period="Weekly">Weekly</button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-period="Monthly">Monthly</button>
+    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-period="Quarterly">Quarterly</button>
+  </div>
+
+  <!-- Row 1: Agent spotlight + Where leads drop -->
+  <div class="tp-row">
+    <section class="tp-card tp-spotlight" aria-labelledby="tp-spot-title">
+      <header class="tp-card__header">
+        <div class="tp-card__titles">
+          <h2 class="tp-card__title h16" id="tp-spot-title">Agent spotlight</h2>
+          <p class="tp-card__subtitle b12">Pick an agent to see their full day</p>
+        </div>
+        <a class="tp-link a12" href="#team-leads">View All Leads<span class="icon icon--16" data-icon="arrow-right"></span></a>
+      </header>
+      <div class="tp-tabs" role="tablist" aria-label="Agents" id="tp-agent-tabs"></div>
+      <div id="tp-spotlight-body"></div>
+    </section>
+
+    <section class="tp-card tp-drop" aria-labelledby="tp-drop-title">
+      <header class="tp-card__header">
+        <div class="tp-card__titles">
+          <h2 class="tp-card__title h16" id="tp-drop-title">Where leads drop</h2>
+          <p class="tp-card__subtitle b12" id="tp-drop-subtitle">344 calls → ₹0 disbursed</p>
+        </div>
+      </header>
+      <ol class="tp-funnel" id="tp-funnel"></ol>
+      <p class="tp-leak l12" id="tp-leak"></p>
+    </section>
+  </div>
+
+  <!-- AI calls analysis -->
+  <section class="tp-ai" aria-labelledby="tp-ai-title">
+    <header class="tp-ai__header">
+      <div class="tp-ring tp-ring--48" id="tp-ai-ring"></div>
+      <div class="tp-ai__titles">
+        <div class="tp-ai__title-row">
+          <span class="chip chip--primary">AI</span>
+          <h2 class="tp-ai__title h16" id="tp-ai-title">5 calls analysed by AI</h2>
+        </div>
+        <p class="tp-ai__subtitle b12" id="tp-ai-subtitle">Quality score 60 · Tap any segment below to filter. Counts update live.</p>
+      </div>
+      <span class="tp-ai__spacer"></span>
+      <span class="tp-ai__stat tp-ai__stat--fatal"><span class="icon icon--16" data-icon="alert-triangle"></span><strong class="a14" id="tp-ai-fatal">2</strong><span class="b12">fatal errors</span></span>
+      <span class="tp-ai__stat"><strong class="a14" id="tp-ai-filtered">5</strong><span class="b12" id="tp-ai-filtered-label">filtered leads</span></span>
+      <a class="btn btn--secondary tp-ai__btn" href="#team-leads">View leads table</a>
+    </header>
+    <div class="tp-ai__groups" id="tp-ai-groups"></div>
+  </section>
+
+  <!-- Lead feedback -->
+  <section class="tp-card tp-feedback" aria-labelledby="tp-fb-title">
+    <header class="tp-card__header">
+      <div class="tp-card__titles">
+        <h2 class="tp-card__title h16" id="tp-fb-title">Lead feedback</h2>
+        <p class="tp-card__subtitle tp-card__subtitle--secondary b12">How every lead was dispositioned · 27 Nov 2026 · Tap a type for its reasons</p>
+      </div>
+      <p class="tp-feedback__total"><strong class="h20" id="tp-fb-total">13,126</strong><span class="b12">leads</span></p>
+      <button class="btn btn--secondary btn--sm" type="button" id="tp-fb-details">View Details<span class="icon icon--16" data-icon="chevron-right"></span></button>
+    </header>
+    <div class="tp-stack tp-stack--10" id="tp-fb-bar" aria-hidden="true"></div>
+    <div class="tp-fb-tiles" id="tp-fb-tiles"></div>
+    <div class="tp-fb-reasons" id="tp-fb-reasons" aria-live="polite"></div>
+  </section>
+
+  <!-- Live floor -->
+  <section class="tp-card tp-card--flush" aria-labelledby="tp-floor-title">
+    <header class="tp-card__header tp-card__header--divided">
+      <div class="tp-card__titles">
+        <h2 class="tp-card__title h16" id="tp-floor-title">Live floor</h2>
+        <p class="tp-card__subtitle tp-card__subtitle--secondary b12">Who is doing what right now</p>
+      </div>
+      <div class="tp-floor__summary" id="tp-floor-summary"></div>
+    </header>
+    <div class="tp-floor" id="tp-floor"></div>
+  </section>
+
+  <!-- Today's rhythm -->
+  <section class="tp-card tp-card--flush" aria-labelledby="tp-rhythm-title">
+    <header class="tp-card__header tp-card__header--divided">
+      <div class="tp-card__titles">
+        <h2 class="tp-card__title h16" id="tp-rhythm-title">Today’s rhythm</h2>
+        <p class="tp-card__subtitle tp-card__subtitle--secondary b12">Every call, hour by hour — wider bars are longer conversations</p>
+      </div>
+      <ul class="tp-legend b12" aria-label="Legend">
+        <li><span class="tp-legend__mark tp-legend__mark--long"></span>Over 1 min</li>
+        <li><span class="tp-legend__mark tp-legend__mark--short"></span>Short call</li>
+        <li><span class="tp-legend__mark tp-legend__mark--appt"></span>Appointment booked</li>
+        <li><span class="tp-legend__mark tp-legend__mark--idle"></span>Idle 15m+</li>
+      </ul>
+    </header>
+    <div class="tp-rhythm" id="tp-rhythm"></div>
+  </section>
+</div>

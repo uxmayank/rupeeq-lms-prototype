@@ -1,9 +1,8 @@
-// Screen: Performance Dashboard — period switch, KPI values, approvals chart, export flow, recent leads.
+// Screen: Performance Dashboard — period switch, KPI values, approvals chart, recent leads.
 import { leads, FEEDBACK } from '../data/leads.js';
 import { TEAM_LEADERS, TEAM_PERFORMANCE } from '../data/team-performance.js';
 import { createBarChart } from '../components/bar-chart.js';
 import { showToast } from '../components/toast.js';
-import { closeModal } from '../components/modal.js';
 
 // Example figures per period
 const PERIODS = {
@@ -13,19 +12,10 @@ const PERIODS = {
   Quarterly: { disbursed: '₹2,71,85,900', approvedLabel: 'Approved · 58 loans', disbursedLabel: 'Disbursed · 52 loans', caption: '52 loans', followUps: 4815, appointments: 1236, bank: 54, missed: 11 },
 };
 
-// Export file name stem per period (today is 27 Nov 2026)
-const EXPORT_RANGE = {
-  Daily: '27-nov-2026',
-  Weekly: '21-27-nov-2026',
-  Monthly: '1-27-nov-2026',
-  Quarterly: '1-oct-27-nov-2026',
-};
-
 export default function initDashboard(root) {
   renderRecentLeads(root.querySelector('#recent-leads'));
   initChart(root);
   initPeriodMenu(root);
-  initExport(root);
 }
 
 // ---------- Period ----------
@@ -86,56 +76,6 @@ function initChart(root) {
   root.addEventListener('dashboard:period', (e) => chart.update(chartData(e.detail.period)));
 }
 
-// ---------- Export ----------
-function initExport(root) {
-  const modal = root.querySelector('#export-modal');
-  const form = root.querySelector('#export-form');
-  const submit = root.querySelector('#export-submit');
-  const error = root.querySelector('#export-error');
-  const includes = [...form.querySelectorAll('input[name="include"]')];
-  const toast = root.querySelector('#export-toast');
-  let timer;
-
-  const validate = () => {
-    const ok = includes.some((c) => c.checked);
-    error.hidden = ok;
-    submit.disabled = !ok;
-    return ok;
-  };
-  includes.forEach((c) => c.addEventListener('change', validate));
-
-  // Each time the modal opens, start from the dashboard's current period.
-  modal.addEventListener('modal:open', () => {
-    form.elements.period.value = root.querySelector('.dashboard').dataset.currentPeriod || 'Weekly';
-    validate();
-  });
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!validate() || submit.getAttribute('aria-busy') === 'true') return;
-    const format = form.elements.format.value;
-    const file = `performance-dashboard-${EXPORT_RANGE[form.elements.period.value]}.${format}`;
-
-    submit.setAttribute('aria-busy', 'true');
-    submit.innerHTML = '<span class="btn__spinner" aria-hidden="true"></span>Exporting…';
-    setTimeout(() => {
-      submit.removeAttribute('aria-busy');
-      submit.textContent = 'Export';
-      if (!modal.isConnected) return; // left the screen while exporting
-      closeModal('export-modal');
-      root.querySelector('#export-toast-file').textContent = file;
-      toast.hidden = false;
-      clearTimeout(timer);
-      timer = setTimeout(() => { toast.hidden = true; }, 6000);
-    }, 1200);
-  });
-
-  toast.querySelector('.export-toast__dismiss').addEventListener('click', () => {
-    clearTimeout(timer);
-    toast.hidden = true;
-  });
-}
-
 // ---------- Recent leads ----------
 function renderRecentLeads(tbody) {
   tbody.innerHTML = leads.map((l) => {
@@ -154,7 +94,6 @@ function renderRecentLeads(tbody) {
           <div class="table__actions">
             <button class="icon-btn" type="button" aria-label="Call ${l.name}" data-row-action="call"><span class="icon" data-icon="phone"></span></button>
             <button class="icon-btn" type="button" aria-label="Add note for ${l.name}" data-row-action="note"><span class="icon" data-icon="comment-note"></span></button>
-            <button class="icon-btn" type="button" aria-label="Open details for ${l.name}" data-row-action="details"><span class="icon" data-icon="file-text"></span></button>
           </div>
         </td>
       </tr>`;

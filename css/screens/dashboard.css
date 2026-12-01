@@ -20,71 +20,9 @@
 .period-menu .menu__item { gap: 8px; padding: 8px 12px; border-radius: var(--radius-4); }
 .period-menu .menu__item:hover { background: var(--component-menu-option-background-hover); }
 
-/* ---------- Export report modal (132:10850) ---------- */
-.export-modal { background: var(--color-surface-overlay); }
-.export-modal__panel {
-  width: 480px; margin: 0;
-  border: 1px solid var(--color-border-default); border-radius: var(--radius-8);
-  box-shadow: var(--elevation-high);
-}
-.export-modal__header { height: 57px; padding: 0 20px; background: var(--color-surface-secondary); }
-.export-modal__title { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; }
-.export-modal__title .modal__title { flex: none; }
-.export-modal__body { display: flex; flex-direction: column; gap: 20px; padding: 20px 20px 24px; }
-.export-modal__group { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
-.export-modal__label { margin: 0; color: var(--color-text-secondary); }
-.export-modal__error { margin: 0; color: var(--component-text-field-help-text-text-error); }
-.export-modal__footer { padding: 12px 20px; background: var(--color-surface-secondary); }
-
-/* Select (Medium, 40px) — native <select> styled as the DS Select field */
-.export-select { position: relative; width: 100%; }
-.export-select__input {
-  appearance: none; -webkit-appearance: none;
-  width: 100%; height: 40px; padding: 0 40px 0 16px;
-  background: var(--component-text-field-field-background-default);
-  border: 1px solid var(--component-text-field-field-border-default); border-radius: var(--radius-8);
-  color: var(--color-text-primary); cursor: pointer;
-  transition: border-color .12s, box-shadow .12s;
-}
-.export-select__input:hover { border-color: var(--component-text-field-field-border-hover); }
-.export-select__input:focus-visible { outline: 0; border-color: var(--component-text-field-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
-.export-select__chevron { position: absolute; right: 16px; top: 12px; pointer-events: none; }
-
-/* Checkbox — Medium (20px box, B16 label) */
-.checkbox--md { align-self: flex-start; }
-.checkbox--md .checkbox__control { width: 20px; height: 24px; }
-.checkbox--md .checkbox__box { width: 20px; height: 20px; }
-.checkbox--md .checkbox__box .icon { color: var(--color-text-on-brand); }
-.checkbox--md .checkbox__box svg { opacity: 0; }
-.checkbox--md .checkbox__input:checked + .checkbox__control .checkbox__box svg { opacity: 1; }
-
-/* ---------- Report exported toast (132:11355) ---------- */
-.export-toast {
-  position: fixed; z-index: 50;
-  top: calc(var(--top-bar-height) + 16px); right: max(24px, env(safe-area-inset-right, 0px));
-  display: flex; align-items: flex-start; gap: 12px;
-  width: 400px; max-width: calc(100% - 32px);
-  padding: 16px;
-  background: var(--component-toast-positive-subtle-background);
-  border: 1px solid var(--component-toast-positive-subtle-border);
-  border-radius: var(--radius-8);
-  box-shadow: var(--elevation-high);
-  animation: export-toast-in .2s ease;
-}
-.export-toast__icon { color: var(--component-toast-positive-subtle-icon); }
-.export-toast__content { display: flex; flex-direction: column; gap: 4px; flex: 1 1 0; min-width: 0; padding-right: 32px; }
-.export-toast__title { margin: 0; color: var(--component-toast-positive-subtle-text); }
-.export-toast__message { margin: 0; color: var(--component-toast-positive-subtle-text-body); overflow-wrap: anywhere; }
-.export-toast__dismiss { position: absolute; top: 9px; right: 11px; }
-.export-toast__dismiss .icon { color: var(--component-toast-positive-subtle-icon); }
-.export-toast__dismiss:hover { background: var(--color-surface-pressed); }
-@keyframes export-toast-in { from { opacity: 0; transform: translateY(-8px); } }
-
 @media (max-width: 1100px) {
   .dashboard__overview { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .dashboard__kpi-grid { grid-template-columns: 1fr; }
-  .export-modal__title > span { display: none; }
-  .export-toast { left: 16px; right: 16px; width: auto; max-width: none; }
 }

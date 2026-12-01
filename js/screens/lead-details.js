@@ -435,6 +435,9 @@ function initHistory(root, $) {
 function initFeedback(root, $, profile, menuHost, history, setStatus) {
   const btn = $('#ld-update-feedback');
   const comment = $('#ld-comment');
+  const time = $('#ld-fu-time');
+  const syncTime = () => time.closest('.ld-date').classList.toggle('is-empty', !time.value);
+  time.addEventListener('input', syncTime);
   const sync = () => { btn.disabled = !sub.value; btn.classList.toggle('btn--primary', Boolean(sub.value)); btn.classList.toggle('btn--secondary', !sub.value); };
 
   const fb = createSelect(menuHost, $('#ld-fb'), {
@@ -449,13 +452,15 @@ function initFeedback(root, $, profile, menuHost, history, setStatus) {
     const opt = feedbackOption(fb.value);
     let followUp = '—';
     if (fb.value === 'followUp') {
-      const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(11, 0, 0, 0);
+      const [hh, mm] = (time.value || '11:00').split(':').map(Number);
+      const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(hh, mm, 0, 0);
       followUp = fmtDateTime(d);
     }
     history.addDisposition({ name: ME.name, type: ME.type, feedback: fb.value, sub: sub.value, followUp, comment: comment.value.trim(), createdAt: fmtDateTime(new Date()) });
     setStatus(fb.value);
     sub.set('', { silent: true });
     comment.value = '';
+    time.value = ''; syncTime();
     sync();
     showToastCard({ title: 'Feedback updated', message: `${opt.label} · logged to Dispositions`, tone: 'positive' });
   });

@@ -117,5 +117,4 @@ export default function initAppointments(root) {
     },
   });
 
-  root.querySelector('#ap-export').addEventListener('click', () => showToast(`Exporting ${list.visible().length} appointments…`));
 }

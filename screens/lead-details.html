@@ -37,8 +37,7 @@
 
       <div class="ld-sections">
         <!-- Personal details -->
-        <section class="ld-section" aria-labelledby="ld-sec-personal">
-          <h3 class="ld-section__title a14" id="ld-sec-personal">Personal details</h3>
+        <section class="ld-section" aria-label="Personal details">
           <div class="ld-grid">
             <div class="ld-field" data-field="fullName">
               <label class="ld-label l12" for="ld-fullName">Full name (as per PAN)<span class="ld-label__req">*</span><span class="ld-label__dot" aria-hidden="true"></span></label>
@@ -89,11 +88,8 @@
           </div>
         </section>
 
-        <hr class="ld-divider">
-
         <!-- Employment & income -->
-        <section class="ld-section" aria-labelledby="ld-sec-employment">
-          <h3 class="ld-section__title a14" id="ld-sec-employment">Employment &amp; income</h3>
+        <section class="ld-section" aria-label="Employment &amp; income">
           <div class="ld-grid ld-grid--employment">
             <div class="ld-field" data-field="occupation">
               <span class="ld-label l12" id="ld-occupation-label">Occupation<span class="ld-label__dot" aria-hidden="true"></span></span>
@@ -129,11 +125,8 @@
           </div>
         </section>
 
-        <hr class="ld-divider">
-
         <!-- Loan & location -->
-        <section class="ld-section" aria-labelledby="ld-sec-loan">
-          <h3 class="ld-section__title a14" id="ld-sec-loan">Loan &amp; location</h3>
+        <section class="ld-section" aria-label="Loan &amp; location">
           <div class="ld-grid">
             <div class="ld-field" data-field="loanAmount">
               <label class="ld-label l12" for="ld-loanAmount">Loan amount<span class="ld-label__req">*</span><span class="ld-label__dot" aria-hidden="true"></span></label>
@@ -185,6 +178,10 @@
         <div class="ld-field" data-field="subFeedback">
           <span class="ld-label l12" id="ld-subfb-label">Sub-feedback</span>
           <button class="tf__field ld-select" type="button" id="ld-subfb" data-select="subFeedback" data-placeholder="Select sub-feedback" aria-labelledby="ld-subfb-label"><span class="ld-select__value"></span><span class="icon" data-icon="chevron-down"></span></button>
+        </div>
+        <div class="ld-field ld-feedback__time" data-field="followUpTime">
+          <label class="ld-label l12" for="ld-fu-time">Time of Followup</label>
+          <div class="tf__field ld-date ld-time is-empty"><input class="tf__input" type="time" id="ld-fu-time" aria-label="Time of follow-up"><span class="icon" data-icon="clock"></span></div>
         </div>
         <div class="ld-field ld-feedback__comment" data-field="comment">
           <label class="ld-label l12" for="ld-comment">Comments</label>
