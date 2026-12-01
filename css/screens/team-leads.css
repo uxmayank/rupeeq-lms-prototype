@@ -25,16 +25,26 @@
 /* ---------- View All (Figma 201:65028): full width, no header / KPIs / side nav, Comment column ---------- */
 .app-shell:has(.team-leads--all) .side-nav { display: none; }
 .team-leads--all > .page-header, .team-leads--all .team-leads__kpis { display: none; }
+.app-shell__main:has(.team-leads--all) { padding-top: 8px; padding-bottom: 8px; }
+.team-leads--all { min-height: calc(100vh - var(--top-bar-height) - 16px); }
+.team-leads--all .team-leads__toolbar { padding: 0 0 12px; }
+.team-leads--all .team-leads__card { flex: 1 1 auto; display: flex; flex-direction: column; }
+.team-leads--all .team-leads__card .table-wrap { flex: 1 1 auto; }
+.team-leads--all .team-leads__card .pagination { margin-top: auto; }
+.team-leads--all .card__header { padding: 12px 16px; }
+.team-leads--all .team-leads__table { table-layout: fixed; }
+.team-leads--all .team-leads__table th, .team-leads--all .team-leads__table td { padding-left: 16px; padding-right: 16px; }
+.team-leads--all .team-leads__table th:last-child, .team-leads--all .team-leads__table td:last-child { width: 116px; text-align: center; }
+.team-leads--all .team-leads__table .table__actions { justify-content: center; }
 .team-leads--all [data-row-action="note"] { display: none; }
-.tl-comment-cell { min-width: 140px; }
 .tl-comment {
-  display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; padding: 0 6px 0 8px;
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; padding: 0 4px 0 8px;
   background: var(--component-text-field-field-background-default);
   border: 1px solid var(--component-text-field-field-border-default); border-radius: var(--radius-8);
   cursor: text;
 }
 .tl-comment:hover { border-color: var(--component-text-field-field-border-hover); }
-.tl-comment.is-editing { border-color: var(--component-text-field-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+.tl-comment.is-editing { border-color: var(--color-border-brand); }
 .tl-comment__input {
   flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none;
   color: var(--color-text-secondary); text-overflow: ellipsis; cursor: inherit;

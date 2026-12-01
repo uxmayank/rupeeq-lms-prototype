@@ -12,7 +12,7 @@ import { createDatePicker, formatValue, inRange, parseDate } from '../components
 const AGENTS_PREVIEW = 4;
 // Comments typed on the View All table, kept for this page load. Seeded with short dialer notes.
 const comments = new Map();
-const COMMENT_SEED = { callDisconnect: 'CD', followUp: 'Call back', converted: 'Docs collected', notInterested: 'NI', notContactable: 'VM', notEligible: 'Low CIBIL', noFeedback: '' };
+const COMMENT_SEED = { callDisconnect: 'CD', followUp: 'Call back', converted: 'Docs done', notInterested: 'NI', notContactable: 'VM', notEligible: 'Low CIBIL', noFeedback: '' };
 const defaultComment = (l) => COMMENT_SEED[l.feedback] ?? '';
 let onLeadCreated = null;
 const PRIORITY_TEXT = { high: 'High', medium: 'Medium', low: 'Low' };
@@ -136,6 +136,7 @@ export default function initTeamLeads(root, params = {}) {
     $('#tl-view-all').href = '#team-leads';
     $('#tl-view-all-label').textContent = 'Go Back';
     $('.tl-col-comment').hidden = false;
+    $('#tl-total').classList.remove('count-badge--primary'); // neutral count on View All (Figma)
   }
   const state = { applied: defaultFilters(), draft: defaultFilters(), search: '', sort: 'newest', dateValue: null, page: 1, size: 10, agentsExpanded: false };
 
@@ -172,7 +173,7 @@ export default function initTeamLeads(root, params = {}) {
   function commentCell(l) {
     const text = comments.has(l.id) ? comments.get(l.id) : defaultComment(l);
     return `<td class="tl-comment-cell"><div class="tl-comment">
-      <input class="tl-comment__input b14" type="text" value="${esc(text)}" placeholder="Add comment" maxlength="80" readonly aria-label="Comment for ${esc(l.name)}" data-comment="${l.id}">
+      <input class="tl-comment__input b14" type="text" value="${esc(text)}" placeholder="Add note" maxlength="80" readonly aria-label="Comment for ${esc(l.name)}" data-comment="${l.id}">
       <button class="tl-comment__btn" type="button" data-comment-btn aria-label="Edit comment"><span class="icon icon--16" data-icon="edit"></span></button>
     </div></td>`;
   }
