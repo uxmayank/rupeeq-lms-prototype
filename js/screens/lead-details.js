@@ -674,19 +674,25 @@ function initBankApplications(root, $, menuHost, history) {
   // ----- add bank modal -----
   const form = $('#ld-add-bank-form');
   const bankSel = createSelect(menuHost, form.querySelector('[data-select="bank"]'), {
-    options: BANKS.map((b) => b.name), overModal: true, onChange: () => setError(form.querySelector('[data-field="bank"]'), ''),
+    options: BANKS.map((b) => b.name), overModal: true, onChange: () => { setError(form.querySelector('[data-field="bank"]'), ''); syncAddSubmit(); },
   });
   const schemeSel = createSelect(menuHost, form.querySelector('[data-select="scheme"]'), {
-    options: SCHEMES, overModal: true, onChange: () => setError(form.querySelector('[data-field="scheme"]'), ''),
+    options: SCHEMES, overModal: true, onChange: () => { setError(form.querySelector('[data-field="scheme"]'), ''); syncAddSubmit(); },
   });
   const loanType = createRadioGroup($('#ld-ab-types'), LOAN_TYPES, LOAN_TYPES[0], { itemClass: 'ld-option', icon: 'check' });
   const appNo = $('#ld-ab-appno');
   const amount = $('#ld-ab-amount');
+  // Add Bank Application stays disabled until bank, scheme, application no. and amount are all filled
+  const addSubmit = form.querySelector('.ld-modal__confirm');
+  function syncAddSubmit() {
+    addSubmit.disabled = !(bankSel.value && schemeSel.value && appNo.value.trim() && amount.value.replace(/\D/g, ''));
+  }
 
   form.addEventListener('input', (e) => {
     if (e.target === appNo) appNo.value = appNo.value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
     if (e.target === amount) amount.value = fmtNum(amount.value.replace(/\D/g, '').slice(0, 9));
     setError(e.target.closest('.ld-field'), '');
+    syncAddSubmit();
   });
 
   function resetAddForm() {
@@ -696,12 +702,14 @@ function initBankApplications(root, $, menuHost, history) {
     appNo.value = '';
     amount.value = '';
     form.querySelectorAll('.ld-field').forEach((f) => setError(f, ''));
+    syncAddSubmit();
   }
 
   $('#ld-add-bank').addEventListener('click', () => { resetAddForm(); openModal('ld-add-bank-modal'); });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (addSubmit.disabled) return;
     const amt = amount.value.replace(/\D/g, '');
     const no = appNo.value.trim();
     const checks = {
