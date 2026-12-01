@@ -2,10 +2,12 @@
 import { stbLeads, STB_STATUS, STB_PRODUCTS, STB_BANKS, STB_AGENTS } from '../data/team-stb.js';
 import { createListView, emptyRow, inr, parseDay, esc } from '../components/stb-list.js';
 import { showToast } from '../components/toast.js';
+import { initViewAll } from '../components/view-all.js';
 
 const all = (label) => ({ value: 'all', label });
 
-export default function init(root) {
+export default function init(root, params = {}) {
+  initViewAll(root, 'team-stb', params);
   const data = stbLeads.map((l) => ({ ...l }));
   const tbody = root.querySelector('#stb-rows');
   const set = (sel, val) => { const el = root.querySelector(sel); if (el) el.textContent = val; };

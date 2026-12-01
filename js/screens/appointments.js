@@ -4,6 +4,7 @@ import { showToast } from '../components/toast.js';
 import { createLeadList, rowActions, formatINR } from '../components/lead-list.js';
 import { createFilterPanel, countActive } from '../components/filter-panel.js';
 import { createDatePicker, formatValue, formatDate, parseDate, inRange, TODAY, addDays, sameDay } from '../components/date-picker.js';
+import { initViewAll } from '../components/view-all.js';
 
 const toMinutes = (t) => { const [hm, ap] = t.split(' '); let [h, m] = hm.split(':').map(Number); if (ap === 'PM' && h !== 12) h += 12; if (ap === 'AM' && h === 12) h = 0; return h * 60 + m; };
 const when = (r) => parseDate(r.date).getTime() + toMinutes(r.time) * 60000;
@@ -21,7 +22,8 @@ function dayBucket(r) {
   return d > TODAY ? 'later' : 'past';
 }
 
-export default function initAppointments(root) {
+export default function initAppointments(root, params = {}) {
+  initViewAll(root, 'appointments', params);
   const rows = appointments.map((a) => ({ ...a }));
   let filters = { status: [], agent: [], occupation: [], day: [] };
   let dateValue = null; // all dates — nothing filtered when the page opens

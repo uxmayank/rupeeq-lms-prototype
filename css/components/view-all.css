@@ -1,0 +1,14 @@
+/* View All mode for list pages — js/components/view-all.js. Figma: My Team Leads - Loans View All (201:65028):
+   full width (no side nav), no page header or KPI cards, table card fills the screen with pagination at the bottom. */
+.view-all-link { flex: none; margin-left: auto; }
+.app-shell:has(.is-view-all) .side-nav { display: none; }
+.app-shell__main:has(.is-view-all) { padding-top: 8px; padding-bottom: 8px; }
+.is-view-all { display: flex; flex-direction: column; min-height: calc(100vh - var(--top-bar-height) - 16px); }
+.is-view-all > .page-header,
+.is-view-all > .kpi-row,
+.is-view-all > .stb-kpis { display: none; }
+.is-view-all > .list-toolbar, .is-view-all > .stb-toolbar { padding-top: 0; margin-top: 0; }
+.is-view-all > section.card { flex: 1 1 auto; display: flex; flex-direction: column; }
+.is-view-all > section.card > .table-wrap { flex: 1 1 auto; }
+.is-view-all > section.card > .pagination,
+.is-view-all > section.card > .stb-pagination { margin-top: auto; }

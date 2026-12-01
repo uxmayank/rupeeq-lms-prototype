@@ -81,6 +81,7 @@ Rules:
 - Icons: `<span class="icon" data-icon="bell"></span>` — inlined from `assets/icons/bell.svg`, coloured with CSS `color`.
 - Dropdowns: trigger `data-popover="panel-id"`, panel `<div class="popover" id="panel-id" hidden>`.
 - Modals: `data-modal-open="id"` / `data-modal-close`, or `openModal(id)`.
+- View All: list pages call `initViewAll(root, route, params)` (js/components/view-all.js) — adds "View All →" to the table card; `#<route>?view=all` hides side nav, page header and KPIs ("Go Back" returns).
 - Feature modals: any element with `data-feature="create-lead"`, `"call-analysis"` or `"obligation-sheet"`.
 
 ## Adding a screen

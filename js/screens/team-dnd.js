@@ -4,6 +4,7 @@ import { dndLeads, DND_SUB_FEEDBACK, DND_AGENTS } from '../data/team-dnd.js';
 import { STB_PRODUCTS } from '../data/team-stb.js';
 import { createListView, emptyRow, inr, parseDay, esc } from '../components/stb-list.js';
 import { showToast } from '../components/toast.js';
+import { initViewAll } from '../components/view-all.js';
 
 const all = (label) => ({ value: 'all', label });
 const stamp = (r) => {
@@ -14,7 +15,8 @@ const stamp = (r) => {
   return parseDay(r.markedOn).getTime() + (h * 60 + m) * 60000;
 };
 
-export default function init(root) {
+export default function init(root, params = {}) {
+  initViewAll(root, 'team-dnd', params);
   const data = dndLeads.map((l) => ({ ...l }));
 
   const tbody = root.querySelector('#dnd-rows');
