@@ -42,9 +42,8 @@
 .stb-chips__clear { padding: 0 4px; border: 0; background: none; color: var(--color-text-primary); cursor: pointer; border-radius: var(--radius-4); }
 .stb-chips__clear:hover { text-decoration: underline; }
 
-/* KPI row — three Small KPI cards, 1px apart */
-.stb-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; }
-.stb-kpis .kpi { min-height: 0; }
+/* KPI row — three Small KPI cards in a .kpi-strip */
+.stb-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* Menu item with a caption line (date presets) */
 .stb-page .menu__label { margin: 0; }
@@ -118,7 +117,7 @@
 .stb-error { margin: 0; color: var(--component-text-field-help-text-text-error); }
 
 @media (max-width: 1100px) {
-  .stb-kpis { grid-template-columns: 1fr; gap: 8px; }
+  .stb-kpis { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .stb-search { width: 100%; }

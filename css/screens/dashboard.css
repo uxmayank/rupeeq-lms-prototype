@@ -2,7 +2,7 @@
 .dashboard > .page-header { margin-bottom: -12px; }
 
 .dashboard__overview { display: grid; grid-template-columns: minmax(0, 598fr) minmax(0, 550fr); gap: 8px; align-items: stretch; }
-.dashboard__kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dashboard__kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .dashboard__kpi-link { color: inherit; text-decoration: none; transition: border-color .12s, box-shadow .12s; }
 .dashboard__kpi-link:hover { border-color: var(--component-text-field-field-border-hover); box-shadow: var(--elevation-mid); }
 .dashboard__chart { min-height: 408px; }

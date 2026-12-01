@@ -18,8 +18,7 @@
 .list-filters__clear:hover { text-decoration: underline; }
 
 /* KPI row — five Small KPI cards */
-.kpi-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin-bottom: 4px; }
-.kpi-row .kpi { min-height: 106px; }
+.kpi-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 4px; }
 
 /* Leads table */
 .table--list { table-layout: fixed; min-width: 1100px; }
@@ -35,7 +34,7 @@
 .sort-menu { min-width: 280px; }
 
 @media (max-width: 1100px) {
-  .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
   .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }

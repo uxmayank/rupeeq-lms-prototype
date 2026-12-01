@@ -48,7 +48,7 @@ export default function init(root, params = {}) {
       const approved = filtered.filter((r) => r.approvedAmt);
       const disbursed = filtered.filter((r) => r.disbursedAmt);
       const sum = (list, key) => list.reduce((t, r) => t + r[key], 0);
-      const leadsWord = (n) => `${n} ${n === 1 ? 'lead' : 'leads'} · This period`;
+      const leadsWord = (n) => `${n} ${n === 1 ? 'lead' : 'leads'}`;
       set('[data-kpi="approved"]', inr(sum(approved, 'approvedAmt')));
       set('[data-kpi="approved-caption"]', leadsWord(approved.length));
       set('[data-kpi="disbursed"]', inr(sum(disbursed, 'disbursedAmt')));

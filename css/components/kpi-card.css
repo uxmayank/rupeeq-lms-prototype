@@ -14,6 +14,15 @@
 .kpi__value-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .kpi__value { margin: 0; color: var(--component-kpi-card-value-text); font-variant-numeric: tabular-nums; }
 
+/* KPI strip — Small cards joined in one bordered strip, split by 2px gaps. Figma: KPI cards (193:41840).
+   Add .kpi-strip to the grid that holds the cards; the page sets the columns. */
+.kpi-strip {
+  display: grid; gap: 2px;
+  border: 1px solid var(--component-kpi-card-border); border-radius: var(--radius-8); overflow: hidden;
+  background: var(--color-surface-page);
+}
+.kpi-strip > .kpi { min-height: 0; border: 0; border-radius: 0; }
+
 .kpi--lg { gap: 16px; padding: 24px; }
 .kpi__divider { height: 1px; background: var(--component-kpi-card-divider-background); }
 .kpi__breakdown { display: flex; flex-direction: column; gap: 16px; }

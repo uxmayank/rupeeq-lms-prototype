@@ -11,12 +11,7 @@
 .team-leads__chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .team-leads__clear { font-size: 14px; line-height: 20px; color: var(--color-text-primary); padding: 4px; }
 
-.team-leads__kpis {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin-bottom: 4px;
-  border: 1px solid var(--component-kpi-card-border); border-radius: var(--radius-8); overflow: hidden;
-  background: var(--color-surface-page);
-}
-.team-leads__kpis .kpi { min-height: 0; border: 0; border-radius: 0; }
+.team-leads__kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 4px; }
 
 .team-leads__table td { height: 64px; }
 .team-leads__table td:last-child, .team-leads__table th:last-child { width: 1%; }
