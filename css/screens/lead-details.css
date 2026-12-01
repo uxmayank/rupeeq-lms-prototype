@@ -182,10 +182,9 @@
   transition: background-color .15s, color .15s;
 }
 .ld-step:first-child { padding-left: 0; }
-/* Hover (Figma: Stage row 242:19389 › Step / Underwriting): brand-subtle pill, B14 label in text-secondary */
-.ld-step:hover:not(.is-current) { background: var(--color-surface-brand-subtle); color: var(--color-text-secondary); font-size: 14px; line-height: 20px; }
+/* Hover (Figma: Stage row 242:19389): colour only — brand-subtle pill, text-secondary label, same size */
+.ld-step:hover:not(.is-current) { background: var(--color-surface-brand-subtle); color: var(--color-text-secondary); }
 .ld-step.is-done:hover { color: var(--color-text-primary); }
-.ld-step:first-child:hover:not(.is-current) { padding-left: 10px; }
 .ld-stage.is-closed .ld-step:hover { opacity: 1; }
 .ld-step__dot {
   display: flex; align-items: center; justify-content: center; flex: none;
