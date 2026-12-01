@@ -157,17 +157,14 @@ export default function initTeamLeads(root, params = {}) {
     const disbursed = list.filter((l) => l.disbursed);
     const upcoming = list.filter((l) => l.followUpDue).length;
     const missed = list.filter((l) => l.missedFollowUp).length;
-    const when = state.dateValue ? formatValue(state.dateValue) : 'All dates';
     const set = (k, v) => { const el = root.querySelector(`[data-kpi="${k}"]`); if (el) el.textContent = v; };
-    const leadsText = (n) => `${n} lead${n === 1 ? '' : 's'} · ${when}`;
+    const leadsText = (n) => `${n} lead${n === 1 ? '' : 's'}`;
     set('approved', rupees(approved.reduce((s, l) => s + l.approved, 0)));
     set('approved-caption', leadsText(approved.length));
     set('disbursed', rupees(disbursed.reduce((s, l) => s + l.disbursed, 0)));
     set('disbursed-caption', leadsText(disbursed.length));
     set('upcoming', upcoming);
-    set('upcoming-caption', upcoming ? `Scheduled · ${when}` : 'None scheduled today');
     set('missed', missed);
-    set('missed-caption', missed ? 'Needs a call back' : 'All caught up today');
   }
 
   function commentCell(l) {
