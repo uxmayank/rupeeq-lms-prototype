@@ -2,9 +2,9 @@
 
 Clickable prototype of the RupeeQ LMS web app, built screen by screen from the Figma file **Final Screens**.
 
-**Live:** https://uxmayank.github.io/rupeeq-lms-prototype/ — sign in with username `rpq_tl_3` and password `Anurag@123`.
+**Live:** https://uxmayank.github.io/rupeeq-lms-prototype/ — sign in with any work email and any password (e.g. name@rupeeq.com / anything).
 
-Inner pages redirect to the login page until you sign in. "Keep me signed in" remembers the session across browser restarts; otherwise it lasts until the tab closes. This is a front-end prototype, so the check runs in the browser and is not real security.
+Inner pages redirect to the login page until you sign in. "Keep me logged in" remembers the session across browser restarts; otherwise it lasts until the tab closes. This is a front-end prototype with no real accounts; nothing you type is sent anywhere.
 
 ## Structure
 
@@ -43,7 +43,7 @@ deploy.sh                  Commit + push to GitHub Pages
 
 | Route | Screen | Figma node |
 | --- | --- | --- |
-| `#login` | Login | 134:36959 |
+| `#login` | Login (work email) | 273:20635 |
 | `#dashboard` | Performance Dashboard (+ calendar date range picker) | 192:37427, 132:10497 |
 | `#team-leads` | My Team Leads (+ filter popover) | 111:9519, 111:10195 … 111:10510 |
 | `#lead-details?id=…` | Lead Details (+ bank application, add bank, delete, toast) | 117:20623, 134:36213, 134:36182, 134:36498, 117:20809 |

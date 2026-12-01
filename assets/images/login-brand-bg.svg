@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="714" height="900" viewBox="0 0 714 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Login brand panel background · Figma: Login - LMS (273:20635) › brand-panel: gradient + two blurred orbs -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0.141" stop-color="#140A33"/>
+      <stop offset="0.536" stop-color="#2A1170"/>
+      <stop offset="0.859" stop-color="#4C1DB5"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="80"/></filter>
+  </defs>
+  <rect width="714" height="900" fill="url(#bg)"/>
+  <circle cx="686" cy="152" r="260" fill="#C084FC" fill-opacity="0.32" filter="url(#blur)"/>
+  <circle cx="160" cy="670" r="310" fill="#7C3AED" fill-opacity="0.85" filter="url(#blur)"/>
+</svg>

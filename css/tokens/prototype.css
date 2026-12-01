@@ -85,6 +85,11 @@
   --component-data-series-track: var(--color-surface-disabled);
   --component-data-series-short: var(--color-text-brand-subtle);
 
+  /* Login headline accent ("effortlessly.") gradient */
+  --component-login-accent-start: var(--color-surface-brand-subtle-pressed);
+  --component-login-accent-mid: var(--color-border-brand-subtle);
+  --component-login-accent-end: var(--color-border-success-subtle);
+
   /* Form action bar (lead details) */
   --component-form-action-bar-background: var(--color-surface-primary);
   --component-form-action-bar-border: var(--color-border-subtle);
