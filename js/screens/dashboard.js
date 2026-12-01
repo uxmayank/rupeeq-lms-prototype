@@ -1,68 +1,85 @@
-// Screen: Performance Dashboard — period switch, KPI values, approvals chart, recent leads.
+// Screen: Performance Dashboard — date range (calendar picker), KPI values, approvals chart, recent leads.
 import { leads, FEEDBACK } from '../data/leads.js';
 import { TEAM_LEADERS, TEAM_PERFORMANCE } from '../data/team-performance.js';
 import { createBarChart } from '../components/bar-chart.js';
 import { showToast } from '../components/toast.js';
+import { createDatePicker, formatValue, resolveValue, TODAY } from '../components/date-picker.js';
 
-// Example figures per period
+// Example figures per base period. A picked date range uses the closest base period, scaled by its length.
 const PERIODS = {
-  Daily:     { disbursed: '₹4,82,000',   approvedLabel: 'Approved · 1 loan',   disbursedLabel: 'Disbursed · 1 loan',   caption: '1 loan',   followUps: 57,   appointments: 15,   bank: 1,  missed: 0 },
-  Weekly:    { disbursed: '₹24,09,644',  approvedLabel: 'Approved · 5 loans',  disbursedLabel: 'Disbursed · 4 loans',  caption: '4 loans',  followUps: 401,  appointments: 105,  bank: 5,  missed: 0 },
-  Monthly:   { disbursed: '₹96,40,250',  approvedLabel: 'Approved · 21 loans', disbursedLabel: 'Disbursed · 18 loans', caption: '18 loans', followUps: 1642, appointments: 418,  bank: 19, missed: 3 },
-  Quarterly: { disbursed: '₹2,71,85,900', approvedLabel: 'Approved · 58 loans', disbursedLabel: 'Disbursed · 52 loans', caption: '52 loans', followUps: 4815, appointments: 1236, bank: 54, missed: 11 },
+  Daily:     { days: 1,  amount: 482000,   approvedLoans: 1,  disbursedLoans: 1,  followUps: 57,   appointments: 15,   bank: 1,  missed: 0 },
+  Weekly:    { days: 7,  amount: 2409644,  approvedLoans: 5,  disbursedLoans: 4,  followUps: 401,  appointments: 105,  bank: 5,  missed: 0 },
+  Monthly:   { days: 27, amount: 9640250,  approvedLoans: 21, disbursedLoans: 18, followUps: 1642, appointments: 418,  bank: 19, missed: 3 },
+  Quarterly: { days: 58, amount: 27185900, approvedLoans: 58, disbursedLoans: 52, followUps: 4815, appointments: 1236, bank: 54, missed: 11 },
 };
+// Presets map straight onto a base period; anything else is a custom range.
+const PRESET_PERIOD = { today: 'Daily', yesterday: 'Daily', last7: 'Weekly', thisWeek: 'Weekly', thisMonth: 'Monthly', thisQuarter: 'Quarterly' };
+const DEFAULT_RANGE = { preset: 'thisWeek' };
 
 export default function initDashboard(root) {
   renderRecentLeads(root.querySelector('#recent-leads'));
   initChart(root);
-  initPeriodMenu(root);
+  initDateRange(root);
 }
 
-// ---------- Period ----------
-function initPeriodMenu(root) {
-  const menu = root.querySelector('#period-menu');
+const inr = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/** { period, scale } for a picked range: which base figures to use and how much to scale them. */
+function figuresFor(value) {
+  if (PRESET_PERIOD[value.preset]) return { period: PRESET_PERIOD[value.preset], scale: 1 };
+  const { from, to } = resolveValue(value);
+  const end = to > TODAY ? TODAY : to;
+  const days = from > TODAY ? 0 : Math.round((end - from) / 86400000) + 1;
+  const period = days <= 1 ? 'Daily' : days <= 14 ? 'Weekly' : days <= 40 ? 'Monthly' : 'Quarterly';
+  return { period, scale: days / PERIODS[period].days };
+}
+
+// ---------- Date range ----------
+function initDateRange(root) {
+  const panel = root.querySelector('#period-picker');
   const scrim = root.querySelector('#period-scrim');
-  menu.addEventListener('popover:open', () => { scrim.hidden = false; });
-  menu.addEventListener('popover:close', () => { scrim.hidden = true; });
-
-  root.querySelectorAll('[data-period]').forEach((item) => {
-    item.addEventListener('click', () => {
-      if (item.dataset.period === 'Custom') {
-        showToast('Custom date ranges aren’t designed yet.');
-        return;
-      }
-      setPeriod(root, item.dataset.period);
-    });
+  const label = root.querySelector('#period-label');
+  panel.addEventListener('popover:open', () => { scrim.hidden = false; });
+  panel.addEventListener('popover:close', () => { scrim.hidden = true; });
+  createDatePicker(panel, {
+    presets: ['today', 'yesterday', 'last7', 'thisWeek', 'thisMonth', 'thisQuarter', 'custom'],
+    value: DEFAULT_RANGE,
+    onApply: (value) => setRange(root, value),
   });
+  label.textContent = formatValue(DEFAULT_RANGE);
 }
 
-function setPeriod(root, period) {
+function setRange(root, value) {
+  const { period, scale } = figuresFor(value);
   const p = PERIODS[period];
-  root.querySelector('.dashboard').dataset.currentPeriod = period;
-  root.querySelector('#period-label').textContent = period;
-  root.querySelectorAll('[data-period]').forEach((i) => i.setAttribute('aria-checked', String(i.dataset.period === period)));
+  const n = (x) => Math.round(x * scale);
+  const amount = p.amount * scale;
+  const approved = n(p.approvedLoans), disbursed = n(p.disbursedLoans);
+  root.querySelector('#period-label').textContent = formatValue(value);
   const set = (key, val) => { const el = root.querySelector(`[data-kpi="${key}"]`); if (el) el.textContent = val; };
-  set('disbursed', p.disbursed);
-  set('approved', p.disbursed);
-  set('disbursed-row', p.disbursed);
-  set('approved-label', p.approvedLabel);
-  set('disbursed-label', p.disbursedLabel);
-  set('disbursed-caption', p.caption);
-  set('follow-ups', p.followUps.toLocaleString('en-IN'));
-  set('appointments', p.appointments.toLocaleString('en-IN'));
-  set('bank-added', p.bank);
-  set('missed', p.missed);
-  root.dispatchEvent(new CustomEvent('dashboard:period', { detail: { period } }));
+  set('disbursed', inr(amount));
+  set('approved', inr(amount));
+  set('disbursed-row', inr(amount));
+  set('approved-label', `Approved · ${plural(approved, 'loan')}`);
+  set('disbursed-label', `Disbursed · ${plural(disbursed, 'loan')}`);
+  set('disbursed-caption', plural(disbursed, 'loan'));
+  set('follow-ups', n(p.followUps).toLocaleString('en-IN'));
+  set('appointments', n(p.appointments).toLocaleString('en-IN'));
+  set('bank-added', n(p.bank));
+  set('missed', n(p.missed));
+  root.dispatchEvent(new CustomEvent('dashboard:range', { detail: { period, scale, label: formatValue(value) } }));
 }
 
 // ---------- Approvals vs disbursement chart ----------
-function chartData(period) {
+function chartData(period, scale = 1, label) {
   const d = TEAM_PERFORMANCE[period];
+  const round = (v) => Math.round(v * scale * 10) / 10;
   return {
-    subtitle: d.subtitle,
+    subtitle: label ? `By team leader · ${label}` : d.subtitle,
     series: [
-      { name: 'Approval amount', values: d.approved },
-      { name: 'Disbursement amount', values: d.disbursed },
+      { name: 'Approval amount', values: d.approved.map(round) },
+      { name: 'Disbursement amount', values: d.disbursed.map(round) },
     ],
   };
 }
@@ -73,7 +90,7 @@ function initChart(root) {
     categories: TEAM_LEADERS,
     ...chartData('Weekly'),
   });
-  root.addEventListener('dashboard:period', (e) => chart.update(chartData(e.detail.period)));
+  root.addEventListener('dashboard:range', (e) => chart.update(chartData(e.detail.period, e.detail.scale, e.detail.label)));
 }
 
 // ---------- Recent leads ----------

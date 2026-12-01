@@ -40,6 +40,7 @@ export const PRESETS = {
   last7:     { label: 'Last 7 days',  range: () => [addDays(TODAY, -6), TODAY] },
   thisWeek:  { label: 'This week',    range: () => [mondayOf(TODAY), addDays(mondayOf(TODAY), 6)] },
   thisMonth: { label: 'This month',   range: () => [new Date(TODAY.getFullYear(), TODAY.getMonth(), 1), new Date(TODAY.getFullYear(), TODAY.getMonth() + 1, 0)] },
+  thisQuarter: { label: 'This quarter', range: () => [new Date(TODAY.getFullYear(), Math.floor(TODAY.getMonth() / 3) * 3, 1), new Date(TODAY.getFullYear(), Math.floor(TODAY.getMonth() / 3) * 3 + 3, 0)] },
   overdue:   { label: 'Overdue',      range: () => [null, addDays(TODAY, -1)] },
   custom:    { label: 'Custom range' },
 };

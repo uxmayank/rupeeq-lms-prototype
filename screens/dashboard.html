@@ -6,21 +6,15 @@
       <p class="page-header__subtitle b12">Real-time team leaderboard: approvals and disbursement metrics</p>
     </div>
     <div class="page-header__actions">
-      <button class="btn btn--secondary dashboard__period" type="button" id="period-trigger" data-popover="period-menu" aria-expanded="false" aria-haspopup="menu">
-        <span id="period-label">Weekly</span><span class="icon" data-icon="chevron-down"></span>
+      <button class="btn btn--secondary dashboard__period" type="button" id="period-trigger" data-popover="period-picker" aria-expanded="false" aria-haspopup="dialog">
+        <span id="period-label">This week</span><span class="icon" data-icon="chevron-down"></span>
       </button>
     </div>
   </header>
 
-  <!-- Period menu · Figma: Performance Dashboard / Period menu open (132:10497) -->
+  <!-- Date range · calendar date picker (same as Appointments / My Team Leads); scrim from Period menu open (132:10497) -->
   <div class="dashboard__scrim" id="period-scrim" hidden></div>
-  <div class="popover menu period-menu" id="period-menu" role="menu" aria-label="Period" data-align="end" hidden>
-    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-period="Daily">Daily<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-    <button class="menu__item" type="button" role="menuitemradio" aria-checked="true" data-period="Weekly">Weekly<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-period="Monthly">Monthly<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-period="Quarterly">Quarterly<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-    <button class="menu__item" type="button" role="menuitemradio" aria-checked="false" data-period="Custom">Custom range<span class="icon icon--16 menu__check" data-icon="check"></span></button>
-  </div>
+  <div class="popover date-popover" id="period-picker" role="dialog" aria-label="Dashboard date range" data-align="end" hidden></div>
 
   <!-- Overview row: hero KPI + 2×2 KPI grid -->
   <section class="dashboard__overview">
