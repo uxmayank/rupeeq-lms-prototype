@@ -45,7 +45,7 @@ deploy.sh                  Commit + push to GitHub Pages
 | --- | --- | --- |
 | `#login` | Login (work email) | 273:20635 |
 | `#dashboard` | Performance Dashboard (+ calendar date range picker) | 192:37427, 132:10497 |
-| `#team-leads` | My Team Leads (+ filter popover) | 111:9519, 111:10195 … 111:10510 |
+| `#team-leads` | My Team Leads (+ filter popover; `?view=all` = full-width View All with comments) | 111:9519, 111:10195 … 111:10510, 201:65028 |
 | `#lead-details?id=…` | Lead Details (+ bank application, add bank, delete, toast) | 117:20623, 134:36213, 134:36182, 134:36498, 117:20809 |
 | `#appointments` | Appointments (+ action / agent menus) | 117:21112, 124:2947, 124:3492 |
 | `#follow-ups` | Follow ups (+ sort, filter, date) | 126:4270, 128:4929, 128:5249, 128:5591 |

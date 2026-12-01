@@ -22,6 +22,29 @@
 .team-leads__empty p { margin: 0; }
 .team-leads__empty .h16 { color: var(--color-text-primary); }
 
+/* ---------- View All (Figma 201:65028): full width, no header / KPIs / side nav, Comment column ---------- */
+.app-shell:has(.team-leads--all) .side-nav { display: none; }
+.team-leads--all > .page-header, .team-leads--all .team-leads__kpis { display: none; }
+.team-leads--all [data-row-action="note"] { display: none; }
+.tl-comment-cell { min-width: 140px; }
+.tl-comment {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; padding: 0 6px 0 8px;
+  background: var(--component-text-field-field-background-default);
+  border: 1px solid var(--component-text-field-field-border-default); border-radius: var(--radius-8);
+  cursor: text;
+}
+.tl-comment:hover { border-color: var(--component-text-field-field-border-hover); }
+.tl-comment.is-editing { border-color: var(--component-text-field-field-border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+.tl-comment__input {
+  flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none;
+  color: var(--color-text-secondary); text-overflow: ellipsis; cursor: inherit;
+}
+.tl-comment.is-editing .tl-comment__input { color: var(--color-text-primary); }
+.tl-comment__input::placeholder { color: var(--component-text-field-placeholder-text-default); }
+.tl-comment__btn { display: grid; place-items: center; flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--radius-4); background: none; color: var(--color-icons-secondary); cursor: pointer; }
+.tl-comment__btn:hover { background: var(--color-surface-pressed); }
+.tl-comment__btn .icon { color: inherit; }
+
 @media (max-width: 1100px) {
   .team-leads__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -5,10 +5,15 @@ import {
 } from '../data/team-leads.js';
 import { showToast } from '../components/toast.js';
 import { navigate } from '../app.js';
+import { setIcon } from '../components/icons.js';
 import { initAccordions } from '../components/accordion.js';
 import { createDatePicker, formatValue, inRange, parseDate } from '../components/date-picker.js';
 
 const AGENTS_PREVIEW = 4;
+// Comments typed on the View All table, kept for this page load. Seeded with short dialer notes.
+const comments = new Map();
+const COMMENT_SEED = { callDisconnect: 'CD', followUp: 'Call back', converted: 'Docs collected', notInterested: 'NI', notContactable: 'VM', notEligible: 'Low CIBIL', noFeedback: '' };
+const defaultComment = (l) => COMMENT_SEED[l.feedback] ?? '';
 let onLeadCreated = null;
 const PRIORITY_TEXT = { high: 'High', medium: 'Medium', low: 'Low' };
 const APPOINTMENT_TEXT = { booked: 'Appointment booked', notBooked: 'Appointment not booked' };
@@ -122,8 +127,16 @@ function chips(f) {
 
 // ---------- Screen ----------
 
-export default function initTeamLeads(root) {
+export default function initTeamLeads(root, params = {}) {
   const $ = (sel) => root.querySelector(sel);
+  // View All: full-width table with a Comment column (Figma 201:65028). Header, KPIs and side nav are hidden by CSS.
+  const viewAll = params.view === 'all';
+  if (viewAll) {
+    $('.team-leads').classList.add('team-leads--all');
+    $('#tl-view-all').href = '#team-leads';
+    $('#tl-view-all-label').textContent = 'Go Back';
+    $('.tl-col-comment').hidden = false;
+  }
   const state = { applied: defaultFilters(), draft: defaultFilters(), search: '', sort: 'newest', dateValue: null, page: 1, size: 10, agentsExpanded: false };
 
   const panel = $('#tl-filter');
@@ -156,6 +169,14 @@ export default function initTeamLeads(root) {
     set('missed-caption', missed ? 'Needs a call back' : 'All caught up today');
   }
 
+  function commentCell(l) {
+    const text = comments.has(l.id) ? comments.get(l.id) : defaultComment(l);
+    return `<td class="tl-comment-cell"><div class="tl-comment">
+      <input class="tl-comment__input b14" type="text" value="${esc(text)}" placeholder="Add comment" maxlength="80" readonly aria-label="Comment for ${esc(l.name)}" data-comment="${l.id}">
+      <button class="tl-comment__btn" type="button" data-comment-btn aria-label="Edit comment"><span class="icon icon--16" data-icon="edit"></span></button>
+    </div></td>`;
+  }
+
   function renderRows(rows) {
     const total = rows.length;
     const pages = Math.max(1, Math.ceil(total / state.size));
@@ -174,6 +195,7 @@ export default function initTeamLeads(root) {
           <td><span class="cell-title">${l.occupation}</span></td>
           <td><span class="cell-title">${l.mobile}</span></td>
           <td><span class="cell-title">${l.income ? rupees(l.income) : '—'}</span></td>
+          ${viewAll ? commentCell(l) : ''}
           <td><span class="chip chip--${fb.chip}">${fb.label}</span></td>
           <td>
             <div class="table__actions">
@@ -253,6 +275,60 @@ export default function initTeamLeads(root) {
 
   // ----- Rows -----
   const tbody = $('#tl-rows');
+
+  // ----- Inline comments (View All) -----
+  function setBtn(box, editing) {
+    const btn = box.querySelector('[data-comment-btn]');
+    btn.setAttribute('aria-label', editing ? 'Clear comment' : 'Edit comment');
+    setIcon(btn.querySelector('.icon'), editing ? 'close' : 'edit');
+  }
+  function startEdit(box) {
+    const input = box.querySelector('input');
+    box.classList.add('is-editing');
+    input.readOnly = false;
+    input.dataset.before = input.value;
+    setBtn(box, true);
+    input.focus();
+    input.select();
+  }
+  function endEdit(box, save) {
+    if (!box.classList.contains('is-editing')) return;
+    const input = box.querySelector('input');
+    const next = input.value.trim();
+    if (!save) input.value = input.dataset.before;
+    else {
+      input.value = next;
+      if (next !== input.dataset.before) {
+        comments.set(input.dataset.comment, next);
+        showToast(next ? 'Comment saved.' : 'Comment removed.');
+      }
+    }
+    input.readOnly = true;
+    box.classList.remove('is-editing');
+    setBtn(box, false);
+  }
+  tbody.addEventListener('mousedown', (e) => {
+    // Clear (×) keeps focus in the field instead of blurring (which would save first)
+    if (e.target.closest('.tl-comment.is-editing [data-comment-btn]')) e.preventDefault();
+  });
+  tbody.addEventListener('click', (e) => {
+    const box = e.target.closest('.tl-comment');
+    if (!box) return;
+    e.stopImmediatePropagation(); // don't open lead details
+    if (!box.classList.contains('is-editing')) { startEdit(box); return; }
+    if (e.target.closest('[data-comment-btn]')) { const i = box.querySelector('input'); i.value = ''; i.focus(); }
+  }, true);
+  tbody.addEventListener('keydown', (e) => {
+    const box = e.target.closest('.tl-comment');
+    if (!box) return;
+    e.stopImmediatePropagation();
+    if (e.key === 'Enter') { e.preventDefault(); if (box.classList.contains('is-editing')) endEdit(box, true); else startEdit(box); }
+    if (e.key === 'Escape') { e.preventDefault(); endEdit(box, false); }
+  }, true);
+  tbody.addEventListener('focusout', (e) => {
+    const box = e.target.closest('.tl-comment');
+    if (box && !box.contains(e.relatedTarget)) endEdit(box, true);
+  });
   tbody.addEventListener('click', (e) => {
     const row = e.target.closest('tr[data-id]');
     if (!row) return;

@@ -87,11 +87,13 @@
         <h2 class="card__title h16">Personal Loans</h2>
         <span class="count-badge count-badge--primary" id="tl-total">0</span>
       </div>
+      <!-- View All → full-width table (Figma: My Team Leads - Loans View All, 201:65028); becomes "Go Back" there -->
+      <a class="btn btn--tertiary a12" id="tl-view-all" href="#team-leads?view=all"><span id="tl-view-all-label">View All</span><span class="icon icon--16" data-icon="arrow-right"></span></a>
     </header>
     <div class="table-wrap">
       <table class="table team-leads__table">
         <thead>
-          <tr><th>LEAD ID</th><th>CUSTOMER</th><th>DATE &amp; TIME</th><th>CITY</th><th>OCCUPATION</th><th>MOBILE NO.</th><th>MONTHLY INC.</th><th>FEEDBACK</th><th>ACTIONS</th></tr>
+          <tr><th>LEAD ID</th><th>CUSTOMER</th><th>DATE &amp; TIME</th><th>CITY</th><th>OCCUPATION</th><th>MOBILE NO.</th><th>MONTHLY INC.</th><th class="tl-col-comment" hidden>COMMENT</th><th>FEEDBACK</th><th>ACTIONS</th></tr>
         </thead>
         <tbody id="tl-rows"></tbody>
       </table>
