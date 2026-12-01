@@ -173,15 +173,20 @@
 .ld-app__panel { display: flex; flex-direction: column; gap: 24px; padding: 12px 16px; border-radius: var(--radius-10); background: var(--color-surface-secondary); }
 
 /* Stage stepper */
-.ld-stage-row { display: flex; align-items: center; gap: 16px; padding: 8px 0; overflow-x: auto; }
+.ld-stage-row { display: flex; align-items: center; gap: 16px; padding: 8px 0; overflow-x: auto; background: var(--color-surface-secondary); border-radius: var(--radius-10); }
 .ld-stage { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 640px; }
 .ld-step {
   display: flex; align-items: center; gap: 6px; flex: none;
   padding: 4px 10px; border: 0; border-radius: var(--radius-16); background: none; cursor: pointer;
   font-size: 12px; line-height: 16px; color: var(--color-text-tertiary);
+  transition: background-color .15s, color .15s;
 }
 .ld-step:first-child { padding-left: 0; }
-.ld-step:hover:not(.is-current) { background: var(--side-nav-item-background-hover); }
+/* Hover (Figma: Stage row 242:19389 › Step / Underwriting): brand-subtle pill, B14 label in text-secondary */
+.ld-step:hover:not(.is-current) { background: var(--color-surface-brand-subtle); color: var(--color-text-secondary); font-size: 14px; line-height: 20px; }
+.ld-step.is-done:hover { color: var(--color-text-primary); }
+.ld-step:first-child:hover:not(.is-current) { padding-left: 10px; }
+.ld-stage.is-closed .ld-step:hover { opacity: 1; }
 .ld-step__dot {
   display: flex; align-items: center; justify-content: center; flex: none;
   width: 18px; height: 18px; border-radius: 50%;
@@ -206,7 +211,9 @@
 }
 .ld-mark--rejected { color: var(--color-text-error); }
 .ld-mark--dropped { color: var(--color-text-secondary); }
-.ld-mark:hover { background: var(--side-nav-item-background-hover); }
+.ld-mark { transition: background-color .15s, border-color .15s; }
+.ld-mark:hover { background: var(--color-surface-secondary); border-color: var(--color-border-strong); }
+.ld-mark--rejected:hover { background: var(--status-chip-negative-subtle-background); border-color: var(--status-chip-negative-subtle-border); }
 .ld-mark--rejected[aria-pressed="true"] { background: var(--status-chip-negative-subtle-background); border-color: var(--status-chip-negative-subtle-border); font-weight: 500; }
 .ld-mark--dropped[aria-pressed="true"] { background: var(--status-chip-neutral-subtle-background); border-color: var(--color-text-tertiary); color: var(--color-text-primary); font-weight: 500; }
 
