@@ -13,6 +13,7 @@
 // [data-list-prev] [data-list-next] [data-page-size] [data-page-size-label] [data-sort] [data-sort-label]
 // [data-list-chips]
 import { showToast } from './toast.js';
+import { initNotePop, seedComment } from './note-pop.js';
 
 export function createLeadList(root, opts) {
   const state = { query: '', sort: opts.sort, page: 1, pageSize: 10 };
@@ -92,13 +93,14 @@ export function createLeadList(root, opts) {
     if (e.target.closest('[data-list-next]')) { state.page += 1; render(); }
   });
 
+  const notePop = initNotePop(root, tbody, { defaultFor: (id) => seedComment(opts.getRows().find((r) => r.id === id)?.feedback) });
   tbody.addEventListener('click', (e) => {
     const row = e.target.closest('tr[data-id]');
     if (!row) return;
     const record = opts.getRows().find((r) => r.id === row.dataset.id);
     const action = e.target.closest('[data-row-action]')?.dataset.rowAction;
     if (action === 'call') return showToast(`Calling ${record.name}…`);
-    if (action === 'note') return showToast(`Add a note for ${record.name} from the lead details page.`);
+    if (action === 'note') return notePop.open(e.target.closest('[data-row-action]'), true);
     location.hash = `lead-details?id=${record.id}`;
   });
 
@@ -119,7 +121,7 @@ export const CHECK_SVG = '<svg width="10" height="8" viewBox="0 0 10 8" fill="no
 export function rowActions(name) {
   return `<td><div class="table__actions">
     <button class="icon-btn" type="button" aria-label="Call ${name}" data-row-action="call"><span class="icon" data-icon="phone"></span></button>
-    <button class="icon-btn" type="button" aria-label="Add note for ${name}" data-row-action="note"><span class="icon" data-icon="comment-note"></span></button>
+    <button class="icon-btn" type="button" aria-label="Comment for ${name}" aria-haspopup="dialog" aria-expanded="false" data-row-action="note"><span class="icon" data-icon="comment-note"></span></button>
   </div></td>`;
 }
 

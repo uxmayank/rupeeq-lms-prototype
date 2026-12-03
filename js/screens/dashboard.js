@@ -3,6 +3,7 @@ import { leads, FEEDBACK } from '../data/leads.js';
 import { TEAM_LEADERS, TEAM_PERFORMANCE } from '../data/team-performance.js';
 import { createBarChart } from '../components/bar-chart.js';
 import { showToast } from '../components/toast.js';
+import { initNotePop, seedComment } from '../components/note-pop.js';
 import { createDatePicker, formatValue, resolveValue, TODAY } from '../components/date-picker.js';
 
 // Example figures per base period. A picked date range uses the closest base period, scaled by its length.
@@ -98,7 +99,7 @@ function renderRecentLeads(tbody) {
   tbody.innerHTML = leads.map((l) => {
     const fb = FEEDBACK[l.feedback];
     return `
-      <tr data-href="lead-details?id=${l.id}">
+      <tr data-href="lead-details?id=${l.id}" data-id="${l.id}">
         <td><span class="cell-title cell-title--strong">${l.id}</span><span class="cell-subtitle">${l.ref}</span></td>
         <td><span class="cell-title">${l.name}</span></td>
         <td><span class="cell-title">${l.date}</span><span class="cell-subtitle">${l.time}</span></td>
@@ -110,19 +111,20 @@ function renderRecentLeads(tbody) {
         <td>
           <div class="table__actions">
             <button class="icon-btn" type="button" aria-label="Call ${l.name}" data-row-action="call"><span class="icon" data-icon="phone"></span></button>
-            <button class="icon-btn" type="button" aria-label="Add note for ${l.name}" data-row-action="note"><span class="icon" data-icon="comment-note"></span></button>
+            <button class="icon-btn" type="button" aria-label="Comment for ${l.name}" aria-haspopup="dialog" aria-expanded="false" data-row-action="note"><span class="icon" data-icon="comment-note"></span></button>
           </div>
         </td>
       </tr>`;
   }).join('');
 
+  const notePop = initNotePop(tbody.closest('.card') || tbody.parentElement, tbody, { defaultFor: (id) => seedComment(leads.find((l) => l.id === id)?.feedback) });
   tbody.addEventListener('click', (e) => {
     const row = e.target.closest('tr');
     if (!row) return;
     const action = e.target.closest('[data-row-action]')?.dataset.rowAction;
     const name = row.children[1].textContent.trim();
     if (action === 'call') return showToast(`Calling ${name}…`);
-    if (action === 'note') return showToast(`Add a note for ${name} from the lead details page.`);
+    if (action === 'note') return notePop.open(e.target.closest('[data-row-action]'), true);
     location.hash = row.dataset.href;
   });
 }

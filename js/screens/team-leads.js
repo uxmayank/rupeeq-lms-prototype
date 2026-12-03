@@ -5,15 +5,14 @@ import {
 } from '../data/team-leads.js';
 import { showToast } from '../components/toast.js';
 import { navigate } from '../app.js';
+import { initNotePop, comments, seedComment } from '../components/note-pop.js';
 import { setIcon } from '../components/icons.js';
 import { initAccordions } from '../components/accordion.js';
 import { createDatePicker, formatValue, inRange, parseDate } from '../components/date-picker.js';
 
 const AGENTS_PREVIEW = 4;
-// Comments typed on the View All table, kept for this page load. Seeded with short dialer notes.
-const comments = new Map();
-const COMMENT_SEED = { callDisconnect: 'CD', followUp: 'Call back', converted: 'Docs done', notInterested: 'NI', notContactable: 'VM', notEligible: 'Low CIBIL', noFeedback: '' };
-const defaultComment = (l) => COMMENT_SEED[l.feedback] ?? '';
+// Comments (View All column + comment-icon card) live in the shared note store, seeded with short dialer notes.
+const defaultComment = (l) => seedComment(l.feedback);
 let onLeadCreated = null;
 const PRIORITY_TEXT = { high: 'High', medium: 'Medium', low: 'Low' };
 const APPOINTMENT_TEXT = { booked: 'Appointment booked', notBooked: 'Appointment not booked' };
@@ -198,7 +197,7 @@ export default function initTeamLeads(root, params = {}) {
           <td>
             <div class="table__actions">
               <button class="icon-btn" type="button" aria-label="Call ${esc(l.name)}" data-row-action="call"><span class="icon" data-icon="phone"></span></button>
-              <button class="icon-btn" type="button" aria-label="Add note for ${esc(l.name)}" data-row-action="note"><span class="icon" data-icon="comment-note"></span></button>
+              <button class="icon-btn" type="button" aria-label="Comment for ${esc(l.name)}" aria-haspopup="dialog" aria-expanded="false" data-row-action="note"><span class="icon" data-icon="comment-note"></span></button>
             </div>
           </td>
         </tr>`;
@@ -323,6 +322,9 @@ export default function initTeamLeads(root, params = {}) {
     if (e.key === 'Enter') { e.preventDefault(); if (box.classList.contains('is-editing')) endEdit(box, true); else startEdit(box); }
     if (e.key === 'Escape') { e.preventDefault(); endEdit(box, false); }
   }, true);
+  // Comment on hover from the row's comment icon (shared with Dashboard, Appointments, Follow ups)
+  const notePop = initNotePop(root, tbody, { defaultFor: (id) => defaultComment(teamLeads.find((l) => l.id === id) || {}) });
+
   // Hover a cut-off comment to read all of it
   const tip = document.createElement('p');
   tip.className = 'tl-comment-tip b14';
@@ -350,7 +352,7 @@ export default function initTeamLeads(root, params = {}) {
     if (!row) return;
     const action = e.target.closest('[data-row-action]')?.dataset.rowAction;
     if (action === 'call') return showToast(`Calling ${row.dataset.name}…`);
-    if (action === 'note') return showToast(`Add a note for ${row.dataset.name} from the lead details page.`);
+    if (action === 'note') return notePop.open(e.target.closest('[data-row-action]'), true);
     navigate('lead-details', { id: row.dataset.id });
   });
   tbody.addEventListener('keydown', (e) => {
