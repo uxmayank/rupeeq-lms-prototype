@@ -34,11 +34,16 @@ export function initNotePop(root, tbody, { defaultFor = () => '' } = {}) {
   const editing = () => pop.classList.contains('is-editing');
   const commentOf = (id) => (comments.has(id) ? comments.get(id) : defaultFor(id));
 
-  function place(btn) {
+  // Right-aligned under the icon, kept inside the viewport (clientWidth leaves out the scrollbar).
+  function place(btn = current?.btn) {
+    if (!btn) return;
     const r = btn.getBoundingClientRect();
-    pop.style.left = `${Math.max(8, Math.min(r.right - pop.offsetWidth, innerWidth - pop.offsetWidth - 8))}px`;
+    const vw = document.documentElement.clientWidth;
+    const vh = document.documentElement.clientHeight;
+    pop.style.maxWidth = `${Math.min(280, vw - 16)}px`;
+    pop.style.left = `${Math.max(8, Math.min(r.right - pop.offsetWidth, vw - pop.offsetWidth - 8))}px`;
     const below = r.bottom + 4;
-    pop.style.top = `${below + pop.offsetHeight > innerHeight - 8 ? r.top - pop.offsetHeight - 4 : below}px`;
+    pop.style.top = `${below + pop.offsetHeight > vh - 8 ? Math.max(8, r.top - pop.offsetHeight - 4) : below}px`;
   }
 
   function open(btn, startEditing = false) {
@@ -52,8 +57,8 @@ export function initNotePop(root, tbody, { defaultFor = () => '' } = {}) {
     text.classList.toggle('is-empty', !value);
     pop.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
-    if (startEditing) beginEdit();
     place(btn);
+    if (startEditing) beginEdit();
   }
 
   function beginEdit() {
@@ -62,6 +67,7 @@ export function initNotePop(root, tbody, { defaultFor = () => '' } = {}) {
     input.hidden = false;
     input.value = commentOf(current.id);
     edit.setAttribute('aria-label', 'Save comment');
+    place(); // the edit field is wider than the text — re-fit before showing it
     input.focus();
     input.select();
   }
