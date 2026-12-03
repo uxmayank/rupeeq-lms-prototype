@@ -74,8 +74,3 @@
   border-top: 1px solid var(--color-border-default);
 }
 .create-lead__footer .btn { flex: 1 1 0; min-width: 0; }
-.create-lead__footer .btn--primary:disabled {
-  opacity: 1;
-  background: var(--button-primary-primary-background-disabled);
-  color: var(--button-primary-primary-text-disabled);
-}

@@ -10,7 +10,6 @@
 .btn .icon { color: inherit; }
 .btn--sm { height: 32px; padding: 0 12px; font-size: 12px; line-height: 16px; }
 .btn--block { width: 100%; }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
 
 .btn--primary { background: var(--button-primary-primary-background-default); color: var(--button-primary-primary-text-default); }
 .btn--primary:hover:not(:disabled) { background: var(--button-primary-primary-background-hover); }
@@ -33,6 +32,18 @@
 
 .btn--negative { background: var(--button-primary-negative-background-default); color: var(--color-text-on-brand); }
 .btn--negative:hover:not(:disabled) { background: var(--button-primary-negative-background-hover); }
+
+/* Disabled — DS Foundations disabled tokens (solid grey fill, grey text), not a faded colour */
+.btn:disabled { cursor: not-allowed; }
+.btn--primary:disabled { background: var(--button-primary-primary-background-disabled); color: var(--button-primary-primary-text-disabled); }
+.btn--negative:disabled { background: var(--button-primary-negative-background-disabled); color: var(--button-primary-negative-text-disabled); }
+.btn--secondary:disabled {
+  background: var(--button-secondary-primary-background-disabled);
+  border-color: var(--button-secondary-primary-border-disabled);
+  color: var(--button-secondary-primary-text-disabled);
+}
+.btn--primary:disabled .icon, .btn--negative:disabled .icon, .btn--secondary:disabled .icon { color: var(--button-primary-primary-icon-disabled); }
+.btn--tertiary:disabled { color: var(--button-tertiary-primary-text-disabled); text-decoration: none; }
 
 .btn[aria-busy="true"] { cursor: progress; }
 .btn__spinner {

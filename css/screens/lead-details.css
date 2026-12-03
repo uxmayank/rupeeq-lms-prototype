@@ -125,10 +125,6 @@
 .ld-feedback .ld-label { height: auto; }
 .ld-feedback--no-time { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 2fr) auto; }
 .ld-feedback__time[hidden] { display: none; }
-.btn.ld-feedback__submit:disabled {
-  opacity: 1; background: var(--button-secondary-primary-background-disabled);
-  border-color: var(--button-secondary-primary-background-disabled); color: var(--button-secondary-primary-text-disabled);
-}
 .ld-ai-btn {
   gap: 6px;
   background: var(--component-button-ai-primary-background-default);
@@ -228,10 +224,6 @@
 .ld-followup-fields .tf__field { padding: 0 12px; }
 .ld-time { position: relative; }
 .ld-time .tf__input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; }
-.ld-app__submit:disabled {
-  opacity: 1; background: var(--button-secondary-primary-background-disabled);
-  border-color: var(--button-secondary-primary-background-disabled); color: var(--button-secondary-primary-text-disabled);
-}
 
 /* Summary (submitted) */
 .ld-app__summary {
