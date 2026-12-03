@@ -323,6 +323,24 @@ export default function initTeamLeads(root, params = {}) {
     if (e.key === 'Enter') { e.preventDefault(); if (box.classList.contains('is-editing')) endEdit(box, true); else startEdit(box); }
     if (e.key === 'Escape') { e.preventDefault(); endEdit(box, false); }
   }, true);
+  // Hover a cut-off comment to read all of it
+  const tip = document.createElement('p');
+  tip.className = 'tl-comment-tip b14';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  root.append(tip);
+  tbody.addEventListener('mouseover', (e) => {
+    const box = e.target.closest('.tl-comment');
+    const input = box?.querySelector('input');
+    if (!box || box.classList.contains('is-editing') || input.scrollWidth <= input.clientWidth) { tip.hidden = true; return; }
+    tip.textContent = input.value;
+    tip.hidden = false;
+    const r = box.getBoundingClientRect();
+    tip.style.left = `${Math.min(r.left, innerWidth - tip.offsetWidth - 8)}px`;
+    tip.style.top = `${r.bottom + 6 + tip.offsetHeight > innerHeight ? r.top - tip.offsetHeight - 6 : r.bottom + 6}px`;
+  });
+  tbody.addEventListener('mouseleave', () => { tip.hidden = true; });
+  tbody.addEventListener('focusin', () => { tip.hidden = true; });
   tbody.addEventListener('focusout', (e) => {
     const box = e.target.closest('.tl-comment');
     if (box && !box.contains(e.relatedTarget)) endEdit(box, true);

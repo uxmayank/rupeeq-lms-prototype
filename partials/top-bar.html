@@ -38,11 +38,95 @@
     </div>
   </div>
   <div class="notif__list" data-notif-list></div>
-  <footer class="notif__footer">
-    <button class="btn btn--tertiary a12" type="button" data-notif-all>View all notifications<span class="icon icon--16" data-icon="chevron-right"></span></button>
-  </footer>
 </div>
 
-<div class="popover menu" id="profile-menu" role="menu" data-align="end" hidden>
-  <a class="menu__item" role="menuitem" href="#login"><span class="icon" data-icon="logout"></span>Logout</a>
+<!-- Profile menu · Figma: Profile menu (360:33304) -->
+<div class="popover menu profile-pop" id="profile-menu" role="menu" aria-label="Profile" data-align="end" hidden>
+  <div class="profile-pop__head">
+    <span class="avatar avatar--40"><img src="assets/images/avatar-anurag.jpg" alt="" data-profile-photo></span>
+    <span class="profile-pop__who">
+      <span class="l14">Anurag Mandal</span>
+      <span class="profile-pop__sub b12">Team Leader · rpq_tl_3</span>
+    </span>
+  </div>
+  <div class="profile-pop__items">
+    <button class="menu__item l14" role="menuitem" type="button" data-modal-open="profile-modal"><span class="icon" data-icon="user"></span>My Profile</button>
+    <button class="menu__item l14" role="menuitem" type="button" data-modal-open="logout-modal"><span class="icon" data-icon="logout"></span>Logout</button>
+  </div>
+</div>
+
+<!-- My profile · Figma: Profile (360:33318). Behaviour: js/components/profile.js -->
+<div class="modal confirm-modal profile-modal" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" hidden>
+  <form class="modal__panel" id="profile-form" novalidate>
+    <header class="modal__header">
+      <h2 class="modal__title h16" id="profile-title">My profile</h2>
+      <button class="confirm-modal__close" type="button" data-modal-close aria-label="Close"><span class="icon" data-icon="close"></span></button>
+    </header>
+    <div class="modal__body">
+      <div class="profile-card">
+        <label class="profile-card__photo" title="Upload photo">
+          <span class="avatar avatar--72"><img src="assets/images/avatar-anurag.jpg" alt="" data-profile-photo></span>
+          <span class="profile-card__badge"><span class="icon icon--16" data-icon="upload"></span></span>
+          <input class="sr-only" type="file" accept="image/*" data-profile-upload aria-label="Upload photo">
+        </label>
+        <div class="profile-card__text">
+          <p class="h16 profile-card__name">Anurag Mandal</p>
+          <span class="profile-card__role l10">Team Leader</span>
+        </div>
+        <button class="btn btn--secondary btn--sm a12" type="button" data-profile-upload-btn>Upload photo</button>
+      </div>
+
+      <section class="profile-section" aria-labelledby="profile-account">
+        <div class="profile-section__head">
+          <h3 class="l14" id="profile-account">Account details</h3>
+          <p class="b12 profile-section__hint">Managed by your admin</p>
+        </div>
+        <div class="tf">
+          <label class="tf__label l12" for="profile-name">Name</label>
+          <div class="tf__field profile-field is-readonly"><input class="tf__input b14" id="profile-name" value="Anurag Mandal" readonly><span class="icon icon--16" data-icon="lock"></span></div>
+        </div>
+        <div class="tf">
+          <label class="tf__label l12" for="profile-username">Username</label>
+          <div class="tf__field profile-field is-readonly"><input class="tf__input b14" id="profile-username" value="rpq_tl_3" readonly><span class="icon icon--16" data-icon="lock"></span></div>
+        </div>
+      </section>
+
+      <div class="profile-divider" role="separator"></div>
+
+      <section class="profile-section" aria-labelledby="profile-password">
+        <div class="profile-section__head"><h3 class="l14" id="profile-password">Change password</h3></div>
+        <div class="tf" data-pw-field>
+          <label class="tf__label l12" for="profile-pw-new">New Password</label>
+          <div class="tf__field profile-field"><input class="tf__input b14" id="profile-pw-new" type="password" autofocus autocomplete="new-password" placeholder="Enter new password"><button class="profile-eye" type="button" data-pw-toggle aria-label="Show password"><span class="icon" data-icon="eye-off"></span></button></div>
+          <p class="tf__message b12" hidden></p>
+        </div>
+        <div class="tf" data-pw-field>
+          <label class="tf__label l12" for="profile-pw-confirm">Confirm Password</label>
+          <div class="tf__field profile-field"><input class="tf__input b14" id="profile-pw-confirm" type="password" autocomplete="new-password" placeholder="Re-enter new password"><button class="profile-eye" type="button" data-pw-toggle aria-label="Show password"><span class="icon" data-icon="eye-off"></span></button></div>
+          <p class="tf__message b12" hidden></p>
+        </div>
+      </section>
+    </div>
+    <footer class="modal__footer">
+      <button class="btn btn--secondary confirm-modal__cancel" type="button" data-modal-close>Cancel</button>
+      <button class="btn btn--primary confirm-modal__confirm" type="submit">Update Password</button>
+    </footer>
+  </form>
+</div>
+
+<!-- Logout confirmation -->
+<div class="modal confirm-modal" id="logout-modal" role="dialog" aria-modal="true" aria-labelledby="logout-title" aria-describedby="logout-text" hidden>
+  <div class="modal__panel">
+    <header class="modal__header">
+      <h2 class="modal__title h16" id="logout-title">Logout</h2>
+      <button class="confirm-modal__close" type="button" data-modal-close aria-label="Close"><span class="icon" data-icon="close"></span></button>
+    </header>
+    <div class="modal__body">
+      <p class="b16 confirm-modal__text" id="logout-text">Are you sure you want to logout?</p>
+    </div>
+    <footer class="modal__footer">
+      <button class="btn btn--secondary confirm-modal__cancel" type="button" data-modal-close autofocus>Cancel</button>
+      <a class="btn btn--primary confirm-modal__confirm" href="#login">Yes, Logout</a>
+    </footer>
+  </div>
 </div>

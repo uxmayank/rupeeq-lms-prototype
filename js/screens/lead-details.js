@@ -1,3 +1,4 @@
+import { previousHash } from '../app.js';
 // Screen: Lead Details — editable lead form with change tracking, feedback + disposition history,
 // bank applications (add / stage update / delete) and toast cards.
 // Triggers for modals built elsewhere carry data-feature="call-analysis" / "obligation-sheet".
@@ -115,6 +116,10 @@ export default function initLeadDetails(root, params = {}) {
   const $ = (s) => root.querySelector(s);
   const profile = leadProfile(params.id);
   const menuHost = root.querySelector('.lead-details');
+
+  // Back goes to the page you came from (dashboard, follow-ups, notifications…); My Team Leads otherwise.
+  const back = /^#(?!lead-details|login)[a-z-]+/.test(previousHash) ? previousHash : '#team-leads';
+  $('#ld-back').href = back;
 
   $('#ld-name').textContent = profile.name;
   $('#ld-rqid').textContent = profile.ref;
@@ -443,9 +448,17 @@ function initFeedback(root, $, profile, menuHost, history, setStatus) {
   const fb = createSelect(menuHost, $('#ld-fb'), {
     options: FEEDBACK_OPTIONS.map((f) => ({ value: f.value, label: f.label })),
     value: profile.feedback,
-    onChange: (v) => { sub.setOptions(feedbackOption(v).sub); sub.set('', { silent: true }); sync(); },
+    onChange: (v) => { sub.setOptions(feedbackOption(v).sub); sub.set('', { silent: true }); syncTimeField(); sync(); },
   });
   const sub = createSelect(menuHost, $('#ld-subfb'), { options: feedbackOption(profile.feedback).sub, onChange: sync });
+  // Time of Followup only applies to the "Follow up" feedback.
+  function syncTimeField() {
+    const show = fb.value === 'followUp';
+    time.closest('.ld-feedback__time').hidden = !show;
+    $('.ld-feedback').classList.toggle('ld-feedback--no-time', !show);
+    if (!show) { time.value = ''; syncTime(); }
+  }
+  syncTimeField();
 
   btn.addEventListener('click', () => {
     if (!sub.value) return;

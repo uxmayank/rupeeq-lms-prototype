@@ -13,14 +13,16 @@
 }
 .date-popover__presets .menu__item { padding: 8px 12px; border-radius: var(--radius-4); gap: 8px; }
 .date-popover__presets .menu__item:hover { background: var(--component-menu-option-background-hover); }
+/* Selected preset: tinted, brand text, tick (Figma 128:5817) */
+.date-popover__presets .menu__item[aria-checked="true"] { background: var(--component-menu-option-background-selected); color: var(--component-menu-option-text-selected); font-weight: 500; }
+.date-popover__presets .menu__item .menu__check { margin-left: auto; color: var(--component-menu-option-text-selected); }
+.date-popover__presets .menu__item[aria-checked="true"] .menu__check { display: inline-flex; }
 
 /* Calendar */
+/* Flat inside the popover — no nested card border/shadow (Figma 128:5817) */
 .calendar {
   display: flex; flex-direction: column; gap: 8px; padding: 12px; flex: none;
   background: var(--component-date-picker-calendar-background);
-  border: 1px solid var(--component-date-picker-calendar-border);
-  border-radius: var(--radius-8);
-  box-shadow: 0 2px 2px var(--color-shadow-subtle), 0 4px 6px var(--color-shadow-default);
 }
 .calendar__header { display: flex; align-items: center; }
 .calendar__title { flex: 1 1 0; margin: 0; text-align: center; color: var(--component-date-picker-title-text); }
@@ -44,6 +46,15 @@
   background: var(--component-date-picker-day-background-selected);
   color: var(--component-date-picker-day-text-selected); font-weight: 500;
 }
+/* Range ends: the band runs into the selected circle so the range reads as one shape */
+.calendar__day.is-range-start, .calendar__day.is-range-end {
+  --dp-circle: var(--component-date-picker-day-background-selected);
+  --dp-band: var(--component-date-picker-day-background-range);
+  border-radius: 0;
+}
+.calendar__day.is-range-start { background: radial-gradient(circle, var(--dp-circle) 17.5px, transparent 18px), linear-gradient(to right, transparent 50%, var(--dp-band) 50%); }
+.calendar__day.is-range-end { background: radial-gradient(circle, var(--dp-circle) 17.5px, transparent 18px), linear-gradient(to left, transparent 50%, var(--dp-band) 50%); }
+.calendar__day.is-in-range:hover { background: var(--component-date-picker-day-background-hover); }
 .calendar__day.is-today:not(.is-selected)::after {
   content: ''; position: absolute; bottom: 5px; left: 50%; width: 4px; height: 4px; margin-left: -2px;
   border-radius: 50%; background: var(--component-date-picker-day-background-selected);

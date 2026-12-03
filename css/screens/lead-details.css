@@ -5,6 +5,7 @@
 .ld-title__text { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .ld-title__row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .ld-title__name { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.ld-title .ld-back .icon { color: var(--color-icons-primary); }
 .ld-title__heading { margin: 0; }
 .ld-title__meta { margin: 0; color: var(--color-text-secondary); }
 .ld-title .icon-btn .icon { color: var(--color-icons-secondary); }
@@ -122,6 +123,8 @@
 /* ---------- Feedback ---------- */
 .ld-feedback { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 141px minmax(0, 2fr) auto; gap: 16px; align-items: end; padding: 20px 24px; }
 .ld-feedback .ld-label { height: auto; }
+.ld-feedback--no-time { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 2fr) auto; }
+.ld-feedback__time[hidden] { display: none; }
 .btn.ld-feedback__submit:disabled {
   opacity: 1; background: var(--button-secondary-primary-background-disabled);
   border-color: var(--button-secondary-primary-background-disabled); color: var(--button-secondary-primary-text-disabled);
@@ -220,7 +223,8 @@
 .ld-app__fields .ld-label { height: auto; color: var(--color-text-primary); }
 .ld-app__fields .tf__field { padding: 0 16px; }
 .ld-app__fields .tf__field .icon { color: var(--color-icons-secondary); }
-.ld-followup-fields { display: flex; gap: 6px; }
+.ld-followup-fields { display: flex; gap: 16px; }
+.ld-followup-fields > .tf__field { flex: 1 1 0; min-width: 0; }
 .ld-followup-fields .tf__field { padding: 0 12px; }
 .ld-time { position: relative; }
 .ld-time .tf__input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; }
@@ -303,7 +307,7 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
   .ld-grid, .ld-grid--employment { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ld-feedback { grid-template-columns: 1fr 1fr; }
+  .ld-feedback, .ld-feedback--no-time { grid-template-columns: 1fr 1fr; }
   .ld-feedback__comment { grid-column: 1 / -1; }
   .ld-app__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ld-app__submit { justify-self: start; }

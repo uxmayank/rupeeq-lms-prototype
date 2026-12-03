@@ -76,10 +76,6 @@ export function initNotifications(shell) {
     render();
     showToast('All notifications marked as read.');
   });
-  panel.querySelector('[data-notif-all]').addEventListener('click', () => {
-    closePopover();
-    showToast('The full notifications page isn’t designed yet.');
-  });
   panel.querySelector(`input[name="notif-filter"][value="${filter}"]`).checked = true;
   render();
 }

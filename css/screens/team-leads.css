@@ -42,7 +42,16 @@
   border: 1px solid var(--component-text-field-field-border-default); border-radius: var(--radius-8);
   cursor: text;
 }
-.tl-comment:hover { border-color: var(--component-text-field-field-border-hover); }
+.tl-comment:hover { border-color: var(--component-text-field-field-border-hover); background: var(--component-text-field-field-background-default); }
+.tl-comment:hover .tl-comment__input { color: var(--color-text-primary); }
+/* Full comment on hover when it's cut off (js/screens/team-leads.js) */
+.tl-comment-tip {
+  position: fixed; z-index: 50; pointer-events: none; max-width: 280px;
+  padding: 8px 12px; margin: 0; overflow-wrap: anywhere;
+  background: var(--color-surface-primary); color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-8);
+  box-shadow: var(--elevation-high);
+}
 .tl-comment.is-editing { border-color: var(--color-border-brand); }
 .tl-comment__input {
   flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none;

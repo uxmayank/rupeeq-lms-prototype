@@ -117,6 +117,7 @@ export function createDatePicker(panel, { presets = Object.keys(PRESETS), value,
         const cls = ['calendar__day',
           d.getMonth() !== view.getMonth() && 'is-outside',
           selected && 'is-selected',
+          selected && draft.from && draft.to && !sameDay(draft.from, draft.to) && (sameDay(d, draft.from) ? 'is-range-start' : 'is-range-end'),
           between && 'is-in-range',
           sameDay(d, TODAY) && 'is-today'].filter(Boolean).join(' ');
         html += `<button class="${cls}" type="button" data-day="${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}" aria-pressed="${selected}" aria-label="${formatDate(d)}">${d.getDate()}</button>`;

@@ -12,6 +12,7 @@ import './components/popover.js';
 import './components/modal.js';
 import { showToast } from './components/toast.js';
 import { initNotifications } from './components/notifications.js';
+import { initProfile } from './components/profile.js';
 import initLogin from './screens/login.js';
 import initDashboard from './screens/dashboard.js';
 import initTeamLeads from './screens/team-leads.js';
@@ -72,6 +73,7 @@ async function mountShell() {
     </div>`;
   delete app.dataset.route;
   initNotifications(app);
+  initProfile(app);
   shellMounted = true;
 }
 
@@ -96,7 +98,12 @@ function parseHash() {
   return { name, params: Object.fromEntries(new URLSearchParams(query)) };
 }
 
+// The page you came from, so a screen's back button can return there.
+let currentHash = '';
+export let previousHash = '';
+
 async function render() {
+  if (location.hash !== currentHash) { previousHash = currentHash; currentHash = location.hash; }
   const { name, params } = parseHash();
   let routeName = routes[name] ? name : DEFAULT_ROUTE;
   // Inner pages need a sign-in; the login page signs you out.
