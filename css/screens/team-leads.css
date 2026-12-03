@@ -30,7 +30,6 @@
 .team-leads--all .team-leads__card { flex: 1 1 auto; display: flex; flex-direction: column; }
 .team-leads--all .team-leads__card .table-wrap { flex: 1 1 auto; }
 .team-leads--all .team-leads__card .pagination { margin-top: auto; }
-.team-leads--all .card__header { padding: 12px 16px; }
 .team-leads--all .team-leads__table { table-layout: fixed; }
 .team-leads--all .team-leads__table th, .team-leads--all .team-leads__table td { padding-left: 16px; padding-right: 16px; }
 .team-leads--all .team-leads__table th:last-child, .team-leads--all .team-leads__table td:last-child { width: 116px; text-align: center; }

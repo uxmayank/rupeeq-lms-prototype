@@ -22,7 +22,7 @@
 
 /* ---------- Cards ---------- */
 .card__header--filled { background: var(--component-card-header-filled-background); }
-.ld-card__header { min-height: 0; padding: 12px 24px; }
+.ld-card__header { min-height: 0; }
 .ld-card__header--tall { min-height: 65px; }
 
 /* ---------- Lead details form ---------- */
